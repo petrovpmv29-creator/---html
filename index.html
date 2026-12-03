@@ -1,0 +1,3621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#5fa3d0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Д-р Петров">
+    <meta name="description" content="Техники самопомощи от психотерапевта">
+    
+    <title>Доктор Петров - Техники самопомощи</title>
+    
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        @font-face {
+            font-family: 'Manrope';
+            src: url('Manrope-Regular.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Manrope';
+            src: url('Manrope-Bold.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #5fa3d0 0%, #7bc4dd 25%, #87ceeb 50%, #a8dff0 75%, #b8e6f5 100%);
+            background-size: 400% 400%;
+            animation: oceanGradient 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes oceanGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(72, 209, 204, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(135, 206, 235, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(72, 209, 204, 0.25));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(72, 209, 204, 0.35);
+            animation: float 3s ease-in-out infinite;
+            overflow: hidden;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .main-title {
+            font-size: 32px;
+            font-weight: 200;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.95;
+            letter-spacing: 2px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-button {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+            border: 2px solid rgba(72, 209, 204, 0.4);
+            border-radius: 25px;
+            padding: 18px 30px;
+            margin: 10px 0;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(72, 209, 204, 0.3);
+        }
+        
+        .menu-button:active {
+            transform: scale(0.98);
+        }
+
+        .menu-button-title {
+            font-size: 18px;
+            color: #2E8B9E;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .menu-button-subtitle {
+            font-size: 12px;
+            color: #5FA3D0;
+            letter-spacing: 1px;
+        }
+        
+        .menu-button.panic-button {
+            background: linear-gradient(135deg, rgba(255, 87, 87, 0.15), rgba(255, 107, 107, 0.15));
+            border: 3px solid rgba(255, 87, 87, 0.6);
+            box-shadow: 0 6px 20px rgba(255, 87, 87, 0.25);
+        }
+        
+        .menu-button.panic-button .menu-button-title {
+            color: #FF5757;
+            font-size: 20px;
+        }
+        
+        .menu-button.panic-button .menu-button-subtitle {
+            color: #FF6B6B;
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateX(-3px);
+        }
+        
+        .back-button:active {
+            transform: scale(0.98);
+        }
+
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 48% 52% 55% 45% / 45% 58% 42% 55%;
+            background: linear-gradient(135deg, #1e90ff, #00bfff, #ffffff, #87ceeb, #48d1cc, #e0f7ff);
+            background-size: 250% 250%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 
+                0 0 0 1px rgba(30, 144, 255, 0.4),
+                0 0 0 2px rgba(255, 255, 255, 0.3),
+                0 0 0 3px rgba(72, 209, 204, 0.3),
+                0 0 30px rgba(30, 144, 255, 0.6),
+                0 0 60px rgba(72, 209, 204, 0.4),
+                0 0 90px rgba(255, 255, 255, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.35);
+            margin: 40px auto;
+            animation: gradientRotate 8s ease infinite, waveShape 6s ease-in-out infinite;
+        }
+        
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes waveShape {
+            0%, 100% { 
+                border-radius: 48% 52% 55% 45% / 45% 58% 42% 55%;
+            }
+            25% { 
+                border-radius: 52% 48% 45% 55% / 58% 45% 55% 42%;
+            }
+            50% { 
+                border-radius: 45% 55% 50% 50% / 50% 50% 60% 40%;
+            }
+            75% { 
+                border-radius: 55% 45% 52% 48% / 42% 55% 45% 58%;
+            }
+        }
+        
+        .breathing-circle.inhale {
+            animation: inhaleAnimation 4s ease-in-out, gradientRotate 8s ease infinite, waveShape 6s ease-in-out infinite;
+        }
+        
+        .breathing-circle.hold {
+            animation: holdAnimation 7s ease-in-out, gradientRotate 8s ease infinite, waveShape 6s ease-in-out infinite;
+        }
+        
+        .breathing-circle.exhale {
+            animation: exhaleAnimation 8s ease-in-out, gradientRotate 8s ease infinite, waveShape 6s ease-in-out infinite;
+        }
+        
+        @keyframes inhaleAnimation {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.25); }
+        }
+        
+        @keyframes holdAnimation {
+            0%, 100% { transform: scale(1.25); }
+        }
+        
+        @keyframes exhaleAnimation {
+            0% { transform: scale(1.25); }
+            100% { transform: scale(0.85); }
+        }
+
+        .meditation-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50% 50% 48% 52% / 52% 48% 55% 45%;
+            background: linear-gradient(135deg, #20B2AA, #48D1CC, #ffffff, #40E0D0, #7FFFD4, #f0ffff);
+            background-size: 300% 300%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 
+                0 0 0 1px rgba(32, 178, 170, 0.4),
+                0 0 0 2px rgba(255, 255, 255, 0.3),
+                0 0 0 3px rgba(64, 224, 208, 0.3),
+                0 0 40px rgba(72, 209, 204, 0.7),
+                0 0 80px rgba(64, 224, 208, 0.5),
+                0 0 120px rgba(127, 255, 212, 0.3),
+                0 0 150px rgba(255, 255, 255, 0.2),
+                inset 0 0 40px rgba(255, 255, 255, 0.35);
+            margin: 40px auto;
+            animation: meditationPulse 4s ease-in-out infinite, turquoiseFlow 10s ease infinite, waveShapeMed 7s ease-in-out infinite;
+        }
+        
+        @keyframes waveShapeMed {
+            0%, 100% { 
+                border-radius: 50% 50% 48% 52% / 52% 48% 55% 45%;
+            }
+            33% { 
+                border-radius: 48% 52% 50% 50% / 45% 55% 48% 52%;
+            }
+            66% { 
+                border-radius: 52% 48% 52% 48% / 50% 50% 52% 48%;
+            }
+        }
+        
+        @keyframes meditationPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    0 0 0 1px rgba(32, 178, 170, 0.4),
+                    0 0 0 2px rgba(255, 255, 255, 0.3),
+                    0 0 0 3px rgba(64, 224, 208, 0.3),
+                    0 0 40px rgba(72, 209, 204, 0.7),
+                    0 0 80px rgba(64, 224, 208, 0.5),
+                    0 0 120px rgba(127, 255, 212, 0.3),
+                    0 0 150px rgba(255, 255, 255, 0.2),
+                    inset 0 0 40px rgba(255, 255, 255, 0.35);
+            }
+            50% { 
+                transform: scale(1.08);
+                box-shadow: 
+                    0 0 0 1px rgba(32, 178, 170, 0.6),
+                    0 0 0 2px rgba(255, 255, 255, 0.5),
+                    0 0 0 3px rgba(64, 224, 208, 0.5),
+                    0 0 50px rgba(72, 209, 204, 0.9),
+                    0 0 100px rgba(64, 224, 208, 0.7),
+                    0 0 150px rgba(127, 255, 212, 0.5),
+                    0 0 180px rgba(255, 255, 255, 0.3),
+                    inset 0 0 50px rgba(255, 255, 255, 0.45);
+            }
+        }
+        
+        @keyframes turquoiseFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .relaxation-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+            background: linear-gradient(135deg, #4A90A4, #5FA3D0, #ffffff, #7BC4DD, #87CEEB, #A8DFF0, #f0f8ff);
+            background-size: 350% 350%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 
+                0 0 0 1px rgba(74, 144, 164, 0.4),
+                0 0 0 2px rgba(255, 255, 255, 0.3),
+                0 0 0 3px rgba(135, 206, 235, 0.3),
+                0 0 40px rgba(74, 144, 164, 0.7),
+                0 0 80px rgba(95, 163, 208, 0.5),
+                0 0 120px rgba(135, 206, 235, 0.4),
+                0 0 160px rgba(255, 255, 255, 0.3),
+                inset 0 0 40px rgba(255, 255, 255, 0.4);
+            margin: 40px auto;
+            animation: relaxationPulse 4s ease-in-out infinite, oceanFlow 10s ease infinite, waveShapeRelax 8s ease-in-out infinite;
+        }
+        
+        @keyframes waveShapeRelax {
+            0%, 100% { 
+                border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+            }
+            25% { 
+                border-radius: 55% 45% 48% 52% / 52% 55% 48% 45%;
+            }
+            50% { 
+                border-radius: 50% 50% 55% 45% / 45% 55% 50% 50%;
+            }
+            75% { 
+                border-radius: 48% 52% 45% 55% / 55% 48% 45% 52%;
+            }
+        }
+        
+        @keyframes relaxationPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    0 0 0 1px rgba(74, 144, 164, 0.4),
+                    0 0 0 2px rgba(255, 255, 255, 0.3),
+                    0 0 0 3px rgba(135, 206, 235, 0.3),
+                    0 0 40px rgba(74, 144, 164, 0.7),
+                    0 0 80px rgba(95, 163, 208, 0.5),
+                    0 0 120px rgba(135, 206, 235, 0.4),
+                    0 0 160px rgba(255, 255, 255, 0.3),
+                    inset 0 0 40px rgba(255, 255, 255, 0.4);
+            }
+            50% { 
+                transform: scale(1.08);
+                box-shadow: 
+                    0 0 0 1px rgba(74, 144, 164, 0.6),
+                    0 0 0 2px rgba(255, 255, 255, 0.5),
+                    0 0 0 3px rgba(135, 206, 235, 0.5),
+                    0 0 50px rgba(74, 144, 164, 0.9),
+                    0 0 100px rgba(95, 163, 208, 0.7),
+                    0 0 150px rgba(135, 206, 235, 0.6),
+                    0 0 200px rgba(255, 255, 255, 0.4),
+                    inset 0 0 50px rgba(255, 255, 255, 0.5);
+            }
+        }
+        
+        @keyframes oceanFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .phase-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .phase-subtext {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .countdown {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .control-button {
+            background: linear-gradient(135deg, #2E8B9E, #48D1CC);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            padding: 14px 30px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 10px auto;
+            display: block;
+            box-shadow: 0 4px 15px rgba(72, 209, 204, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .control-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 209, 204, 0.4);
+        }
+        
+        .control-button:active {
+            transform: scale(0.98);
+        }
+
+        .control-button.stop {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.3));
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 25px;
+            text-align: center;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 15px rgba(72, 209, 204, 0.25);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .timer-button {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timer-button.active {
+            background: linear-gradient(135deg, #2E8B9E, #48D1CC);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 15px rgba(72, 209, 204, 0.4);
+        }
+
+        .timer-button:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .timer-button:active {
+            transform: scale(0.95);
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            border: 2px solid rgba(72, 209, 204, 0.3);
+        }
+
+        .card-title {
+            font-size: 18px;
+            color: #1e5f7a;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .card-button {
+            background: none;
+            border: none;
+            color: #2E8B9E;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .card-button:hover {
+            color: #48D1CC;
+        }
+        
+        .card-button:active {
+            transform: scale(0.95);
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .grounding-card {
+            background: linear-gradient(135deg, #2a5298, #3d7ea6);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(42, 82, 152, 0.3);
+            border: 2px solid rgba(72, 209, 204, 0.3);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .grounding-card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .grounding-step-number {
+            font-size: 80px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #48D1CC, #87CEEB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .grounding-step-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #5FA3D0;
+        }
+        
+        .grounding-step-description {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .grounding-step-example {
+            font-size: 15px;
+            color: #B0B0B0;
+            font-style: italic;
+        }
+        
+        .grounding-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(72, 209, 204, 0.3);
+        }
+        
+        .grounding-nav-button {
+            background: rgba(72, 209, 204, 0.2);
+            border: 2px solid rgba(72, 209, 204, 0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .grounding-nav-button:hover {
+            background: rgba(72, 209, 204, 0.4);
+            transform: scale(1.1);
+        }
+        
+        .grounding-nav-button:active {
+            transform: scale(0.95);
+        }
+        
+        .grounding-nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .grounding-progress {
+            font-size: 18px;
+            font-weight: bold;
+            background: rgba(72, 209, 204, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(72, 209, 204, 0.4);
+        }
+        
+        .grounding-intro-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .grounding-intro-subtitle {
+            font-size: 16px;
+            color: #B0B0B0;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .start-grounding-button {
+            background: linear-gradient(135deg, #48D1CC, #5FA3D0);
+            border: 2px solid white;
+            border-radius: 25px;
+            padding: 15px 40px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(72, 209, 204, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .start-grounding-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 209, 204, 0.4);
+        }
+        
+        .start-grounding-button:active {
+            transform: scale(0.98);
+        }
+
+        .install-prompt {
+            background: linear-gradient(135deg, rgba(72, 209, 204, 0.95), rgba(46, 139, 158, 0.95));
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(72, 209, 204, 0.3);
+            display: none;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .install-prompt.show {
+            display: flex;
+        }
+        
+        .install-prompt-text {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .install-prompt-button {
+            background: white;
+            color: #2E8B9E;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .install-prompt-button:active {
+            transform: scale(0.95);
+        }
+        
+        /* ТЕСТ ЛИЧНОСТИ - СТИЛИ */
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .test-card-animate {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .test-question-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.95));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.15);
+        }
+        
+        .test-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .test-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B2BE2, #9370DB);
+            transition: width 0.5s ease;
+        }
+        
+        .test-progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+        
+        .test-question-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #8B2BE2;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .test-question-text {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .test-answer-button {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .test-answer-button:hover {
+            border-color: #8B2BE2;
+            background: rgba(138, 43, 226, 0.05);
+        }
+        
+        .test-answer-button.selected {
+            background: #8B2BE2;
+            border-color: #8B2BE2;
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+        }
+        
+        .test-nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .test-nav-button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .test-nav-button.back {
+            background: rgba(255, 255, 255, 0.5);
+            color: #666;
+        }
+        
+        .test-nav-button.next {
+            background: #8B2BE2;
+            color: white;
+        }
+        
+        .test-nav-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .test-results-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .test-portrait-card {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.08), rgba(147, 112, 219, 0.08));
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid rgba(138, 43, 226, 0.2);
+        }
+        
+        .test-portrait-section {
+            margin: 12px 0;
+        }
+        
+        .test-portrait-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #8B2BE2;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .test-portrait-text {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .test-mbti-badge {
+            font-size: 40px;
+            font-weight: bold;
+            color: #8B2BE2;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .test-mbti-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #8B2BE2;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        
+        .test-mbti-desc {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .test-trait-bar {
+            margin: 12px 0;
+        }
+        
+        .test-trait-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+        
+        .test-trait-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .test-trait-percent {
+            font-weight: bold;
+            color: #8B2BE2;
+        }
+        
+        .test-trait-progress {
+            width: 100%;
+            height: 18px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .test-trait-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B2BE2, #9370DB);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .test-trait-label {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .test-restart-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #8B2BE2, #9370DB);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .test-restart-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.3);
+        }
+        
+        .test-section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #8B2BE2;
+            margin: 20px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Главное меню -->
+        <div id="mainMenu" class="screen active">
+            <div class="header">
+                <div class="logo">
+                    <img src="logo.png" alt="Логотип" onerror="this.parentElement.innerHTML='🧘'">
+                </div>
+                <h1 class="main-title">д-р Петров</h1>
+                <p class="subtitle">врач-психотерапевт</p>
+            </div>
+            
+            <div id="installPrompt" class="install-prompt">
+                <div class="install-prompt-text">
+                    📲 Установите приложение для быстрого доступа
+                </div>
+                <button class="install-prompt-button" onclick="installPWA()">Установить</button>
+            </div>
+            
+            <button class="menu-button" onclick="showScreen('testMenu')">
+                <span class="menu-button-title">ТЕСТИРУЮ</span>
+                <span class="menu-button-subtitle">тестовые системы</span>
+            </button>
+            
+            <button class="menu-button" onclick="showScreen('breathingMenu')">
+                <span class="menu-button-title">ДЫШУ</span>
+                <span class="menu-button-subtitle">техники дыхания</span>
+            </button>
+            
+            <button class="menu-button" onclick="showScreen('meditationMenu')">
+                <span class="menu-button-title">МЕДИТИРУЮ</span>
+                <span class="menu-button-subtitle">практики осознанности</span>
+            </button>
+            
+            <button class="menu-button" onclick="showScreen('relaxationMenu')">
+                <span class="menu-button-title">ОТПУСКАЮ</span>
+                <span class="menu-button-subtitle">снятие напряжения</span>
+            </button>
+            
+            <button class="menu-button panic-button" onclick="showScreen('grounding')">
+                <span class="menu-button-title">НЕ ПАНИКУЮ</span>
+                <span class="menu-button-subtitle">техника заземления 5-4-3-2-1</span>
+            </button>
+        </div>
+
+        <!-- Меню тестов -->
+        <div id="testMenu" class="screen">
+            <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+            
+            <h2 class="page-title">Тестовые системы</h2>
+            <p class="page-subtitle">Выберите тест для прохождения</p>
+            
+            <div class="card">
+                <div class="card-title">🧠 Комплексный тест личности</div>
+                <div class="card-description">
+                    Глубокий психологический анализ по трём научным системам:<br><br>
+                    • Big Five (5 базовых черт личности)<br>
+                    • MBTI (16 типов личности)<br>
+                    • Леонгард (акцентуации характера)<br><br>
+                    100 вопросов • ~15 минут • Подробный портрет
+                </div>
+                <button class="card-button" onclick="showScreen('personalityTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🧩 RAADS-R (Аутизм)</div>
+                <div class="card-description">
+                    Ritvo Autism Asperger Diagnostic Scale - Revised<br>
+                    Клинический скрининг признаков РАС<br><br>
+                    80 вопросов • ~15 минут
+                </div>
+                <button class="card-button" onclick="showScreen('raadsTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <h3 style="color: white; margin: 30px 0 15px 0; font-size: 18px; text-align: center;">
+                📋 Клинические скрининги
+            </h3>
+            
+            <div class="card">
+                <div class="card-title">😔 PHQ-9 (Депрессия)</div>
+                <div class="card-description">
+                    Patient Health Questionnaire-9<br>
+                    Золотой стандарт скрининга депрессии<br><br>
+                    9 вопросов • ~3 минуты
+                </div>
+                <button class="card-button" onclick="showScreen('phq9Test')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">😰 GAD-7 (Тревога)</div>
+                <div class="card-description">
+                    Generalized Anxiety Disorder-7<br>
+                    Стандарт оценки генерализованной тревоги<br><br>
+                    7 вопросов • ~2 минуты
+                </div>
+                <button class="card-button" onclick="showScreen('gad7Test')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🎯 ASRS (СДВГ)</div>
+                <div class="card-description">
+                    Adult ADHD Self-Report Scale<br>
+                    Скрининг синдрома дефицита внимания у взрослых<br><br>
+                    18 вопросов • ~5 минут
+                </div>
+                <button class="card-button" onclick="showScreen('asrsTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🎭 MDQ (Биполярное расстройство)</div>
+                <div class="card-description">
+                    Mood Disorder Questionnaire<br>
+                    Выявление маниакальных эпизодов<br><br>
+                    13 вопросов • ~4 минуты
+                </div>
+                <button class="card-button" onclick="showScreen('mdqTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">💥 PCL-5 (ПТСР)</div>
+                <div class="card-description">
+                    PTSD Checklist for DSM-5<br>
+                    Посттравматическое стрессовое расстройство<br><br>
+                    20 вопросов • ~6 минут
+                </div>
+                <button class="card-button" onclick="showScreen('pcl5Test')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🔄 OCI-R (ОКР)</div>
+                <div class="card-description">
+                    Obsessive-Compulsive Inventory-Revised<br>
+                    Обсессивно-компульсивное расстройство<br><br>
+                    18 вопросов • ~5 минут
+                </div>
+                <button class="card-button" onclick="showScreen('ocirTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🍽️ EAT-26 (РПП)</div>
+                <div class="card-description">
+                    Eating Attitudes Test<br>
+                    Расстройства пищевого поведения<br><br>
+                    26 вопросов • ~7 минут
+                </div>
+                <button class="card-button" onclick="showScreen('eat26Test')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🔥 MBI (Выгорание)</div>
+                <div class="card-description">
+                    Maslach Burnout Inventory<br>
+                    Профессиональное эмоциональное выгорание<br><br>
+                    22 вопроса • ~6 минут
+                </div>
+                <button class="card-button" onclick="showScreen('mbiTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">👥 SPIN (Социофобия)</div>
+                <div class="card-description">
+                    Social Phobia Inventory<br>
+                    Социальное тревожное расстройство<br><br>
+                    17 вопросов • ~5 минут
+                </div>
+                <button class="card-button" onclick="showScreen('spinTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">😱 PDSS (Паника)</div>
+                <div class="card-description">
+                    Panic Disorder Severity Scale<br>
+                    Тяжесть панического расстройства<br><br>
+                    7 вопросов • ~3 минуты
+                </div>
+                <button class="card-button" onclick="showScreen('pdssTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🍺 AUDIT (Алкоголь)</div>
+                <div class="card-description">
+                    Alcohol Use Disorders Identification Test<br>
+                    Проблемное употребление алкоголя<br><br>
+                    10 вопросов • ~3 минуты
+                </div>
+                <button class="card-button" onclick="showScreen('auditTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🌫️ DES (Диссоциация)</div>
+                <div class="card-description">
+                    Dissociative Experiences Scale<br>
+                    Диссоциативные переживания<br><br>
+                    28 вопросов • ~8 минут
+                </div>
+                <button class="card-button" onclick="showScreen('desTest')">НАЧАТЬ ТЕСТ →</button>
+            </div>
+        </div>
+
+        <!-- ТЕСТ ЛИЧНОСТИ -->
+        <div id="personalityTest" class="screen">
+            <button class="back-button" onclick="handleTestBack()">← Тестовые системы</button>
+            
+            <h2 class="page-title" style="font-size: 24px;">Комплексный тест личности</h2>
+            <p class="page-subtitle" style="font-size: 13px;">100 вопросов • 3 системы</p>
+            
+            <div id="testContent"></div>
+        </div>
+
+        <!-- ТЕСТ RAADS-R -->
+        <div id="raadsTest" class="screen">
+            <button class="back-button" onclick="handleRaadsBack()">← Тестовые системы</button>
+            
+            <h2 class="page-title" style="font-size: 24px;">RAADS-R</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Тест на признаки РАС • 80 вопросов</p>
+            
+            <div id="raadsContent"></div>
+        </div>
+
+        <!-- КЛИНИЧЕСКИЕ ТЕСТЫ -->
+        <div id="phq9Test" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">😔 PHQ-9</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Депрессия • 9 вопросов</p>
+            <div id="phq9Content"></div>
+        </div>
+
+        <div id="gad7Test" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">😰 GAD-7</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Тревога • 7 вопросов</p>
+            <div id="gad7Content"></div>
+        </div>
+
+        <div id="asrsTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">🎯 ASRS</h2>
+            <p class="page-subtitle" style="font-size: 13px;">СДВГ • 18 вопросов</p>
+            <div id="asrsContent"></div>
+        </div>
+
+        <div id="mdqTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">🎭 MDQ</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Биполярное расстройство • 13 вопросов</p>
+            <div id="mdqContent"></div>
+        </div>
+
+        <div id="pcl5Test" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">💥 PCL-5</h2>
+            <p class="page-subtitle" style="font-size: 13px;">ПТСР • 20 вопросов</p>
+            <div id="pcl5Content"></div>
+        </div>
+
+        <div id="ocirTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">🔄 OCI-R</h2>
+            <p class="page-subtitle" style="font-size: 13px;">ОКР • 18 вопросов</p>
+            <div id="ocirContent"></div>
+        </div>
+
+        <div id="eat26Test" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">🍽️ EAT-26</h2>
+            <p class="page-subtitle" style="font-size: 13px;">РПП • 26 вопросов</p>
+            <div id="eat26Content"></div>
+        </div>
+
+        <div id="mbiTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">🔥 MBI</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Выгорание • 22 вопроса</p>
+            <div id="mbiContent"></div>
+        </div>
+
+        <div id="spinTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">👥 SPIN</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Социофобия • 17 вопросов</p>
+            <div id="spinContent"></div>
+        </div>
+
+        <div id="pdssTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">😱 PDSS</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Паника • 7 вопросов</p>
+            <div id="pdssContent"></div>
+        </div>
+
+        <div id="auditTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">🍺 AUDIT</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Алкоголь • 10 вопросов</p>
+            <div id="auditContent"></div>
+        </div>
+
+        <div id="desTest" class="screen">
+            <button class="back-button" onclick="handleClinicalBack()">← Тестовые системы</button>
+            <h2 class="page-title" style="font-size: 24px;">🌫️ DES</h2>
+            <p class="page-subtitle" style="font-size: 13px;">Диссоциация • 28 вопросов</p>
+            <div id="desContent"></div>
+        </div>
+
+        <!-- Меню дыхания -->
+        <div id="breathingMenu" class="screen">
+            <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+            
+            <h2 class="page-title">Техники дыхания</h2>
+            <p class="page-subtitle">Выберите подходящую практику</p>
+            
+            <div class="card">
+                <div class="card-title">🌬️ Дыхание 4-7-8</div>
+                <div class="card-description">
+                    Классическая техника для снятия стресса и засыпания.<br><br>
+                    • Вдох через нос 4 секунды<br>
+                    • Задержка дыхания 7 секунд<br>
+                    • Выдох через рот 8 секунд
+                </div>
+                <button class="card-button" onclick="showScreen('breathing478')">НАЧАТЬ →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">💪 Дыхание 4-8-12</div>
+                <div class="card-description">
+                    Усиленная версия для глубокой релаксации.<br><br>
+                    • Вдох через нос 4 секунды<br>
+                    • Задержка дыхания 8 секунд<br>
+                    • Выдох через рот 12 секунд
+                </div>
+                <button class="card-button" onclick="showScreen('breathing4812')">НАЧАТЬ →</button>
+            </div>
+        </div>
+
+        <!-- Дыхание 4-7-8 -->
+        <div id="breathing478" class="screen">
+            <button class="back-button" onclick="showScreen('breathingMenu')">← Назад</button>
+            
+            <h2 class="page-title">Дыхание 4-7-8</h2>
+            <p class="page-subtitle">Для снятия стресса и тревоги</p>
+            
+            <div class="timer-controls">
+                <button class="timer-button active" id="noTimer478" onclick="setTimer478('none')">Без таймера</button>
+                <button class="timer-button" id="timer3478" onclick="setTimer478(3)">3 минуты</button>
+            </div>
+            
+            <div class="breathing-circle" id="breathingCircle478">
+                <div class="phase-text">Готовность</div>
+                <div class="phase-subtext">начните когда готовы</div>
+                <div class="countdown">—</div>
+            </div>
+            
+            <button id="startBtn478" class="control-button" onclick="startBreathing478()">НАЧАТЬ ДЫШАТЬ</button>
+            <button id="stopBtn478" class="control-button stop" style="display:none" onclick="stopBreathing()">ОСТАНОВИТЬ</button>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">Циклов</div>
+                    <div id="cycles478" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Время</div>
+                    <div id="time478" class="stat-value">0:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Дыхание 4-8-12 -->
+        <div id="breathing4812" class="screen">
+            <button class="back-button" onclick="showScreen('breathingMenu')">← Назад</button>
+            
+            <h2 class="page-title">Дыхание 4-8-12</h2>
+            <p class="page-subtitle">Усиленная версия</p>
+            
+            <div class="timer-controls">
+                <button class="timer-button active" id="noTimer4812" onclick="setTimer4812('none')">Без таймера</button>
+                <button class="timer-button" id="timer34812" onclick="setTimer4812(3)">3 минуты</button>
+            </div>
+            
+            <div class="breathing-circle" id="breathingCircle4812">
+                <div class="phase-text">Готовность</div>
+                <div class="phase-subtext">начните когда готовы</div>
+                <div class="countdown">—</div>
+            </div>
+            
+            <button id="startBtn4812" class="control-button" onclick="startBreathing4812()">НАЧАТЬ ДЫШАТЬ</button>
+            <button id="stopBtn4812" class="control-button stop" style="display:none" onclick="stopBreathing()">ОСТАНОВИТЬ</button>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">Циклов</div>
+                    <div id="cycles4812" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Время</div>
+                    <div id="time4812" class="stat-value">0:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Меню медитации -->
+        <div id="meditationMenu" class="screen">
+            <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+            
+            <h2 class="page-title">Медитации</h2>
+            <p class="page-subtitle">Практики осознанности</p>
+            
+            <div class="card">
+                <div class="card-title">🧘 Сосредоточение на дыхании</div>
+                <div class="card-description">Базовая практика mindfulness. Наблюдайте за естественным дыханием без изменений.</div>
+                <button class="card-button" onclick="startMeditation('breathing', 5)">НАЧАТЬ (5 минут) →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🌊 Сканирование тела</div>
+                <div class="card-description">Последовательное осознавание всех частей тела от головы до пальцев ног.</div>
+                <button class="card-button" onclick="startMeditation('bodyscan', 10)">НАЧАТЬ (10 минут) →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">💜 Любящая доброта</div>
+                <div class="card-description">Практика культивирования доброжелательности к себе и другим.</div>
+                <button class="card-button" onclick="startMeditation('lovingkindness', 7)">НАЧАТЬ (7 минут) →</button>
+            </div>
+        </div>
+
+        <!-- Экран медитации -->
+        <div id="meditationScreen" class="screen">
+            <button class="back-button" onclick="stopMeditation()">← Завершить</button>
+            
+            <h2 id="meditationTitle" class="page-title">Медитация</h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); font-size: 12px; margin-bottom: 20px;">подсказки меняются каждые 30 секунд</p>
+            
+            <div class="meditation-circle">
+                <div class="phase-text" id="meditationTimer">5:00</div>
+                <div class="phase-subtext">осталось</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-description" id="meditationPrompt" style="text-align: center; margin: 0;">
+                    Устройтесь удобно. Закройте глаза или смягчите взгляд...
+                </div>
+            </div>
+            
+            <button id="pauseBtn" class="control-button" onclick="togglePause()" style="background: #FFA500;">ПАУЗА</button>
+            <button class="control-button stop" onclick="stopMeditation()">ЗАВЕРШИТЬ</button>
+        </div>
+
+        <!-- Меню релаксации -->
+        <div id="relaxationMenu" class="screen">
+            <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+            
+            <h2 class="page-title">Релаксация</h2>
+            <p class="page-subtitle">Снятие напряжения</p>
+            
+            <div class="card">
+                <div class="card-title">💪 Прогрессивная мышечная релаксация</div>
+                <div class="card-description">Последовательное напряжение и расслабление групп мышц для глубокого отдыха.</div>
+                <button class="card-button" onclick="startRelaxation('pmr', 15)">НАЧАТЬ (15 минут) →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🏝️ Визуализация</div>
+                <div class="card-description">Мысленное путешествие в спокойное и безопасное место.</div>
+                <button class="card-button" onclick="startRelaxation('visualization', 10)">НАЧАТЬ (10 минут) →</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🎯 Быстрое снятие напряжения</div>
+                <div class="card-description">Короткие упражнения для разных зон тела в течение дня.</div>
+                <button class="card-button" onclick="startRelaxation('quickrelax', 5)">НАЧАТЬ (5 минут) →</button>
+            </div>
+        </div>
+
+        <!-- Экран релаксации -->
+        <div id="relaxationScreen" class="screen">
+            <button class="back-button" onclick="stopRelaxation()">← Завершить</button>
+            
+            <h2 id="relaxationTitle" class="page-title">Релаксация</h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); font-size: 12px; margin-bottom: 20px;">подсказки меняются каждые 30 секунд</p>
+            
+            <div class="relaxation-circle">
+                <div class="phase-text" id="relaxationTimer">10:00</div>
+                <div class="phase-subtext">осталось</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-description" id="relaxationPrompt" style="text-align: center; margin: 0;">
+                    Устройтесь удобно...
+                </div>
+            </div>
+            
+            <button id="pauseBtnRelax" class="control-button" onclick="togglePauseRelax()" style="background: #FFA500;">ПАУЗА</button>
+            <button class="control-button stop" onclick="stopRelaxation()">ЗАВЕРШИТЬ</button>
+        </div>
+
+        <!-- Заземление -->
+        <div id="grounding" class="screen">
+            <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+            
+            <h2 class="page-title">НЕ ПАНИКУЮ</h2>
+            
+            <div class="grounding-card" id="groundingCard"></div>
+        </div>
+    </div>
+
+    <script>
+        // ДАННЫЕ ТЕСТА
+        const testQuestions = [
+            // 1-10
+            { text: "Я - душа компании", type: "bigfive", trait: "extraversion", reversed: false },
+            { text: "Мне нравится планировать заранее", type: "mbti", dimension: "JP", pole: "J" },
+            { text: "Вы обычно центр внимания в компании", type: "leonhard", scale: "demonstrative" },
+            { text: "Я интересуюсь проблемами других людей", type: "bigfive", trait: "agreeableness", reversed: false },
+            { text: "Я фокусируюсь на реальных фактах и деталях", type: "mbti", dimension: "SN", pole: "S" },
+            { text: "У Вас чаще весёлое и беззаботное настроение", type: "leonhard", scale: "hyperthymic" },
+            { text: "Я всегда готов к делам", type: "bigfive", trait: "conscientiousness", reversed: false },
+            { text: "Я получаю энергию от общения с людьми", type: "mbti", dimension: "EI", pole: "E" },
+            { text: "Я легко впадаю в стресс", type: "bigfive", trait: "neuroticism", reversed: false },
+            { text: "Вы чувствительны к оскорблениям", type: "leonhard", scale: "stuck" },
+            
+            // 11-20
+            { text: "У меня богатое воображение", type: "bigfive", trait: "openness", reversed: false },
+            { text: "Я принимаю решения на основе логики", type: "mbti", dimension: "TF", pole: "T" },
+            { text: "Сделав что-то, Вы долго сомневаетесь в правильности", type: "leonhard", scale: "pedantic" },
+            { text: "Я чувствую себя комфортно рядом с людьми", type: "bigfive", trait: "extraversion", reversed: false },
+            { text: "Я предпочитаю работать в команде", type: "mbti", dimension: "EI", pole: "E" },
+            { text: "Бывает, что Вы злы без оснований", type: "leonhard", scale: "excitable" },
+            { text: "Я сочувствую чувствам других", type: "bigfive", trait: "agreeableness", reversed: false },
+            { text: "Я уделяю внимание деталям", type: "bigfive", trait: "conscientiousness", reversed: false },
+            { text: "Вы серьезный человек", type: "leonhard", scale: "dysthymic" },
+            { text: "Я часто переживаю о вещах", type: "bigfive", trait: "neuroticism", reversed: false },
+            
+            // 21-30
+            { text: "Я предпочитаю практический опыт теории", type: "mbti", dimension: "SN", pole: "S" },
+            { text: "У меня отличные идеи", type: "bigfive", trait: "openness", reversed: false },
+            { text: "Вам было страшно в детстве во время грозы", type: "leonhard", scale: "anxious" },
+            { text: "Я легко завожу друзей", type: "bigfive", trait: "extraversion", reversed: false },
+            { text: "Я люблю иметь четкий распорядок дня", type: "mbti", dimension: "JP", pole: "J" },
+            { text: "У меня мягкое сердце", type: "bigfive", trait: "agreeableness", reversed: false },
+            { text: "Вы способны восторгаться, восхищаться", type: "leonhard", scale: "exalted" },
+            { text: "Я довожу дела до конца", type: "bigfive", trait: "conscientiousness", reversed: false },
+            { text: "Правда важнее, чем такт", type: "mbti", dimension: "TF", pole: "T" },
+            { text: "Меня легко обеспокоить", type: "bigfive", trait: "neuroticism", reversed: false },
+            
+            // 31-40
+            { text: "У Вас наворачиваются слезы в кино или театре", type: "leonhard", scale: "emotive" },
+            { text: "Я быстро понимаю вещи", type: "bigfive", trait: "openness", reversed: false },
+            { text: "Мне нравятся большие вечеринки", type: "mbti", dimension: "EI", pole: "E" },
+            { text: "Я молчу среди незнакомцев", type: "bigfive", trait: "extraversion", reversed: true },
+            { text: "У Вас резко меняется настроение", type: "leonhard", scale: "cyclothymic" },
+            { text: "Я трачу время на помощь другим", type: "bigfive", trait: "agreeableness", reversed: false },
+            { text: "Я доверяю проверенным методам", type: "mbti", dimension: "SN", pole: "S" },
+            { text: "Я следую расписанию", type: "bigfive", trait: "conscientiousness", reversed: false },
+            { text: "Вы охотно выступаете на собраниях", type: "leonhard", scale: "demonstrative" },
+            { text: "У меня частые перепады настроения", type: "bigfive", trait: "neuroticism", reversed: false },
+            
+            // 41-50
+            { text: "Я объективен при принятии решений", type: "mbti", dimension: "TF", pole: "T" },
+            { text: "Мне трудно понять абстрактные идеи", type: "bigfive", trait: "openness", reversed: true },
+            { text: "Вы долго переживаете обиду", type: "leonhard", scale: "stuck" },
+            { text: "Я не люблю привлекать внимание к себе", type: "bigfive", trait: "extraversion", reversed: true },
+            { text: "Мне нравится завершать дела до дедлайна", type: "mbti", dimension: "JP", pole: "J" },
+            { text: "Я не интересуюсь проблемами других людей", type: "bigfive", trait: "agreeableness", reversed: true },
+            { text: "Вы предприимчивы", type: "leonhard", scale: "hyperthymic" },
+            { text: "Я оставляю свои вещи в беспорядке", type: "bigfive", trait: "conscientiousness", reversed: true },
+            { text: "Я люблю думать вслух", type: "mbti", dimension: "EI", pole: "E" },
+            { text: "Вы проверяете, упало ли письмо в почтовый ящик", type: "leonhard", scale: "pedantic" },
+            
+            // 51-60
+            { text: "Я расслаблен большую часть времени", type: "bigfive", trait: "neuroticism", reversed: true },
+            { text: "Мне нравится замечать детали", type: "mbti", dimension: "SN", pole: "S" },
+            { text: "У меня нет хорошего воображения", type: "bigfive", trait: "openness", reversed: true },
+            { text: "У Вас часто подавленное настроение", type: "leonhard", scale: "dysthymic" },
+            { text: "Мне трудно завести разговор", type: "bigfive", trait: "extraversion", reversed: true },
+            { text: "Я ценю справедливость выше милосердия", type: "mbti", dimension: "TF", pole: "T" },
+            { text: "Я чувствую эмоции других", type: "bigfive", trait: "agreeableness", reversed: false },
+            { text: "Вы быстро начинаете злиться или впадать в гнев", type: "leonhard", scale: "excitable" },
+            { text: "Я откладываю дела на потом", type: "bigfive", trait: "conscientiousness", reversed: true },
+            { text: "Я предпочитаю структуру и организацию", type: "mbti", dimension: "JP", pole: "J" },
+            
+            // 61-70
+            { text: "Я легко раздражаюсь", type: "bigfive", trait: "neuroticism", reversed: false },
+            { text: "У Вас бывает чувство внутреннего беспокойства", type: "leonhard", scale: "anxious" },
+            { text: "Я полон идей", type: "bigfive", trait: "openness", reversed: false },
+            { text: "Мне нужно время наедине для восстановления сил", type: "mbti", dimension: "EI", pole: "I" },
+            { text: "Я полон энергии", type: "bigfive", trait: "extraversion", reversed: false },
+            { text: "Я учитываю чувства людей при принятии решений", type: "mbti", dimension: "TF", pole: "F" },
+            { text: "Я доверяю людям", type: "bigfive", trait: "agreeableness", reversed: false },
+            { text: "Ощущение счастья буквально пронизывает Вас", type: "leonhard", scale: "exalted" },
+            { text: "Я люблю порядок", type: "bigfive", trait: "conscientiousness", reversed: false },
+            { text: "Я часто думаю о будущих возможностях", type: "mbti", dimension: "SN", pole: "N" },
+            
+            // 71-80
+            { text: "Я спокойный и уравновешенный", type: "bigfive", trait: "neuroticism", reversed: true },
+            { text: "Вы можете быть приветливым даже с тем, кого не уважаете", type: "leonhard", scale: "demonstrative" },
+            { text: "Я люблю искусство и красоту", type: "bigfive", trait: "openness", reversed: false },
+            { text: "Я предпочитаю работать в одиночестве", type: "mbti", dimension: "EI", pole: "I" },
+            { text: "Вы мягкосердечны", type: "leonhard", scale: "emotive" },
+            { text: "Я предпочитаю оставлять варианты открытыми", type: "mbti", dimension: "JP", pole: "P" },
+            { text: "Вы подвижный человек", type: "leonhard", scale: "hyperthymic" },
+            { text: "Мне интересны абстрактные концепции и теории", type: "mbti", dimension: "SN", pole: "N" },
+            { text: "Гармония в отношениях очень важна для меня", type: "mbti", dimension: "TF", pole: "F" },
+            { text: "Вы энергично отстаиваете свои интересы при несправедливости", type: "leonhard", scale: "stuck" },
+            
+            // 81-90
+            { text: "Мне комфортнее в небольшой компании близких друзей", type: "mbti", dimension: "EI", pole: "I" },
+            { text: "Вы стремитесь во всем соблюдать порядок", type: "leonhard", scale: "pedantic" },
+            { text: "Мне нравится спонтанность", type: "mbti", dimension: "JP", pole: "P" },
+            { text: "Вы расцениваете жизнь пессимистически", type: "leonhard", scale: "dysthymic" },
+            { text: "Я обычно думаю, прежде чем говорить", type: "mbti", dimension: "EI", pole: "I" },
+            { text: "Вы можете ударить человека, если он Вас оскорбит", type: "leonhard", scale: "excitable" },
+            { text: "Я полагаюсь на интуицию и предчувствия", type: "mbti", dimension: "SN", pole: "N" },
+            { text: "Вы очень боязливы", type: "leonhard", scale: "anxious" },
+            { text: "Я сочувствую другим, даже если они неправы", type: "mbti", dimension: "TF", pole: "F" },
+            { text: "Вы часто смеетесь", type: "leonhard", scale: "hyperthymic" },
+            
+            // 91-100
+            { text: "Я хорошо адаптируюсь к изменениям", type: "mbti", dimension: "JP", pole: "P" },
+            { text: "Получился бы из Вас ведущий в концерте", type: "leonhard", scale: "demonstrative" },
+            { text: "Вы переживаете долгое время горести других", type: "leonhard", scale: "emotive" },
+            { text: "Вам трудно входить в темный подвал", type: "leonhard", scale: "anxious" },
+            { text: "Я часто делаю дела в последний момент", type: "mbti", dimension: "JP", pole: "P" },
+            { text: "Вы чувствуете себя на седьмом небе без причин", type: "leonhard", scale: "exalted" },
+            { text: "Вы следите, чтобы вещи были на своих местах", type: "leonhard", scale: "pedantic" },
+            { text: "Трагический фильм вызывает у Вас слезы", type: "leonhard", scale: "emotive" },
+            { text: "Ваше настроение зависит от внешних обстоятельств", type: "leonhard", scale: "cyclothymic" },
+            { text: "Вы считаете свое настроение очень изменчивым", type: "leonhard", scale: "cyclothymic" }
+        ];
+
+        const mbtiTypes = {
+            INTJ: { name: 'Стратег', desc: 'Независимый мыслитель', prof: ['Ученый', 'Инженер', 'Программист'] },
+            INTP: { name: 'Логик', desc: 'Инновационный изобретатель', prof: ['Математик', 'Философ', 'Программист'] },
+            ENTJ: { name: 'Командир', desc: 'Волевой лидер', prof: ['CEO', 'Предприниматель', 'Менеджер'] },
+            ENTP: { name: 'Полемист', desc: 'Любознательный мыслитель', prof: ['Предприниматель', 'Маркетолог'] },
+            INFJ: { name: 'Активист', desc: 'Идеалист с принципами', prof: ['Психолог', 'Писатель', 'Учитель'] },
+            INFP: { name: 'Посредник', desc: 'Добрый альтруист', prof: ['Писатель', 'Художник', 'Психолог'] },
+            ENFJ: { name: 'Тренер', desc: 'Вдохновляющий лидер', prof: ['Учитель', 'HR', 'Коуч'] },
+            ENFP: { name: 'Борец', desc: 'Креативный энтузиаст', prof: ['Журналист', 'Актер', 'Маркетолог'] },
+            ISTJ: { name: 'Администратор', desc: 'Практичный и ответственный', prof: ['Бухгалтер', 'Аудитор', 'Врач'] },
+            ISFJ: { name: 'Защитник', desc: 'Заботливый защитник', prof: ['Медсестра', 'Учитель', 'Библиотекарь'] },
+            ESTJ: { name: 'Менеджер', desc: 'Отличный администратор', prof: ['Менеджер', 'Судья', 'Директор'] },
+            ESFJ: { name: 'Консул', desc: 'Заботливый, общительный', prof: ['Медсестра', 'Учитель', 'Продавец'] },
+            ISTP: { name: 'Виртуоз', desc: 'Смелый экспериментатор', prof: ['Инженер', 'Механик', 'Хирург'] },
+            ISFP: { name: 'Артист', desc: 'Обаятельный художник', prof: ['Художник', 'Музыкант', 'Дизайнер'] },
+            ESTP: { name: 'Делец', desc: 'Энергичный предприниматель', prof: ['Продавец', 'Детектив', 'Спортсмен'] },
+            ESFP: { name: 'Развлекатель', desc: 'Спонтанный энтузиаст', prof: ['Актер', 'Ведущий', 'Гид'] }
+        };
+
+        const bigFiveTraits = {
+            extraversion: { name: 'Экстраверсия', low: { title: 'Интроверт' }, high: { title: 'Экстраверт' } },
+            agreeableness: { name: 'Доброжелательность', low: { title: 'Скептичный' }, high: { title: 'Доброжелательный' } },
+            conscientiousness: { name: 'Добросовестность', low: { title: 'Спонтанный' }, high: { title: 'Организованный' } },
+            neuroticism: { name: 'Нейротизм', low: { title: 'Стабильный' }, high: { title: 'Чувствительный' } },
+            openness: { name: 'Открытость', low: { title: 'Практичный' }, high: { title: 'Творческий' } }
+        };
+
+        const leonhardData = {
+            demonstrative: { name: 'Демонстративность' },
+            stuck: { name: 'Застревание' },
+            pedantic: { name: 'Педантичность' },
+            excitable: { name: 'Возбудимость' },
+            hyperthymic: { name: 'Гипертимность' },
+            dysthymic: { name: 'Дистимность' },
+            anxious: { name: 'Тревожность' },
+            exalted: { name: 'Экзальтированность' },
+            emotive: { name: 'Эмотивность' },
+            cyclothymic: { name: 'Циклотимность' }
+        };
+
+        // ФУНКЦИИ ТЕСТА
+        function initTest() {
+            testAnswers = {};
+            testCurrentQuestion = 0;
+            testShowResults = false;
+            testResults = null;
+            renderTestQuestion();
+        }
+
+        function getQuestionIcon(q) {
+            if (q.type === 'bigfive') return '🌟';
+            if (q.type === 'leonhard') return '🎭';
+            return '🎯';
+        }
+
+        function renderTestQuestion() {
+            const container = document.getElementById('testContent');
+            const q = testQuestions[testCurrentQuestion];
+            const progress = ((testCurrentQuestion + 1) / testQuestions.length) * 100;
+            const answeredCount = Object.keys(testAnswers).length;
+            const isComplete = answeredCount === testQuestions.length;
+
+            let html = `
+                <div class="test-progress-bar">
+                    <div class="test-progress-fill" style="width: ${progress}%"></div>
+                </div>
+                <div class="test-progress-text">
+                    <span>Вопрос ${testCurrentQuestion + 1} из ${testQuestions.length}</span>
+                    <span style="color: #8B2BE2; font-weight: 600;">${answeredCount} ответов</span>
+                </div>
+                
+                <div class="test-question-card test-card-animate">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div class="test-question-badge">
+                            <span>${getQuestionIcon(q)}</span>
+                            <span>Вопрос ${testCurrentQuestion + 1}</span>
+                        </div>
+                        <p class="test-question-text">${q.text}</p>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        ${renderAnswerButtons()}
+                    </div>
+                </div>
+                
+                <div class="test-nav-buttons">
+                    ${testCurrentQuestion > 0 ? '<button class="test-nav-button back" onclick="testPrevious()">← Назад</button>' : ''}
+                    ${testCurrentQuestion === testQuestions.length - 1 && isComplete ? 
+                        '<button class="test-nav-button next" onclick="calculateTestResults()">Результаты ✨</button>' : ''}
+                </div>
+                
+                ${testCurrentQuestion === testQuestions.length - 1 && !isComplete ? `
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p style="color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 600;">⚠️ Ответьте на все вопросы</p>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 11px; margin-top: 5px;">Осталось: ${testQuestions.length - answeredCount}</p>
+                    </div>
+                ` : ''}
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function renderAnswerButtons() {
+            const answers = [
+                { value: 'strongly_agree', label: 'Полностью согласен' },
+                { value: 'agree', label: 'Согласен' },
+                { value: 'neutral', label: 'Нейтрально' },
+                { value: 'disagree', label: 'Не согласен' },
+                { value: 'strongly_disagree', label: 'Полностью не согласен' }
+            ];
+
+            return answers.map(a => {
+                const isSelected = testAnswers[testCurrentQuestion] === a.value;
+                return `<button class="test-answer-button ${isSelected ? 'selected' : ''}" 
+                    onclick="testAnswer('${a.value}')">${a.label}</button>`;
+            }).join('');
+        }
+
+        function testAnswer(value) {
+            testAnswers[testCurrentQuestion] = value;
+            if (testCurrentQuestion < testQuestions.length - 1) {
+                setTimeout(() => {
+                    testCurrentQuestion++;
+                    renderTestQuestion();
+                }, 300);
+            } else {
+                renderTestQuestion();
+            }
+        }
+
+        function testPrevious() {
+            if (testCurrentQuestion > 0) {
+                testCurrentQuestion--;
+                renderTestQuestion();
+            }
+        }
+
+        function generatePortrait(bigFive, mbtiType, leonhard, mbtiScores) {
+            const isIntrovert = mbtiScores.E < mbtiScores.I;
+            const isIntuitive = mbtiScores.S < mbtiScores.N;
+            const isThinking = mbtiScores.T >= mbtiScores.F;
+            const isJudging = mbtiScores.J >= mbtiScores.P;
+            
+            const extraversionLevel = bigFive.extraversion < 40 ? 'низкая' : bigFive.extraversion > 60 ? 'высокая' : 'умеренная';
+            const conscientiousnessLevel = bigFive.conscientiousness < 40 ? 'низкая' : bigFive.conscientiousness > 60 ? 'высокая' : 'умеренная';
+            const neuroticismLevel = bigFive.neuroticism < 40 ? 'низкий' : bigFive.neuroticism > 60 ? 'высокий' : 'умеренный';
+            const opennessLevel = bigFive.openness < 40 ? 'низкая' : bigFive.openness > 60 ? 'высокая' : 'умеренная';
+
+            let intro = `Вы – ${mbtiTypes[mbtiType].name} (${mbtiType}) с ${extraversionLevel} экстраверсией (${bigFive.extraversion}%) и ${opennessLevel} открытостью опыту (${bigFive.openness}%). `;
+            
+            if (isIntrovert) {
+                intro += `Вы черпаете энергию от уединения, предпочитая размышления шумным вечеринкам.`;
+            } else {
+                intro += `Вы получаете энергию от общения, легко заводите знакомства.`;
+            }
+
+            let work = `В работе: ${conscientiousnessLevel} добросовестность (${bigFive.conscientiousness}%). `;
+            if (isJudging && bigFive.conscientiousness > 60) {
+                work += `Вы планировщик - каждая задача продумана, дедлайны учтены.`;
+            } else if (!isJudging) {
+                work += `Вы гибки и адаптивны, предпочитаете спонтанность планам.`;
+            }
+
+            let relations = `В отношениях: `;
+            if (isThinking) {
+                relations += `вы логичны, цените честность выше дипломатии.`;
+            } else {
+                relations += `вы чутки к эмоциям, гармония важнее формальной правоты.`;
+            }
+
+            let stress = `Стресс: `;
+            if (neuroticismLevel === 'низкий') {
+                stress += `вы спокойны в кризисах (${bigFive.neuroticism}%).`;
+            } else if (neuroticismLevel === 'высокий') {
+                stress += `вы чувствительны (${bigFive.neuroticism}%), но это дает эмпатию.`;
+            } else {
+                stress += `здоровый баланс (${bigFive.neuroticism}%).`;
+            }
+
+            let development = `Развитие: `;
+            if (opennessLevel === 'высокая') {
+                development += `вы исследователь (${bigFive.openness}%), любите новое.`;
+            } else {
+                development += `вы практик, доверяете проверенным методам.`;
+            }
+
+            return { intro, work, relations, stress, development };
+        }
+
+        function calculateTestResults() {
+            const bigFiveScores = { extraversion: 0, agreeableness: 0, conscientiousness: 0, neuroticism: 0, openness: 0 };
+            const bigFiveCounts = { extraversion: 0, agreeableness: 0, conscientiousness: 0, neuroticism: 0, openness: 0 };
+            const leonhardScores = {
+                demonstrative: 0, stuck: 0, pedantic: 0, excitable: 0, hyperthymic: 0,
+                dysthymic: 0, anxious: 0, exalted: 0, emotive: 0, cyclothymic: 0
+            };
+            const mbtiScores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+            testQuestions.forEach((q, i) => {
+                const answer = testAnswers[i];
+                let score = 0;
+                
+                if (answer === 'strongly_agree') score = 5;
+                else if (answer === 'agree') score = 4;
+                else if (answer === 'neutral') score = 3;
+                else if (answer === 'disagree') score = 2;
+                else if (answer === 'strongly_disagree') score = 1;
+
+                if (q.type === 'bigfive') {
+                    if (q.reversed) score = 6 - score;
+                    bigFiveScores[q.trait] += score;
+                    bigFiveCounts[q.trait]++;
+                } else if (q.type === 'leonhard') {
+                    if (score >= 4) leonhardScores[q.scale]++;
+                } else if (q.type === 'mbti') {
+                    if (score >= 4) mbtiScores[q.pole]++;
+                    else if (score <= 2) {
+                        const oppositePole = q.dimension === 'EI' ? (q.pole === 'E' ? 'I' : 'E') :
+                                           q.dimension === 'SN' ? (q.pole === 'S' ? 'N' : 'S') :
+                                           q.dimension === 'TF' ? (q.pole === 'T' ? 'F' : 'T') :
+                                           (q.pole === 'J' ? 'P' : 'J');
+                        mbtiScores[oppositePole]++;
+                    }
+                }
+            });
+
+            Object.keys(bigFiveScores).forEach(trait => {
+                const maxScore = bigFiveCounts[trait] * 5;
+                bigFiveScores[trait] = Math.round((bigFiveScores[trait] / maxScore) * 100);
+            });
+
+            const multipliers = {
+                demonstrative: 6, stuck: 6, pedantic: 6, excitable: 8,
+                hyperthymic: 6, dysthymic: 8, anxious: 6, exalted: 8,
+                emotive: 6, cyclothymic: 8
+            };
+            Object.keys(leonhardScores).forEach(scale => {
+                leonhardScores[scale] = Math.round(leonhardScores[scale] * multipliers[scale]);
+            });
+
+            const mbtiType = 
+                (mbtiScores.E >= mbtiScores.I ? 'E' : 'I') +
+                (mbtiScores.S >= mbtiScores.N ? 'S' : 'N') +
+                (mbtiScores.T >= mbtiScores.F ? 'T' : 'F') +
+                (mbtiScores.J >= mbtiScores.P ? 'J' : 'P');
+
+            const portrait = generatePortrait(bigFiveScores, mbtiType, leonhardScores, mbtiScores);
+
+            testResults = { bigFive: bigFiveScores, leonhard: leonhardScores, mbti: mbtiType, mbtiScores, portrait };
+            testShowResults = true;
+            renderTestResults();
+            window.scrollTo(0, 0);
+        }
+
+        function renderTestResults() {
+            const container = document.getElementById('testContent');
+            const r = testResults;
+            const bigFiveTraitsList = ['extraversion', 'agreeableness', 'conscientiousness', 'neuroticism', 'openness'];
+            const leonhardScalesList = Object.keys(leonhardData);
+
+            let html = `
+                <div class="test-results-container">
+                    <h3 style="text-align: center; color: #8B2BE2; font-size: 20px; margin-bottom: 20px;">✨ Ваш психологический портрет</h3>
+                    
+                    <!-- Портрет -->
+                    <div class="test-portrait-card">
+                        <div class="test-portrait-title">📖 Ваша история</div>
+                        <div class="test-portrait-text" style="margin-bottom: 12px;">${r.portrait.intro}</div>
+                        
+                        <div class="test-portrait-section">
+                            <div class="test-portrait-title">💼 Работа</div>
+                            <div class="test-portrait-text">${r.portrait.work}</div>
+                        </div>
+                        
+                        <div class="test-portrait-section">
+                            <div class="test-portrait-title">👥 Отношения</div>
+                            <div class="test-portrait-text">${r.portrait.relations}</div>
+                        </div>
+                        
+                        <div class="test-portrait-section">
+                            <div class="test-portrait-title">⚡ Стресс</div>
+                            <div class="test-portrait-text">${r.portrait.stress}</div>
+                        </div>
+                        
+                        <div class="test-portrait-section">
+                            <div class="test-portrait-title">🎨 Развитие</div>
+                            <div class="test-portrait-text">${r.portrait.development}</div>
+                        </div>
+                    </div>
+                    
+                    <!-- MBTI -->
+                    <div class="test-section-title">🎯 MBTI</div>
+                    <div style="background: linear-gradient(135deg, rgba(138, 43, 226, 0.08), rgba(147, 112, 219, 0.08)); 
+                        border-radius: 15px; padding: 15px; margin-bottom: 15px; border: 2px solid rgba(138, 43, 226, 0.2);">
+                        <div class="test-mbti-badge">${r.mbti}</div>
+                        <div class="test-mbti-name">${mbtiTypes[r.mbti].name}</div>
+                        <div class="test-mbti-desc">${mbtiTypes[r.mbti].desc}</div>
+                        <div style="background: white; border-radius: 10px; padding: 10px; text-align: center;">
+                            <div style="font-weight: 600; color: #8B2BE2; font-size: 11px; margin-bottom: 5px;">💼 Профессии:</div>
+                            <div style="color: #666; font-size: 11px;">${mbtiTypes[r.mbti].prof.join(', ')}</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Big Five -->
+                    <div class="test-section-title">🌟 Big Five</div>
+                    <div style="background: rgba(135, 206, 235, 0.1); border-radius: 15px; padding: 12px; margin-bottom: 15px;">
+                        ${bigFiveTraitsList.map(trait => {
+                            const score = r.bigFive[trait];
+                            const traitData = bigFiveTraits[trait];
+                            const level = score >= 50 ? traitData.high : traitData.low;
+                            return `
+                                <div class="test-trait-bar">
+                                    <div class="test-trait-header">
+                                        <span class="test-trait-name">${traitData.name}</span>
+                                        <span class="test-trait-percent">${score}%</span>
+                                    </div>
+                                    <div class="test-trait-progress">
+                                        <div class="test-trait-fill" style="width: ${score}%"></div>
+                                        <span class="test-trait-label">${level.title}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <!-- Леонгард -->
+                    <div class="test-section-title">🎭 Акцентуации</div>
+                    <div style="background: rgba(147, 112, 219, 0.1); border-radius: 15px; padding: 12px; margin-bottom: 15px;">
+                        ${leonhardScalesList.map(scale => {
+                            const score = r.leonhard[scale];
+                            const data = leonhardData[scale];
+                            let barColor = score >= 19 ? '#e74c3c' : score >= 12 ? '#27ae60' : '#95a5a6';
+                            return `
+                                <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0;">
+                                    <div style="width: 100px; text-align: right; font-size: 11px; font-weight: 500; color: #555;">${data.name}</div>
+                                    <div style="flex: 1; height: 16px; background: #f0f0f0; border-radius: 8px; overflow: hidden;">
+                                        <div style="height: 100%; background: ${barColor}; width: ${Math.min((score/24)*100, 100)}%; transition: width 1s ease;"></div>
+                                    </div>
+                                    <div style="width: 30px; font-weight: 600; font-size: 11px; color: #333;">${score}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <button class="test-restart-button" onclick="handleTestRestart()">🔄 Пройти заново</button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function handleTestRestart() {
+            initTest();
+        }
+
+        function handleTestBack() {
+            if (testShowResults) {
+                initTest();
+            } else {
+                showScreen('testMenu');
+            }
+        }
+
+        // ФУНКЦИИ ТЕСТА RAADS-R
+        function initRaads() {
+            raadsAnswers = {};
+            raadsCurrentQuestion = 0;
+            raadsShowResults = false;
+            raadsResults = null;
+            renderRaadsQuestion();
+        }
+
+        function renderRaadsQuestion() {
+            const container = document.getElementById('raadsContent');
+            const q = raadsQuestions[raadsCurrentQuestion];
+            const progress = ((raadsCurrentQuestion + 1) / raadsQuestions.length) * 100;
+            const answeredCount = Object.keys(raadsAnswers).length;
+            const isComplete = answeredCount === raadsQuestions.length;
+
+            if (raadsShowResults) {
+                renderRaadsResults();
+                return;
+            }
+
+            let html = `
+                <div class="test-progress-bar">
+                    <div class="test-progress-fill" style="width: ${progress}%"></div>
+                </div>
+                <div style="text-align: center; margin-bottom: 20px; color: white; font-size: 13px;">
+                    Вопрос ${raadsCurrentQuestion + 1} из ${raadsQuestions.length} • Отвечено: ${answeredCount}
+                </div>
+                
+                <div class="test-question-card">
+                    <div class="test-question-text">${q.text}</div>
+                    <div class="test-answer-options">
+                        <button class="test-answer-button ${raadsAnswers[raadsCurrentQuestion] === 0 ? 'selected' : ''}" 
+                                onclick="raadsAnswer(0)">
+                            Никогда не было правдой
+                        </button>
+                        <button class="test-answer-button ${raadsAnswers[raadsCurrentQuestion] === 1 ? 'selected' : ''}" 
+                                onclick="raadsAnswer(1)">
+                            Правда только до 16 лет
+                        </button>
+                        <button class="test-answer-button ${raadsAnswers[raadsCurrentQuestion] === 2 ? 'selected' : ''}" 
+                                onclick="raadsAnswer(2)">
+                            Правда только после 16 лет
+                        </button>
+                        <button class="test-answer-button ${raadsAnswers[raadsCurrentQuestion] === 3 ? 'selected' : ''}" 
+                                onclick="raadsAnswer(3)">
+                            Всегда было правдой
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                    <button class="card-button" onclick="raadsPrevious()" 
+                            style="opacity: ${raadsCurrentQuestion > 0 ? '1' : '0.5'}; flex: 0 0 48%;"
+                            ${raadsCurrentQuestion === 0 ? 'disabled' : ''}>
+                        ← Назад
+                    </button>
+                    ${isComplete ? `
+                        <button class="card-button" onclick="calculateRaadsResults()" 
+                                style="flex: 0 0 48%; background: linear-gradient(135deg, #48D1CC, #2E8B9E);">
+                            Результаты →
+                        </button>
+                    ` : `
+                        <div style="flex: 0 0 48%; text-align: center; padding: 12px; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            Ответьте на все вопросы
+                        </div>
+                    `}
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function raadsAnswer(value) {
+            raadsAnswers[raadsCurrentQuestion] = value;
+            
+            if (raadsCurrentQuestion < raadsQuestions.length - 1) {
+                setTimeout(() => {
+                    raadsCurrentQuestion++;
+                    renderRaadsQuestion();
+                }, 300);
+            } else {
+                renderRaadsQuestion();
+            }
+        }
+
+        function raadsPrevious() {
+            if (raadsCurrentQuestion > 0) {
+                raadsCurrentQuestion--;
+                renderRaadsQuestion();
+            }
+        }
+
+        function calculateRaadsResults() {
+            const scores = {
+                social: 0,
+                language: 0,
+                sensory: 0,
+                interests: 0,
+                total: 0
+            };
+
+            raadsQuestions.forEach((q, i) => {
+                const answer = raadsAnswers[i] || 0;
+                const score = q.reverse ? (3 - answer) : answer;
+                scores[q.category] += score;
+                scores.total += score;
+            });
+
+            raadsResults = scores;
+            raadsShowResults = true;
+            renderRaadsResults();
+        }
+
+        function renderRaadsResults() {
+            const container = document.getElementById('raadsContent');
+            const scores = raadsResults;
+            
+            // Интерпретация
+            let interpretation = '';
+            let interpretationColor = '';
+            
+            if (scores.total >= 65) {
+                interpretation = 'Высокая вероятность наличия признаков РАС';
+                interpretationColor = '#FF6B6B';
+            } else if (scores.total >= 45) {
+                interpretation = 'Умеренная вероятность признаков РАС';
+                interpretationColor = '#FFB347';
+            } else {
+                interpretation = 'Низкая вероятность признаков РАС';
+                interpretationColor = '#48D1CC';
+            }
+
+            const html = `
+                <div class="test-results-container">
+                    <div class="test-section-title">📊 Ваши результаты RAADS-R</div>
+                    
+                    <div class="test-portrait-card" style="background: linear-gradient(135deg, rgba(72, 209, 204, 0.2), rgba(46, 139, 158, 0.2)); margin-bottom: 20px;">
+                        <h3 style="color: white; margin: 0 0 10px 0; font-size: 18px;">Общий балл</h3>
+                        <div style="font-size: 48px; font-weight: bold; color: ${interpretationColor}; margin: 10px 0;">
+                            ${scores.total}
+                        </div>
+                        <div style="color: ${interpretationColor}; font-size: 16px; font-weight: 600;">
+                            ${interpretation}
+                        </div>
+                    </div>
+
+                    <div class="test-portrait-card">
+                        <div class="test-section-title">📈 Подшкалы</div>
+                        
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span style="color: #333; font-weight: 600;">Социальные отношения</span>
+                                <span style="color: #2E8B9E; font-weight: bold;">${scores.social}</span>
+                            </div>
+                            <div class="test-trait-bar">
+                                <div style="width: ${(scores.social / 117) * 100}%; background: linear-gradient(90deg, #48D1CC, #2E8B9E); height: 100%; border-radius: 10px;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span style="color: #333; font-weight: 600;">Язык</span>
+                                <span style="color: #5FA3D0; font-weight: bold;">${scores.language}</span>
+                            </div>
+                            <div class="test-trait-bar">
+                                <div style="width: ${(scores.language / 21) * 100}%; background: linear-gradient(90deg, #5FA3D0, #4A90A4); height: 100%; border-radius: 10px;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span style="color: #333; font-weight: 600;">Сенсомоторика</span>
+                                <span style="color: #7BC4DD; font-weight: bold;">${scores.sensory}</span>
+                            </div>
+                            <div class="test-trait-bar">
+                                <div style="width: ${(scores.sensory / 60) * 100}%; background: linear-gradient(90deg, #7BC4DD, #87CEEB); height: 100%; border-radius: 10px;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span style="color: #333; font-weight: 600;">Специфичные интересы</span>
+                                <span style="color: #40E0D0; font-weight: bold;">${scores.interests}</span>
+                            </div>
+                            <div class="test-trait-bar">
+                                <div style="width: ${(scores.interests / 42) * 100}%; background: linear-gradient(90deg, #40E0D0, #20B2AA); height: 100%; border-radius: 10px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="test-portrait-card">
+                        <div class="test-section-title">ℹ️ Интерпретация</div>
+                        <p style="color: #555; line-height: 1.6; margin: 10px 0;">
+                            <strong>Пороговые значения:</strong><br>
+                            • 0-44: Низкая вероятность РАС<br>
+                            • 45-64: Умеренная вероятность<br>
+                            • 65+: Высокая вероятность РАС<br><br>
+                            
+                            <strong>Важно:</strong> RAADS-R является скрининговым инструментом. 
+                            Результаты не являются диагнозом. Для точной диагностики необходима 
+                            консультация специалиста (психиатра или клинического психолога).
+                        </p>
+                    </div>
+
+                    <button class="card-button" onclick="handleRaadsRestart()" 
+                            style="width: 100%; margin-top: 20px; background: linear-gradient(135deg, #48D1CC, #2E8B9E);">
+                        Пройти тест заново
+                    </button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function handleRaadsRestart() {
+            initRaads();
+        }
+
+        function handleRaadsBack() {
+            if (raadsShowResults) {
+                initRaads();
+            } else {
+                showScreen('testMenu');
+            }
+        }
+
+        // УНИВЕРСАЛЬНЫЕ ФУНКЦИИ ДЛЯ КЛИНИЧЕСКИХ ТЕСТОВ
+        function initClinicalTest(testId) {
+            currentClinicalTest = testId;
+            clinicalAnswers = {};
+            clinicalCurrentQuestion = 0;
+            clinicalShowResults = false;
+            renderClinicalQuestion();
+        }
+
+        function renderClinicalQuestion() {
+            const test = clinicalTests[currentClinicalTest];
+            const container = document.getElementById(currentClinicalTest + 'Content');
+            const totalQuestions = test.scaleType === 'audit' ? test.questions.length : test.questions.length;
+            const progress = ((clinicalCurrentQuestion + 1) / totalQuestions) * 100;
+            const answeredCount = Object.keys(clinicalAnswers).length;
+            const isComplete = answeredCount === totalQuestions;
+
+            if (clinicalShowResults) {
+                renderClinicalResults();
+                return;
+            }
+
+            const question = test.scaleType === 'audit' ? test.questions[clinicalCurrentQuestion].q : test.questions[clinicalCurrentQuestion];
+
+            let optionsHtml = '';
+            if (test.scaleType === 'frequency') {
+                optionsHtml = ['Совсем нет', 'Несколько дней', 'Более половины дней', 'Почти каждый день']
+                    .map((opt, i) => `<button class="test-answer-button ${clinicalAnswers[clinicalCurrentQuestion] === i ? 'selected' : ''}" onclick="clinicalAnswer(${i})">${opt}</button>`).join('');
+            } else if (test.scaleType === 'severity') {
+                optionsHtml = ['Совсем нет', 'Немного', 'Умеренно', 'Довольно сильно', 'Очень сильно']
+                    .map((opt, i) => `<button class="test-answer-button ${clinicalAnswers[clinicalCurrentQuestion] === i ? 'selected' : ''}" onclick="clinicalAnswer(${i})">${opt}</button>`).join('');
+            } else if (test.scaleType === 'yesno') {
+                optionsHtml = ['Нет', 'Да']
+                    .map((opt, i) => `<button class="test-answer-button ${clinicalAnswers[clinicalCurrentQuestion] === i ? 'selected' : ''}" onclick="clinicalAnswer(${i})">${opt}</button>`).join('');
+            } else if (test.scaleType === 'eatscale') {
+                optionsHtml = ['Никогда', 'Редко', 'Иногда', 'Часто', 'Обычно', 'Всегда']
+                    .map((opt, i) => `<button class="test-answer-button ${clinicalAnswers[clinicalCurrentQuestion] === i ? 'selected' : ''}" onclick="clinicalAnswer(${i})">${opt}</button>`).join('');
+            } else if (test.scaleType === 'mbiScale') {
+                optionsHtml = ['Никогда', 'Несколько раз в год', 'Раз в месяц', 'Несколько раз в месяц', 'Раз в неделю', 'Несколько раз в неделю', 'Каждый день']
+                    .map((opt, i) => `<button class="test-answer-button ${clinicalAnswers[clinicalCurrentQuestion] === i ? 'selected' : ''}" onclick="clinicalAnswer(${i})">${opt}</button>`).join('');
+            } else if (test.scaleType === 'auditScale') {
+                optionsHtml = test.questions[clinicalCurrentQuestion].options
+                    .map((opt, i) => opt ? `<button class="test-answer-button ${clinicalAnswers[clinicalCurrentQuestion] === i ? 'selected' : ''}" onclick="clinicalAnswer(${i})">${opt}</button>` : '')
+                    .filter(Boolean).join('');
+            } else if (test.scaleType === 'percentage') {
+                optionsHtml = `
+                    <div style="text-align: center; margin: 20px 0;">
+                        <input type="range" min="0" max="100" value="${clinicalAnswers[clinicalCurrentQuestion] || 0}" 
+                               oninput="document.getElementById('percentValue').textContent = this.value + '%'"
+                               onchange="clinicalAnswer(parseInt(this.value))"
+                               style="width: 100%; height: 40px;">
+                        <div id="percentValue" style="color: white; font-size: 24px; margin-top: 10px;">
+                            ${clinicalAnswers[clinicalCurrentQuestion] || 0}%
+                        </div>
+                    </div>
+                `;
+            }
+
+            const html = `
+                <div class="test-progress-bar">
+                    <div class="test-progress-fill" style="width: ${progress}%"></div>
+                </div>
+                <div style="text-align: center; margin-bottom: 20px; color: white; font-size: 13px;">
+                    Вопрос ${clinicalCurrentQuestion + 1} из ${totalQuestions} • Отвечено: ${answeredCount}
+                </div>
+                
+                <div class="test-question-card">
+                    <div class="test-question-text">${question}</div>
+                    <div class="test-answer-options">${optionsHtml}</div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                    <button class="card-button" onclick="clinicalPrevious()" 
+                            style="opacity: ${clinicalCurrentQuestion > 0 ? '1' : '0.5'}; flex: 0 0 48%;"
+                            ${clinicalCurrentQuestion === 0 ? 'disabled' : ''}>
+                        ← Назад
+                    </button>
+                    ${isComplete ? `
+                        <button class="card-button" onclick="calculateClinicalResults()" 
+                                style="flex: 0 0 48%; background: linear-gradient(135deg, #48D1CC, #2E8B9E);">
+                            Результаты →
+                        </button>
+                    ` : `
+                        <div style="flex: 0 0 48%; text-align: center; padding: 12px; color: rgba(255,255,255,0.6); font-size: 13px;">
+                            Ответьте на все вопросы
+                        </div>
+                    `}
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function clinicalAnswer(value) {
+            clinicalAnswers[clinicalCurrentQuestion] = value;
+            
+            if (clinicalCurrentQuestion < (clinicalTests[currentClinicalTest].scaleType === 'audit' ? clinicalTests[currentClinicalTest].questions.length : clinicalTests[currentClinicalTest].questions.length) - 1) {
+                setTimeout(() => {
+                    clinicalCurrentQuestion++;
+                    renderClinicalQuestion();
+                }, 300);
+            } else {
+                renderClinicalQuestion();
+            }
+        }
+
+        function clinicalPrevious() {
+            if (clinicalCurrentQuestion > 0) {
+                clinicalCurrentQuestion--;
+                renderClinicalQuestion();
+            }
+        }
+
+        function calculateClinicalResults() {
+            const test = clinicalTests[currentClinicalTest];
+            let totalScore = 0;
+            
+            if (test.scaleType === 'eatscale') {
+                // EAT-26: Никогда(0), Редко(1), Иногда(2), Часто(3), Обычно(4), Всегда(5)
+                // Баллы: Никогда=0, Редко=0, Иногда=0, Часто=1, Обычно=2, Всегда=3
+                // Вопрос 26 (индекс 25) - обратный: Никогда=3, Редко=2, Иногда=1, остальные=0
+                Object.keys(clinicalAnswers).forEach(i => {
+                    const val = clinicalAnswers[i];
+                    if (parseInt(i) === 25) { // вопрос 26 - обратный
+                        if (val === 0) totalScore += 3;      // Никогда
+                        else if (val === 1) totalScore += 2; // Редко
+                        else if (val === 2) totalScore += 1; // Иногда
+                        // Часто/Обычно/Всегда = 0 баллов
+                    } else {
+                        if (val === 3) totalScore += 1;      // Часто
+                        else if (val === 4) totalScore += 2; // Обычно
+                        else if (val === 5) totalScore += 3; // Всегда
+                        // Никогда/Редко/Иногда = 0 баллов
+                    }
+                });
+            } else if (test.scaleType === 'auditScale') {
+                // AUDIT: баллы 0-4 для каждого вопроса
+                Object.values(clinicalAnswers).forEach(val => {
+                    totalScore += val;
+                });
+            } else if (test.scaleType === 'percentage') {
+                // DES: средний процент
+                const sum = Object.values(clinicalAnswers).reduce((a, b) => a + b, 0);
+                totalScore = Math.round(sum / test.questions.length);
+            } else if (test.scaleType === 'mbiScale') {
+                // MBI: подсчёт всех подшкал вместе для общего выгорания
+                // Эмоциональное истощение (вопросы 1,2,3,6,8,13,14,16,20): высокое=27+
+                // Деперсонализация (вопросы 5,10,11,15,22): высокое=13+
+                // Личные достижения (вопросы 4,7,9,12,17,18,19,21): низкое=31- (обратная шкала)
+                // Для простоты используем суммарный балл
+                Object.values(clinicalAnswers).forEach(val => {
+                    totalScore += val;
+                });
+            } else {
+                // Остальные: простая сумма
+                Object.values(clinicalAnswers).forEach(val => {
+                    totalScore += val;
+                });
+            }
+
+            clinicalShowResults = true;
+            const interpretation = test.interpretation(totalScore);
+            
+            renderClinicalResultsDisplay(totalScore, interpretation);
+        }
+
+        function renderClinicalResultsDisplay(score, interpretation) {
+            const test = clinicalTests[currentClinicalTest];
+            const container = document.getElementById(currentClinicalTest + 'Content');
+            
+            const html = `
+                <div class="test-results-container">
+                    <div class="test-section-title">${test.icon} Результаты ${test.name}</div>
+                    
+                    <div class="test-portrait-card" style="background: linear-gradient(135deg, rgba(72, 209, 204, 0.2), rgba(46, 139, 158, 0.2)); margin-bottom: 20px;">
+                        <h3 style="color: white; margin: 0 0 10px 0; font-size: 18px;">${test.fullName}</h3>
+                        <div style="font-size: 48px; font-weight: bold; color: ${interpretation.color}; margin: 10px 0;">
+                            ${score}
+                        </div>
+                        <div style="color: ${interpretation.color}; font-size: 16px; font-weight: 600;">
+                            ${interpretation.level}
+                        </div>
+                        <div style="color: white; font-size: 14px; margin-top: 10px; line-height: 1.5;">
+                            ${interpretation.text}
+                        </div>
+                    </div>
+
+                    <div class="test-portrait-card">
+                        <div class="test-section-title">ℹ️ Важная информация</div>
+                        <p style="color: #555; line-height: 1.6; margin: 10px 0;">
+                            Этот тест является скрининговым инструментом и не заменяет профессиональную диагностику. 
+                            Результаты указывают на возможное наличие симптомов, но не являются диагнозом.
+                            <br><br>
+                            Для точной оценки и получения помощи обратитесь к квалифицированному специалисту 
+                            (психотерапевту, психиатру или клиническому психологу).
+                        </p>
+                    </div>
+
+                    <button class="card-button" onclick="restartClinicalTest()" 
+                            style="width: 100%; margin-top: 20px; background: linear-gradient(135deg, #48D1CC, #2E8B9E);">
+                        Пройти тест заново
+                    </button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function renderClinicalResults() {
+            // Эта функция вызывается из renderClinicalQuestion
+            calculateClinicalResults();
+        }
+
+        function restartClinicalTest() {
+            initClinicalTest(currentClinicalTest);
+        }
+
+        function handleClinicalBack() {
+            if (clinicalShowResults) {
+                initClinicalTest(currentClinicalTest);
+            } else {
+                showScreen('testMenu');
+            }
+        }
+
+        // ПЕРЕМЕННЫЕ ТЕСТА ЛИЧНОСТИ
+        let testAnswers = {};
+        let testCurrentQuestion = 0;
+        let testShowResults = false;
+        let testResults = null;
+
+        // ПЕРЕМЕННЫЕ ТЕСТА RAADS-R
+        let raadsAnswers = {};
+        let raadsCurrentQuestion = 0;
+        let raadsShowResults = false;
+        let raadsResults = null;
+
+        // ДАННЫЕ ЗАЗЕМЛЕНИЯ
+        const groundingSteps = [
+            { type: 'intro', title: 'Техника заземления 5-4-3-2-1', subtitle: 'Помогает быстро справиться с паникой и вернуться в "здесь и сейчас".\n\nДелайте медленно и вдумчиво. На каждый пункт тратьте 30-60 секунд.' },
+            { number: '5', title: 'ПОСМОТРИТЕ', description: 'Назовите 5 вещей, которые вы видите вокруг себя', example: 'Например: окно, стол, телефон, дверь, лампа' },
+            { number: '4', title: 'ПОТРОГАЙТЕ', description: 'Прикоснитесь к 4 разным поверхностям и ощутите их текстуру', example: 'Например: ткань одежды, край стола, волосы, телефон' },
+            { number: '3', title: 'ПОСЛУШАЙТЕ', description: 'Назовите 3 звука, которые вы слышите прямо сейчас', example: 'Например: ваше дыхание, шум улицы, тиканье часов' },
+            { number: '2', title: 'УЛОВИТЕ', description: 'Назовите 2 запаха, которые вы чувствуете', example: 'Например: кофе, свежий воздух, или запах одежды' },
+            { number: '1', title: 'ПОЧУВСТВУЙТЕ', description: 'Сосредоточьтесь на 1 вкусе во рту', example: 'Например: мята, кофе или просто вкус слюны' },
+            { type: 'outro', title: 'Отличная работа! 🌟', subtitle: 'Вы вернулись в настоящий момент.\n\nИспользуйте эту технику когда почувствуете:\n• Начало паники\n• Накручивание себя\n• Ощущение нереальности\n• Зацикливание на страхах' }
+        ];
+
+        // ВОПРОСЫ ТЕСТА RAADS-R
+        const raadsQuestions = [
+            // Социальные отношения (Social Relatedness) - 39 вопросов
+            { text: 'Я часто использую слова и фразы из фильмов и книг в повседневных разговорах', category: 'social', reverse: false },
+            { text: 'Мне комфортнее находиться в компании животных, чем людей', category: 'social', reverse: false },
+            { text: 'Я стараюсь копировать то, как другие люди ведут себя в социальных ситуациях', category: 'social', reverse: false },
+            { text: 'Я часто говорю вещи, не задумываясь, как это повлияет на других', category: 'social', reverse: false },
+            { text: 'Мне трудно понять, что думают или чувствуют другие люди', category: 'social', reverse: false },
+            { text: 'Я могу общаться с людьми на вечеринках и в других социальных ситуациях', category: 'social', reverse: true },
+            { text: 'Я не могу представить, каково это быть кем-то другим', category: 'social', reverse: false },
+            { text: 'Мне трудно понять юмор, который понятен большинству людей', category: 'social', reverse: false },
+            { text: 'Мне легко читать между строк, когда кто-то говорит со мной', category: 'social', reverse: true },
+            { text: 'Я знаю, когда мне говорят что-то, чего на самом деле не имеют в виду', category: 'social', reverse: true },
+            { text: 'Я легко улавливаю социальные намёки', category: 'social', reverse: true },
+            { text: 'Мне трудно начинать разговор с незнакомыми людьми', category: 'social', reverse: false },
+            { text: 'Я предпочитаю делать что-то в одиночку, а не с другими', category: 'social', reverse: false },
+            { text: 'Я чувствую себя неловко в социальных ситуациях', category: 'social', reverse: false },
+            { text: 'Мне трудно понять правила вежливого поведения', category: 'social', reverse: false },
+            { text: 'Я способен понимать, когда кто-то заинтересован в разговоре со мной', category: 'social', reverse: true },
+            { text: 'Я часто говорю слишком громко или слишком тихо', category: 'social', reverse: false },
+            { text: 'Я часто не замечаю, когда люди хотят закончить разговор', category: 'social', reverse: false },
+            { text: 'Мне трудно поддерживать дружбу', category: 'social', reverse: false },
+            { text: 'Я часто говорю о своих интересах, даже если другим это неинтересно', category: 'social', reverse: false },
+            { text: 'Я понимаю, когда уместно утешить кого-то, кто расстроен', category: 'social', reverse: true },
+            { text: 'Мне трудно понять выражения лиц людей', category: 'social', reverse: false },
+            { text: 'Я могу легко предсказать, что кто-то сделает дальше', category: 'social', reverse: true },
+            { text: 'Мне легко присоединиться к группе людей', category: 'social', reverse: true },
+            { text: 'Мне трудно понимать намерения других людей', category: 'social', reverse: false },
+            { text: 'Я часто обижаю людей, не понимая, почему', category: 'social', reverse: false },
+            { text: 'Я могу понять точку зрения других людей', category: 'social', reverse: true },
+            { text: 'Я знаю, когда кто-то слушает меня', category: 'social', reverse: true },
+            { text: 'Мне нравится знакомиться с новыми людьми', category: 'social', reverse: true },
+            { text: 'Я чувствую себя неловко на свиданиях', category: 'social', reverse: false },
+            { text: 'Мне трудно понять групповые шутки', category: 'social', reverse: false },
+            { text: 'Я часто пропускаю социальные сигналы', category: 'social', reverse: false },
+            { text: 'Я могу понять, когда кто-то притворяется', category: 'social', reverse: true },
+            { text: 'Мне комфортно в больших компаниях', category: 'social', reverse: true },
+            { text: 'Я часто чувствую себя одиноким в окружении людей', category: 'social', reverse: false },
+            { text: 'Мне легко поддерживать разговор на светские темы', category: 'social', reverse: true },
+            { text: 'Я часто не понимаю, почему люди делают то, что делают', category: 'social', reverse: false },
+            { text: 'Я могу легко интерпретировать язык тела', category: 'social', reverse: true },
+            { text: 'Мне трудно работать в команде', category: 'social', reverse: false },
+            
+            // Язык (Language) - 7 вопросов
+            { text: 'Я использую фразы, которые другие люди считают странными', category: 'language', reverse: false },
+            { text: 'Я понимаю переносный смысл слов', category: 'language', reverse: true },
+            { text: 'Мне трудно понять сарказм', category: 'language', reverse: false },
+            { text: 'Я говорю очень буквально', category: 'language', reverse: false },
+            { text: 'Мне трудно следить за быстрыми разговорами', category: 'language', reverse: false },
+            { text: 'Я понимаю, когда кто-то использует метафоры', category: 'language', reverse: true },
+            { text: 'Я часто повторяю слова или фразы снова и снова', category: 'language', reverse: false },
+            
+            // Сенсомоторные особенности (Sensory Motor) - 20 вопросов
+            { text: 'Меня отвлекают звуки, которые другие не замечают', category: 'sensory', reverse: false },
+            { text: 'Некоторые обычные звуки кажутся мне болезненно громкими', category: 'sensory', reverse: false },
+            { text: 'Меня беспокоят яркие огни', category: 'sensory', reverse: false },
+            { text: 'Я чувствителен к определённым тканям или текстурам', category: 'sensory', reverse: false },
+            { text: 'Мне неприятны определённые запахи, которые не беспокоят других', category: 'sensory', reverse: false },
+            { text: 'Я чувствую себя некомфортно в толпе', category: 'sensory', reverse: false },
+            { text: 'Я люблю качаться или вращаться', category: 'sensory', reverse: false },
+            { text: 'Я плохо переношу боль', category: 'sensory', reverse: false },
+            { text: 'Я чувствителен к изменениям температуры', category: 'sensory', reverse: false },
+            { text: 'Мне нравятся определённые текстуры пищи', category: 'sensory', reverse: false },
+            { text: 'Я неловок в движениях', category: 'sensory', reverse: false },
+            { text: 'Я избегаю некоторых занятий из-за неприятных ощущений', category: 'sensory', reverse: false },
+            { text: 'Мне трудно фильтровать фоновый шум', category: 'sensory', reverse: false },
+            { text: 'Я замечаю мелкие детали, которые другие пропускают', category: 'sensory', reverse: false },
+            { text: 'Меня беспокоят определённые виды освещения', category: 'sensory', reverse: false },
+            { text: 'Я предпочитаю носить одежду из определённых материалов', category: 'sensory', reverse: false },
+            { text: 'Мне трудно терпеть прикосновения', category: 'sensory', reverse: false },
+            { text: 'Я чувствую себя перегруженным в шумных местах', category: 'sensory', reverse: false },
+            { text: 'Мне нужно трогать или чувствовать определённые предметы', category: 'sensory', reverse: false },
+            { text: 'Я делаю повторяющиеся движения, когда нервничаю', category: 'sensory', reverse: false },
+            
+            // Циркумскриптные интересы (Circumscribed Interests) - 14 вопросов
+            { text: 'У меня есть интересы, которыми я увлекаюсь очень интенсивно', category: 'interests', reverse: false },
+            { text: 'Я могу сосредоточиться на деталях, которые другие упускают', category: 'interests', reverse: false },
+            { text: 'Я придерживаюсь строгого распорядка дня', category: 'interests', reverse: false },
+            { text: 'Изменения в моём распорядке расстраивают меня', category: 'interests', reverse: false },
+            { text: 'Я собираю информацию о моих интересах', category: 'interests', reverse: false },
+            { text: 'Я склонен зацикливаться на определённых темах', category: 'interests', reverse: false },
+            { text: 'Я могу часами заниматься тем, что мне интересно', category: 'interests', reverse: false },
+            { text: 'Мне нравится упорядочивать вещи определённым образом', category: 'interests', reverse: false },
+            { text: 'Я расстраиваюсь, когда вещи не на своих местах', category: 'interests', reverse: false },
+            { text: 'Мне нравятся повторяющиеся действия', category: 'interests', reverse: false },
+            { text: 'Я предпочитаю делать одно и то же снова и снова', category: 'interests', reverse: false },
+            { text: 'Мне трудно переключаться между задачами', category: 'interests', reverse: false },
+            { text: 'Я увлекаюсь необычными темами', category: 'interests', reverse: false },
+            { text: 'Мне нравится знать все детали о моих интересах', category: 'interests', reverse: false }
+        ];
+
+        // УНИВЕРСАЛЬНАЯ СИСТЕМА КЛИНИЧЕСКИХ ТЕСТОВ
+        const clinicalTests = {
+            phq9: {
+                name: 'PHQ-9',
+                fullName: 'Patient Health Questionnaire-9',
+                icon: '😔',
+                scaleType: 'frequency', // 0-3: Совсем нет, несколько дней, более половины дней, почти каждый день
+                questions: [
+                    'Отсутствие интереса или удовольствия от деятельности',
+                    'Подавленность, депрессия или чувство безнадёжности',
+                    'Трудности с засыпанием, сном или слишком долгий сон',
+                    'Усталость или отсутствие энергии',
+                    'Плохой аппетит или переедание',
+                    'Плохое мнение о себе, ощущение себя неудачником или разочарование в себе/семье',
+                    'Трудности с концентрацией (например, при чтении газеты или просмотре ТВ)',
+                    'Замедленность движений или речи (или наоборот, беспокойность)',
+                    'Мысли о том, что лучше было бы умереть или причинить себе вред'
+                ],
+                interpretation: (score) => {
+                    if (score <= 4) return { level: 'Минимальная', color: '#48D1CC', text: 'Депрессивные симптомы минимальны или отсутствуют' };
+                    if (score <= 9) return { level: 'Лёгкая', color: '#90EE90', text: 'Лёгкие депрессивные симптомы' };
+                    if (score <= 14) return { level: 'Умеренная', color: '#FFB347', text: 'Умеренная депрессия. Рекомендуется консультация специалиста' };
+                    if (score <= 19) return { level: 'Умеренно-тяжёлая', color: '#FF8C69', text: 'Умеренно-тяжёлая депрессия. Необходима консультация специалиста' };
+                    return { level: 'Тяжёлая', color: '#FF6B6B', text: 'Тяжёлая депрессия. Срочно обратитесь к специалисту' };
+                }
+            },
+            
+            gad7: {
+                name: 'GAD-7',
+                fullName: 'Generalized Anxiety Disorder-7',
+                icon: '😰',
+                scaleType: 'frequency',
+                questions: [
+                    'Чувство нервозности, тревоги или напряжения',
+                    'Неспособность прекратить беспокоиться или контролировать беспокойство',
+                    'Чрезмерное беспокойство по различным поводам',
+                    'Трудности с расслаблением',
+                    'Такое беспокойство, что трудно усидеть на месте',
+                    'Раздражительность',
+                    'Чувство страха, что может случиться что-то ужасное'
+                ],
+                interpretation: (score) => {
+                    if (score <= 4) return { level: 'Минимальная', color: '#48D1CC', text: 'Тревожные симптомы минимальны' };
+                    if (score <= 9) return { level: 'Лёгкая', color: '#90EE90', text: 'Лёгкая тревога' };
+                    if (score <= 14) return { level: 'Умеренная', color: '#FFB347', text: 'Умеренная тревога. Рекомендуется консультация' };
+                    return { level: 'Тяжёлая', color: '#FF6B6B', text: 'Тяжёлая тревога. Обратитесь к специалисту' };
+                }
+            },
+            
+            asrs: {
+                name: 'ASRS',
+                fullName: 'Adult ADHD Self-Report Scale',
+                icon: '🎯',
+                scaleType: 'frequency',
+                questions: [
+                    'Как часто вы испытываете трудности с завершением последних деталей проекта после завершения сложных частей?',
+                    'Как часто у вас возникают трудности с организацией задач, когда требуется выполнить задание?',
+                    'Как часто у вас возникают проблемы с запоминанием встреч или обязательств?',
+                    'Когда у вас есть задача, требующая много размышлений, как часто вы избегаете её начала или откладываете?',
+                    'Как часто вы ёрзаете или крутитесь, когда должны долго сидеть?',
+                    'Как часто вы чувствуете себя чрезмерно активным, как будто вас что-то подталкивает?',
+                    'Как часто вы допускаете небрежные ошибки, когда работаете над скучным проектом?',
+                    'Как часто вам трудно удерживать внимание при выполнении скучных или повторяющихся задач?',
+                    'Как часто у вас возникают трудности с концентрацией на том, что люди говорят вам?',
+                    'Как часто вы теряете вещи, необходимые для выполнения задач?',
+                    'Как часто вас отвлекают посторонние звуки или движения?',
+                    'Как часто вы встаёте с места на встречах или в ситуациях, когда от вас ожидается сидеть?',
+                    'Как часто вы чувствуете беспокойство или суету?',
+                    'Как часто вам трудно расслабиться, когда у вас есть время для себя?',
+                    'Как часто вы слишком много говорите в социальных ситуациях?',
+                    'Как часто вы заканчиваете предложения людей прежде, чем они могут закончить их сами?',
+                    'Как часто вам трудно ждать своей очереди в ситуациях, когда это требуется?',
+                    'Как часто вы прерываете других, когда они заняты?'
+                ],
+                interpretation: (score) => {
+                    // Первые 6 вопросов (часть A) - скрининг
+                    if (score <= 15) return { level: 'Низкая вероятность', color: '#48D1CC', text: 'Низкая вероятность СДВГ' };
+                    if (score <= 30) return { level: 'Возможно', color: '#FFB347', text: 'Возможно СДВГ. Рекомендуется консультация специалиста' };
+                    return { level: 'Вероятно', color: '#FF6B6B', text: 'Высокая вероятность СДВГ. Необходима диагностика' };
+                }
+            },
+            
+            mdq: {
+                name: 'MDQ',
+                fullName: 'Mood Disorder Questionnaire',
+                icon: '🎭',
+                scaleType: 'yesno', // Да/Нет
+                questions: [
+                    'Были ли у вас периоды, когда вы чувствовали себя настолько хорошо или полным энергии, что окружающие думали, что вы не в себе?',
+                    'Были ли периоды сильной раздражительности, когда вы кричали на людей или начинали драки?',
+                    'Чувствовали ли вы себя более уверенным, чем обычно?',
+                    'Спали ли вы меньше обычного и не чувствовали себя уставшим?',
+                    'Были ли вы более разговорчивы или говорили быстрее, чем обычно?',
+                    'Мысли мчались в вашей голове, или вы не могли замедлить свой ум?',
+                    'Вас так легко отвлекали внешние раздражители, что вам было трудно концентрироваться?',
+                    'У вас было больше энергии, чем обычно?',
+                    'Были ли вы более активны или делали больше вещей, чем обычно?',
+                    'Были ли вы более социально активны - например, звонили друзьям посреди ночи?',
+                    'Были ли вы более заинтересованы в сексе, чем обычно?',
+                    'Делали ли вы вещи, которые были необычны для вас или которые другие сочли бы чрезмерными, глупыми или рискованными?',
+                    'Тратили ли вы деньги так, что это создавало проблемы для вас или вашей семьи?'
+                ],
+                interpretation: (score) => {
+                    if (score < 7) return { level: 'Отрицательный', color: '#48D1CC', text: 'Низкая вероятность биполярного расстройства' };
+                    return { level: 'Положительный', color: '#FF6B6B', text: 'Возможно биполярное расстройство. Обратитесь к психиатру для диагностики' };
+                }
+            },
+            
+            pcl5: {
+                name: 'PCL-5',
+                fullName: 'PTSD Checklist for DSM-5',
+                icon: '💥',
+                scaleType: 'severity', // 0-4: Совсем нет, немного, умеренно, довольно сильно, очень сильно
+                questions: [
+                    'Повторяющиеся, тревожные и нежелательные воспоминания о стрессовом опыте',
+                    'Повторяющиеся тревожные сны о стрессовом опыте',
+                    'Внезапное ощущение или действие так, как будто стрессовый опыт происходит снова',
+                    'Сильное эмоциональное расстройство, когда что-то напоминает о стрессовом опыте',
+                    'Сильные физические реакции, когда что-то напоминает о стрессовом опыте',
+                    'Избегание воспоминаний, мыслей или чувств, связанных со стрессовым опытом',
+                    'Избегание внешних напоминаний о стрессовом опыте',
+                    'Неспособность вспомнить важные части стрессового опыта',
+                    'Сильные негативные убеждения о себе, других людях или мире',
+                    'Обвинение себя или других в стрессовом опыте или его последствиях',
+                    'Сильные негативные чувства (страх, ужас, гнев, вина, стыд)',
+                    'Потеря интереса к деятельности',
+                    'Чувство отстранённости или отчуждённости от других людей',
+                    'Неспособность испытывать положительные чувства',
+                    'Раздражительное поведение, вспышки гнева или агрессивное поведение',
+                    'Рискованное или саморазрушительное поведение',
+                    'Быть "начеку" или настороже',
+                    'Чувство нервозности или лёгкая испуганность',
+                    'Трудности с концентрацией',
+                    'Проблемы с засыпанием или сном'
+                ],
+                interpretation: (score) => {
+                    if (score < 33) return { level: 'Ниже порога', color: '#48D1CC', text: 'Симптомы ПТСР ниже клинического порога' };
+                    if (score < 45) return { level: 'Умеренные', color: '#FFB347', text: 'Умеренные симптомы ПТСР. Рекомендуется консультация' };
+                    return { level: 'Выраженные', color: '#FF6B6B', text: 'Выраженные симптомы ПТСР. Необходима помощь специалиста' };
+                }
+            },
+            
+            ocir: {
+                name: 'OCI-R',
+                fullName: 'Obsessive-Compulsive Inventory-Revised',
+                icon: '🔄',
+                scaleType: 'severity',
+                questions: [
+                    'Я скопил так много вещей, что они мешают',
+                    'Я многократно проверяю вещи (газовую плиту, дверные замки и т.д.)',
+                    'Меня беспокоит, что мои небрежность или невнимательность могут навредить мне или кому-то ещё',
+                    'У меня есть мысли о причинении вреда, которые мне трудно контролировать',
+                    'Я мою руки чаще или дольше, чем необходимо',
+                    'Я должен повторять определённые числа',
+                    'Я проверяю вещи чаще, чем необходимо',
+                    'Меня беспокоит, что я могу сказать или сделать что-то неловкое в обществе',
+                    'Я нахожу трудным прикасаться к предмету, когда я знаю, что его трогали незнакомцы',
+                    'Я нахожу трудным контролировать свои мысли',
+                    'Я собираю вещи, которые мне не нужны',
+                    'Я многократно проверяю дверные замки, окна и ящики',
+                    'Меня расстраивают нежелательные мысли, которые приходят мне в голову против моей воли',
+                    'Я избегаю выбрасывать вещи, потому что боюсь, что они могут понадобиться позже',
+                    'Я многократно проверяю газовые или водопроводные краны и выключатели света',
+                    'Мне нужно делать вещи снова и снова, пока это не будет сделано "правильно"',
+                    'Меня беспокоит, что я могу потерять вещи',
+                    'У меня есть мысли о сексуальных актах, которые беспокоят меня'
+                ],
+                interpretation: (score) => {
+                    if (score < 21) return { level: 'Низкий', color: '#48D1CC', text: 'Низкий уровень ОКР симптомов' };
+                    if (score < 35) return { level: 'Умеренный', color: '#FFB347', text: 'Умеренный уровень. Рекомендуется консультация' };
+                    return { level: 'Высокий', color: '#FF6B6B', text: 'Высокий уровень ОКР симптомов. Обратитесь к специалисту' };
+                }
+            },
+            
+            eat26: {
+                name: 'EAT-26',
+                fullName: 'Eating Attitudes Test',
+                icon: '🍽️',
+                scaleType: 'eatscale', // Специальная шкала: всегда, обычно, часто, иногда, редко, никогда
+                questions: [
+                    'Меня пугает мысль, что я толстею',
+                    'Я избегаю есть, когда голоден',
+                    'Еда занимает мои мысли',
+                    'У меня были периоды, когда я не могла контролировать приём пищи',
+                    'Я разрезаю еду на маленькие кусочки',
+                    'Я знаю калорийность пищи, которую ем',
+                    'Я избегаю продуктов с высоким содержанием углеводов',
+                    'Другие хотят, чтобы я ела больше',
+                    'Меня рвёт после еды',
+                    'Я испытываю сильную вину после еды',
+                    'Меня занимает мысль о том, чтобы стать худее',
+                    'Я думаю о сжигании калорий, когда занимаюсь спортом',
+                    'Другие люди думают, что я слишком худая',
+                    'Меня занимает мысль о жире на моём теле',
+                    'На то, чтобы поесть, у меня уходит больше времени, чем у других',
+                    'Я избегаю продуктов с сахаром',
+                    'Я ем диетические продукты',
+                    'Еда контролирует мою жизнь',
+                    'Я проявляю самоконтроль в отношении еды',
+                    'Другие заставляют меня есть',
+                    'Я трачу слишком много времени и мыслей на еду',
+                    'Мне некомфортно есть сладости',
+                    'Я сижу на диете',
+                    'Мне нравится чувство пустого желудка',
+                    'У меня есть импульс вырвать после еды',
+                    'Мне нравится пробовать новые, калорийные блюда'
+                ],
+                interpretation: (score) => {
+                    if (score < 20) return { level: 'Низкий риск', color: '#48D1CC', text: 'Низкий риск расстройства пищевого поведения' };
+                    return { level: 'Высокий риск', color: '#FF6B6B', text: 'Высокий риск РПП. Рекомендуется консультация специалиста' };
+                }
+            },
+            
+            mbi: {
+                name: 'MBI',
+                fullName: 'Maslach Burnout Inventory',
+                icon: '🔥',
+                scaleType: 'mbiScale', // 0-6: Никогда, несколько раз в год, раз в месяц, несколько раз в месяц, раз в неделю, несколько раз в неделю, каждый день
+                questions: [
+                    'Я чувствую эмоциональное опустошение от работы',
+                    'Я чувствую себя уставшим в конце рабочего дня',
+                    'Я чувствую усталость, когда встаю утром и мне нужно идти на работу',
+                    'Я легко могу понять чувства людей, с которыми работаю',
+                    'Я чувствую, что обращаюсь с некоторыми людьми как с безличными объектами',
+                    'Работа с людьми весь день требует больших усилий',
+                    'Я эффективно справляюсь с проблемами людей',
+                    'Я чувствую себя выгоревшим от работы',
+                    'Я чувствую, что положительно влияю на людей через свою работу',
+                    'Я стал более чёрствым по отношению к людям с тех пор, как начал эту работу',
+                    'Я беспокоюсь, что работа ожесточает меня эмоционально',
+                    'Я чувствую себя очень энергичным',
+                    'Я чувствую разочарование в работе',
+                    'Я чувствую, что работаю слишком усердно',
+                    'Меня не очень волнует, что происходит с людьми, с которыми я работаю',
+                    'Работа непосредственно с людьми вызывает у меня стресс',
+                    'Я легко создаю расслабленную атмосферу с людьми, с которыми работаю',
+                    'Я чувствую воодушевление после работы с людьми',
+                    'Я достиг многих стоящих вещей в этой работе',
+                    'Я чувствую себя на пределе',
+                    'Я спокойно справляюсь с эмоциональными проблемами',
+                    'Я чувствую, что люди обвиняют меня в своих проблемах'
+                ],
+                interpretation: (score) => {
+                    if (score < 50) return { level: 'Низкое', color: '#48D1CC', text: 'Низкий уровень выгорания' };
+                    if (score < 75) return { level: 'Умеренное', color: '#FFB347', text: 'Умеренное выгорание. Рекомендуется отдых и консультация' };
+                    return { level: 'Высокое', color: '#FF6B6B', text: 'Высокий уровень выгорания. Необходима помощь' };
+                }
+            },
+            
+            spin: {
+                name: 'SPIN',
+                fullName: 'Social Phobia Inventory',
+                icon: '👥',
+                scaleType: 'severity',
+                questions: [
+                    'Я боюсь авторитетных людей',
+                    'Покраснение на людях беспокоит меня',
+                    'Вечеринки и общественные мероприятия пугают меня',
+                    'Я избегаю разговоров с незнакомыми людьми',
+                    'Быть в центре внимания очень пугает меня',
+                    'Страх унижения или смущения заставляет меня избегать делать вещи или говорить с людьми',
+                    'Потоотделение на людях беспокоит меня',
+                    'Я избегаю вечеринок',
+                    'Я избегаю деятельности, в которой я в центре внимания',
+                    'Разговор с незнакомцами пугает меня',
+                    'Я избегаю говорить с большой аудиторией или давать речь',
+                    'Я сделаю всё, чтобы избежать критики',
+                    'Сердцебиение беспокоит меня, когда я нахожусь среди людей',
+                    'Я боюсь делать вещи, когда люди могут наблюдать',
+                    'Страх унижения или смущения - одни из моих худших страхов',
+                    'Я избегаю говорить с кем-либо из авторитетных лиц',
+                    'Дрожь или тряска на глазах у других беспокоят меня'
+                ],
+                interpretation: (score) => {
+                    if (score < 21) return { level: 'Нет', color: '#48D1CC', text: 'Социальная тревога отсутствует или минимальна' };
+                    if (score < 31) return { level: 'Лёгкая', color: '#90EE90', text: 'Лёгкая социальная тревога' };
+                    if (score < 41) return { level: 'Умеренная', color: '#FFB347', text: 'Умеренная социальная тревога. Рекомендуется консультация' };
+                    return { level: 'Тяжёлая', color: '#FF6B6B', text: 'Тяжёлая социальная тревога. Обратитесь к специалисту' };
+                }
+            },
+            
+            pdss: {
+                name: 'PDSS',
+                fullName: 'Panic Disorder Severity Scale',
+                icon: '😱',
+                scaleType: 'severity',
+                questions: [
+                    'Как часто у вас были панические атаки за последнюю неделю?',
+                    'Насколько сильным было ваше беспокойство во время типичной панической атаки?',
+                    'Как сильно вы беспокоитесь или боитесь следующей панической атаки?',
+                    'Насколько вы избегаете ситуаций или мест из-за страха панической атаки?',
+                    'Насколько вы избегаете физических ощущений, которые напоминают паническую атаку?',
+                    'Насколько панические атаки или избегание мешают вашей работе или выполнению обязанностей?',
+                    'Насколько панические атаки или избегание мешают вашей социальной жизни?'
+                ],
+                interpretation: (score) => {
+                    if (score < 8) return { level: 'Лёгкое', color: '#48D1CC', text: 'Лёгкая степень панического расстройства или его отсутствие' };
+                    if (score < 14) return { level: 'Умеренное', color: '#FFB347', text: 'Умеренное паническое расстройство. Рекомендуется терапия' };
+                    return { level: 'Тяжёлое', color: '#FF6B6B', text: 'Тяжёлое паническое расстройство. Необходима помощь' };
+                }
+            },
+            
+            audit: {
+                name: 'AUDIT',
+                fullName: 'Alcohol Use Disorders Identification Test',
+                icon: '🍺',
+                scaleType: 'auditScale', // Специальная шкала для каждого вопроса
+                questions: [
+                    { q: 'Как часто вы употребляете алкоголь?', options: ['Никогда', 'Раз в месяц или реже', '2-4 раза в месяц', '2-3 раза в неделю', '4+ раза в неделю'] },
+                    { q: 'Сколько порций алкоголя вы обычно выпиваете в день употребления?', options: ['1-2', '3-4', '5-6', '7-9', '10+'] },
+                    { q: 'Как часто вы выпиваете 6 или более порций за один раз?', options: ['Никогда', 'Реже раза в месяц', 'Раз в месяц', 'Раз в неделю', 'Ежедневно/почти ежедневно'] },
+                    { q: 'Как часто за последний год вы не могли остановиться после начала употребления?', options: ['Никогда', 'Реже раза в месяц', 'Раз в месяц', 'Раз в неделю', 'Ежедневно/почти ежедневно'] },
+                    { q: 'Как часто за последний год из-за алкоголя вы не делали то, что обычно от вас ожидалось?', options: ['Никогда', 'Реже раза в месяц', 'Раз в месяц', 'Раз в неделю', 'Ежедневно/почти ежедневно'] },
+                    { q: 'Как часто за последний год вам нужна была утренняя выпивка, чтобы прийти в себя?', options: ['Никогда', 'Реже раза в месяц', 'Раз в месяц', 'Раз в неделю', 'Ежедневно/почти ежедневно'] },
+                    { q: 'Как часто за последний год вы испытывали чувство вины после употребления?', options: ['Никогда', 'Реже раза в месяц', 'Раз в месяц', 'Раз в неделю', 'Ежедневно/почти ежедневно'] },
+                    { q: 'Как часто за последний год вы не могли вспомнить, что было накануне из-за выпивки?', options: ['Никогда', 'Реже раза в месяц', 'Раз в месяц', 'Раз в неделю', 'Ежедневно/почти ежедневно'] },
+                    { q: 'Были ли вы или кто-то другой травмированы в результате вашего употребления алкоголя?', options: ['Нет', '', 'Да, но не в последний год', '', 'Да, за последний год'] },
+                    { q: 'Выражал ли родственник, друг, врач обеспокоенность вашим употреблением алкоголя?', options: ['Нет', '', 'Да, но не в последний год', '', 'Да, за последний год'] }
+                ],
+                interpretation: (score) => {
+                    if (score < 8) return { level: 'Низкий риск', color: '#48D1CC', text: 'Низкий риск проблем с алкоголем' };
+                    if (score < 16) return { level: 'Средний риск', color: '#FFB347', text: 'Возможны проблемы. Рекомендуется консультация' };
+                    if (score < 20) return { level: 'Высокий риск', color: '#FF8C69', text: 'Вероятны проблемы с алкоголем. Обратитесь к специалисту' };
+                    return { level: 'Зависимость', color: '#FF6B6B', text: 'Вероятна алкогольная зависимость. Необходима помощь нарколога' };
+                }
+            },
+            
+            des: {
+                name: 'DES',
+                fullName: 'Dissociative Experiences Scale',
+                icon: '🌫️',
+                scaleType: 'percentage', // 0-100%
+                questions: [
+                    'Вы едете в машине или автобусе и вдруг понимаете, что не помните, что происходило во время всей поездки или её части',
+                    'Слушая кого-то говорить, вы вдруг понимаете, что не слышали часть или всё сказанное',
+                    'Оказавшись в каком-то месте, вы не помните, как туда попали',
+                    'Вы обнаруживаете себя одетым в одежду, которую не помните, что надевали',
+                    'Вы обнаруживаете новые вещи среди своих, но не помните, как их покупали',
+                    'Вас называют другим именем, или говорят, что вы что-то делали, чего не помните',
+                    'Вы чувствуете, что смотрите на себя со стороны, как будто видите другого человека',
+                    'Некоторые люди или места кажутся вам незнакомыми, хотя вы знаете, что это не так',
+                    'События из своей жизни вы помните так, как будто не участвовали в них',
+                    'Вас обвиняют во лжи, хотя вы уверены, что говорите правду',
+                    'Вы смотрите в зеркало и не узнаёте себя',
+                    'Люди или предметы кажутся далёкими или нереальными',
+                    'Тело или части тела кажутся отделёнными от вас',
+                    'Вы чувствуете себя так, как будто наблюдаете за собой в фильме',
+                    'Вы "отключаетесь" во время разговора или деятельности',
+                    'Вы обнаруживаете себя в месте, не помня, как туда попали',
+                    'Можете настолько погрузиться в фантазию, что она кажется реальной',
+                    'Можете игнорировать боль',
+                    'Сидите, смотрите в пространство, ни о чём не думая, и не осознаёте течение времени',
+                    'Иногда так погружаетесь в деятельность, что не замечаете ничего вокруг',
+                    'Находитесь в знакомом месте, но оно кажется странным и незнакомым',
+                    'Настолько погружаетесь в телепрограмму или фильм, что не осознаёте происходящее вокруг',
+                    'Говорите вслух с самим собой',
+                    'Ведёте себя так по-разному в разных ситуациях, что чувствуете себя двумя разными людьми',
+                    'Можете делать вещи легко, которые обычно были бы трудными',
+                    'Не уверены, реально ли произошло что-то или вам это приснилось',
+                    'Слышите голоса внутри головы',
+                    'Чувствуете, что смотрите на мир как через туман'
+                ],
+                interpretation: (score) => {
+                    if (score < 20) return { level: 'Норма', color: '#48D1CC', text: 'Нормальный уровень диссоциации' };
+                    if (score < 30) return { level: 'Повышенный', color: '#FFB347', text: 'Повышенный уровень диссоциации. Рекомендуется консультация' };
+                    return { level: 'Высокий', color: '#FF6B6B', text: 'Высокий уровень диссоциации. Обратитесь к специалисту' };
+                }
+            }
+        };
+
+        // Универсальные переменные для клинических тестов
+        let currentClinicalTest = null;
+        let clinicalAnswers = {};
+        let clinicalCurrentQuestion = 0;
+        let clinicalShowResults = false;
+
+        const meditationData = {
+            breathing: {
+                title: 'Сосредоточение на дыхании',
+                prompts: [
+                    'Устройтесь удобно. Закройте глаза или смягчите взгляд.',
+                    'Обратите внимание на своё дыхание. Не пытайтесь его изменить.',
+                    'Просто наблюдайте, как воздух входит и выходит.',
+                    'Когда заметите, что отвлеклись - мягко возвращайте внимание к дыханию.',
+                    'Нет правильного или неправильного способа дышать.',
+                    'Если мысли уводят вас - это нормально. Просто возвращайтесь к дыханию.',
+                    'Почувствуйте движение воздуха в носу или животе.',
+                    'Продолжайте спокойно наблюдать за дыханием.',
+                    'Скоро практика завершится. Просто будьте здесь и сейчас.',
+                    'Последние моменты. Поблагодарите себя за эту практику.'
+                ]
+            },
+            bodyscan: {
+                title: 'Сканирование тела',
+                prompts: [
+                    'Устройтесь удобно. Можно лечь или сесть.',
+                    'Обратите внимание на макушку головы. Какие там ощущения?',
+                    'Переместите внимание на лоб. Расслабьте все мышцы.',
+                    'Почувствуйте глаза, щёки, челюсть. Отпустите напряжение.',
+                    'Осознайте область рта и губ. Позвольте языку расслабиться.',
+                    'Осознайте шею и плечи. Позвольте им расслабиться.',
+                    'Обратите внимание на правую руку от плеча до кончиков пальцев.',
+                    'Теперь левую руку - от плеча до кончиков пальцев.',
+                    'Почувствуйте обе руки одновременно. Они расслаблены и тяжёлые.',
+                    'Почувствуйте грудь и живот. Дыхание движет вашим телом.',
+                    'Осознайте всю спину, от лопаток до поясницы.',
+                    'Обратите внимание на таз, ягодицы. Отпустите напряжение.',
+                    'Почувствуйте правую ногу - бедро, колено, голень, стопу.',
+                    'Теперь левую ногу - от бедра до стопы.',
+                    'Почувствуйте обе ноги. Они расслаблены.',
+                    'Почувствуйте стопы и пальцы ног. Осознайте всё тело целиком.',
+                    'Ваше тело полностью расслаблено. Просто наблюдайте.',
+                    'Останьтесь в этом спокойном состоянии.',
+                    'Медленно начните двигать пальцами рук и ног.',
+                    'Когда будете готовы, мягко откройте глаза.'
+                ]
+            },
+            lovingkindness: {
+                title: 'Любящая доброта',
+                prompts: [
+                    'Устройтесь удобно. Положите руку на сердце.',
+                    'Подумайте о себе с добротой. Вы достойны заботы.',
+                    'Про себя скажите: "Пусть я буду счастлив"',
+                    '"Пусть я буду здоров"',
+                    '"Пусть я буду в безопасности"',
+                    '"Пусть я живу с лёгкостью"',
+                    'Почувствуйте эти пожелания для себя. Вы их заслуживаете.',
+                    'Теперь подумайте о близком человеке, которого любите.',
+                    'Представьте его образ. Почувствуйте тепло к нему.',
+                    'Пожелайте ему: "Пусть ты будешь счастлив"',
+                    '"Пусть ты будешь здоров и в безопасности"',
+                    'Расширьте это чувство на всех близких людей вокруг.',
+                    'Теперь на всех людей - знакомых и незнакомых.',
+                    'Пожелайте благополучия всем живым существам.',
+                    'Почувствуйте тепло в области сердца. Это чувство любящей доброты.',
+                    'Побудьте с этим чувством. Оно всегда с вами.'
+                ]
+            }
+        };
+
+        const relaxationData = {
+            pmr: {
+                title: 'Прогрессивная мышечная релаксация',
+                prompts: [
+                    'Устройтесь удобно, лёжа или сидя. Дышите естественно.',
+                    'Мы будем работать с разными группами мышц. Напрягайте на 5 секунд, затем расслабляйте.',
+                    'Правая рука: Сожмите кулак на 5 секунд... Отпустите. Почувствуйте тепло.',
+                    'Левая рука: Сожмите кулак... Расслабьте. Ощутите разницу.',
+                    'Обе руки: Напрегите бицепсы, прижмите локти к телу... Расслабьте полностью.',
+                    'Заметьте, как приятно расслабление после напряжения.',
+                    'Лицо: Поднимите брови высоко вверх... Расслабьте лоб. Он становится гладким.',
+                    'Глаза: Зажмурьтесь крепко... Отпустите. Веки тяжёлые.',
+                    'Рот и челюсть: Сожмите зубы, напрегите челюсть... Расслабьте, приоткройте рот.',
+                    'Всё лицо расслаблено. Чувствуете тепло и тяжесть?',
+                    'Шея: Прижмите подбородок к груди... Отпустите напряжение.',
+                    'Теперь откиньте голову назад... Верните в нейтральное положение.',
+                    'Плечи: Поднимите плечи к ушам... Опустите их вниз. Они тяжёлые.',
+                    'Повторите: плечи вверх... и вниз. Полностью расслабьте.',
+                    'Грудь: Глубокий вдох, задержите дыхание... Медленный выдох, расслабьтесь.',
+                    'Ещё раз глубоко вдохните... Выдохните всё напряжение.',
+                    'Спина: Сведите лопатки вместе... Отпустите. Спина мягкая.',
+                    'Прогните спину слегка... Расслабьте, вернитесь в удобное положение.',
+                    'Живот: Втяните живот максимально... Расслабьте. Дышите свободно.',
+                    'Напрегите пресс... Отпустите. Живот мягкий и расслабленный.',
+                    'Ягодицы: Сожмите ягодицы... Отпустите полностью.',
+                    'Бёдра: Напрягите мышцы бёдер... Расслабьте. Они становятся тяжёлыми.',
+                    'Икры: Потяните носки на себя... Расслабьте ноги.',
+                    'Теперь от себя... И снова расслабьте.',
+                    'Стопы: Сожмите пальцы ног... Отпустите. Стопы расслаблены.',
+                    'Разведите пальцы ног... Расслабьте.',
+                    'Всё тело целиком: Напрегите всё сразу - руки, лицо, корпус, ноги...',
+                    'И полностью расслабьтесь. Отпустите всё напряжение из тела.',
+                    'Побудьте в этом состоянии глубокого расслабления. Наслаждайтесь покоем.',
+                    'Медленно начните двигаться. Откройте глаза когда будете готовы.'
+                ]
+            },
+            visualization: {
+                title: 'Визуализация безопасного места',
+                prompts: [
+                    'Устройтесь удобно, закройте глаза. Дышите спокойно.',
+                    'Представьте место, где вы чувствуете себя в полной безопасности.',
+                    'Это может быть реальное место или вымышленное. Пляж, лес, горы, уютная комната.',
+                    'Дайте образу проявиться. Не торопитесь.',
+                    'Что вы видите? Начните с общей картины.',
+                    'Рассмотрите цвета вокруг вас. Какие оттенки преобладают?',
+                    'Заметьте свет - яркий солнечный или мягкий рассеянный?',
+                    'Обратите внимание на тени и контрасты.',
+                    'Какие формы и текстуры вас окружают?',
+                    'Что вы слышите? Может быть, звуки природы?',
+                    'Шум волн, пение птиц, шелест листьев, журчание воды...',
+                    'Или это приятная тишина? Какие звуки наполняют ваше место?',
+                    'Что вы чувствуете кожей? Температуру воздуха?',
+                    'Тепло солнца на лице, прохладу ветра, влажность воздуха.',
+                    'Какие поверхности под вашими руками? Мягкие, гладкие, тёплые?',
+                    'Ощутите комфорт всем телом. Вы в полной безопасности здесь.',
+                    'Что вы ощущаете носом? Какие запахи присутствуют?',
+                    'Морской бриз, аромат хвои, свежесть травы, запах цветов...',
+                    'Возможно, чувствуете вкус - морской соли, свежих фруктов, любимого напитка.',
+                    'Побудьте в этом месте. Исследуйте его.',
+                    'Запомните все ощущения. Это ваше безопасное убежище.',
+                    'Вы всегда можете вернуться сюда мысленно, когда захотите.',
+                    'Медленно начните осознавать своё физическое тело.',
+                    'Когда будете готовы, мягко откройте глаза.'
+                ]
+            },
+            quickrelax: {
+                title: 'Быстрая релаксация',
+                prompts: [
+                    'Начнём с быстрых упражнений для снятия напряжения.',
+                    'Лицо: Поднимите брови - расслабьте. Зажмурьтесь - откройте.',
+                    'Надуйте щёки - выпустите воздух. Помассируйте виски круговыми движениями.',
+                    'Шея: Поднимите плечи к ушам - опустите. Повторите 3 раза.',
+                    'Медленные круговые движения плечами назад, затем вперёд.',
+                    'Наклоны головы: вправо - влево. Повороты головы в стороны.',
+                    'Руки: Сильно сожмите кулаки - разожмите. Растопырьте пальцы максимально.',
+                    'Потрясите руками. Помассируйте запястья.',
+                    'Дыхание: 3 глубоких вдоха-выдоха. Выдох в 2 раза длиннее вдоха.',
+                    'Дыхание животом. Зевните несколько раз, даже специально.',
+                    'Почувствуйте, как напряжение уходит из тела.',
+                    'Вы расслаблены и спокойны. Можете вернуться к своим делам.'
+                ]
+            }
+        };
+
+        let currentBreathingMode = null;
+        let breathingInterval = null;
+        let breathingTimeout = null;
+        let cycles = 0;
+        let totalTime = 0;
+        let timeInterval = null;
+        let currentGroundingStep = 0;
+        let deferredPrompt = null;
+        
+        let breathingTimer478 = 'none';
+        let breathingTimer4812 = 'none';
+        let breathingTimerCountdown = null;
+        let breathingTimerInterval = null;
+        
+        let meditationInterval = null;
+        let meditationTimeLeft = 0;
+        let currentMeditationType = null;
+        let currentPromptIndex = 0;
+        let isPaused = false;
+        let promptInterval = null;
+        
+        let relaxationInterval = null;
+        let relaxationTimeLeft = 0;
+        let currentRelaxationType = null;
+        let currentRelaxPromptIndex = 0;
+        let isRelaxPaused = false;
+        let relaxPromptInterval = null;
+
+        // PWA Install
+        window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('beforeinstallprompt сработал!');
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').classList.add('show');
+        });
+
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('PWA установлено');
+                        alert('Приложение установлено! Найдите его на главном экране.');
+                    }
+                    deferredPrompt = null;
+                    document.getElementById('installPrompt').classList.remove('show');
+                });
+            } else {
+                alert('Для установки:\n\n1. Откройте меню Chrome (⋮)\n2. Нажмите "Установить приложение"\n3. Или "Добавить на главный экран"');
+            }
+        }
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('✅ Service Worker зарегистрирован:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('❌ Ошибка Service Worker:', error);
+                    });
+            });
+        }
+        
+        window.addEventListener('appinstalled', () => {
+            console.log('✅ PWA успешно установлено!');
+            document.getElementById('installPrompt').classList.remove('show');
+        });
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if (screenId === 'grounding') initGrounding();
+            if (screenId === 'personalityTest') initTest();
+            if (screenId === 'raadsTest') initRaads();
+            
+            // Клинические тесты
+            if (screenId === 'phq9Test') initClinicalTest('phq9');
+            if (screenId === 'gad7Test') initClinicalTest('gad7');
+            if (screenId === 'asrsTest') initClinicalTest('asrs');
+            if (screenId === 'mdqTest') initClinicalTest('mdq');
+            if (screenId === 'pcl5Test') initClinicalTest('pcl5');
+            if (screenId === 'ocirTest') initClinicalTest('ocir');
+            if (screenId === 'eat26Test') initClinicalTest('eat26');
+            if (screenId === 'mbiTest') initClinicalTest('mbi');
+            if (screenId === 'spinTest') initClinicalTest('spin');
+            if (screenId === 'pdssTest') initClinicalTest('pdss');
+            if (screenId === 'auditTest') initClinicalTest('audit');
+            if (screenId === 'desTest') initClinicalTest('des');
+            
+            if (screenId !== 'breathing478' && screenId !== 'breathing4812') stopBreathing();
+            if (screenId !== 'meditationScreen') stopMeditation();
+            if (screenId !== 'relaxationScreen') stopRelaxation();
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function triggerHaptic() {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(150);
+            }
+        }
+
+        function setTimer478(duration) {
+            breathingTimer478 = duration;
+            document.getElementById('noTimer478').classList.toggle('active', duration === 'none');
+            document.getElementById('timer3478').classList.toggle('active', duration === 3);
+        }
+
+        function setTimer4812(duration) {
+            breathingTimer4812 = duration;
+            document.getElementById('noTimer4812').classList.toggle('active', duration === 'none');
+            document.getElementById('timer34812').classList.toggle('active', duration === 3);
+        }
+
+        function startBreathing478() {
+            if (currentBreathingMode) stopBreathing();
+            currentBreathingMode = '478';
+            cycles = 0;
+            totalTime = 0;
+            
+            if (breathingTimer478 !== 'none') {
+                breathingTimerCountdown = breathingTimer478 * 60;
+            } else {
+                breathingTimerCountdown = null;
+            }
+            
+            startBreathing(4, 7, 8);
+            document.getElementById('startBtn478').style.display = 'none';
+            document.getElementById('stopBtn478').style.display = 'block';
+            
+            timeInterval = setInterval(() => {
+                totalTime++;
+                document.getElementById('time478').textContent = formatTime(totalTime);
+                
+                if (breathingTimerCountdown !== null) {
+                    breathingTimerCountdown--;
+                    if (breathingTimerCountdown <= 0) {
+                        stopBreathing();
+                        triggerHaptic();
+                        alert('⏰ 3 минуты завершены!\n\nВы отлично справились! 🎉');
+                    }
+                }
+            }, 1000);
+        }
+
+        function startBreathing4812() {
+            if (currentBreathingMode) stopBreathing();
+            currentBreathingMode = '4812';
+            cycles = 0;
+            totalTime = 0;
+            
+            if (breathingTimer4812 !== 'none') {
+                breathingTimerCountdown = breathingTimer4812 * 60;
+            } else {
+                breathingTimerCountdown = null;
+            }
+            
+            startBreathing(4, 8, 12);
+            document.getElementById('startBtn4812').style.display = 'none';
+            document.getElementById('stopBtn4812').style.display = 'block';
+            
+            timeInterval = setInterval(() => {
+                totalTime++;
+                document.getElementById('time4812').textContent = formatTime(totalTime);
+                
+                if (breathingTimerCountdown !== null) {
+                    breathingTimerCountdown--;
+                    if (breathingTimerCountdown <= 0) {
+                        stopBreathing();
+                        triggerHaptic();
+                        alert('⏰ 3 минуты завершены!\n\nВы отлично справились! 🎉');
+                    }
+                }
+            }, 1000);
+        }
+
+        function startBreathing(inhale, hold, exhale) {
+            const circleId = currentBreathingMode === '478' ? 'breathingCircle478' : 'breathingCircle4812';
+            const circle = document.getElementById(circleId);
+            const cyclesId = currentBreathingMode === '478' ? 'cycles478' : 'cycles4812';
+            const cyclesEl = document.getElementById(cyclesId);
+            
+            breathingCycle();
+            
+            function breathingCycle() {
+                if (!currentBreathingMode) return;
+                
+                updateCircle(circle, 'Вдох', 'через нос', inhale);
+                circle.classList.remove('hold', 'exhale');
+                circle.classList.add('inhale');
+                
+                breathingTimeout = setTimeout(() => {
+                    if (!currentBreathingMode) return;
+                    updateCircle(circle, 'Задержка', 'спокойно', hold);
+                    circle.classList.remove('inhale', 'exhale');
+                    circle.classList.add('hold');
+                    
+                    breathingTimeout = setTimeout(() => {
+                        if (!currentBreathingMode) return;
+                        updateCircle(circle, 'Выдох', 'через рот', exhale);
+                        circle.classList.remove('inhale', 'hold');
+                        circle.classList.add('exhale');
+                        
+                        breathingTimeout = setTimeout(() => {
+                            if (!currentBreathingMode) return;
+                            cycles++;
+                            cyclesEl.textContent = cycles;
+                            breathingCycle();
+                        }, exhale * 1000);
+                    }, hold * 1000);
+                }, inhale * 1000);
+            }
+        }
+
+        function updateCircle(circle, phase, subtext, duration) {
+            if (!circle) return;
+            
+            const phaseText = circle.querySelector('.phase-text');
+            const phaseSubtext = circle.querySelector('.phase-subtext');
+            const countdown = circle.querySelector('.countdown');
+            
+            if (!phaseText || !phaseSubtext || !countdown) return;
+            
+            phaseText.textContent = phase;
+            phaseSubtext.textContent = subtext;
+            
+            if (phase !== 'Готовность') {
+                triggerHaptic();
+            }
+            
+            clearInterval(breathingInterval);
+            
+            if (duration > 0) {
+                let time = duration;
+                countdown.textContent = time;
+                breathingInterval = setInterval(() => {
+                    time--;
+                    countdown.textContent = time;
+                    if (time <= 0) clearInterval(breathingInterval);
+                }, 1000);
+            } else {
+                countdown.textContent = '—';
+            }
+        }
+
+        function stopBreathing() {
+            if (breathingInterval) clearInterval(breathingInterval);
+            if (breathingTimeout) clearTimeout(breathingTimeout);
+            if (timeInterval) clearInterval(timeInterval);
+            
+            const circle478 = document.getElementById('breathingCircle478');
+            if (circle478) {
+                circle478.classList.remove('inhale', 'hold', 'exhale');
+                updateCircle(circle478, 'Готовность', 'начните когда готовы', 0);
+            }
+            
+            const circle4812 = document.getElementById('breathingCircle4812');
+            if (circle4812) {
+                circle4812.classList.remove('inhale', 'hold', 'exhale');
+                updateCircle(circle4812, 'Готовность', 'начните когда готовы', 0);
+            }
+            
+            const start478 = document.getElementById('startBtn478');
+            const stop478 = document.getElementById('stopBtn478');
+            if (start478) start478.style.display = 'block';
+            if (stop478) stop478.style.display = 'none';
+            
+            const start4812 = document.getElementById('startBtn4812');
+            const stop4812 = document.getElementById('stopBtn4812');
+            if (start4812) start4812.style.display = 'block';
+            if (stop4812) stop4812.style.display = 'none';
+            
+            currentBreathingMode = null;
+            breathingTimerCountdown = null;
+        }
+
+        function initGrounding() {
+            currentGroundingStep = 0;
+            renderGroundingCard();
+        }
+
+        function renderGroundingCard() {
+            const card = document.getElementById('groundingCard');
+            const step = groundingSteps[currentGroundingStep];
+            let content = '';
+            
+            if (step.type === 'intro') {
+                content = `
+                    <div class="grounding-card-content">
+                        <div class="grounding-intro-title">${step.title}</div>
+                        <div class="grounding-intro-subtitle">${step.subtitle.replace(/\n/g, '<br>')}</div>
+                        <button class="start-grounding-button" onclick="nextGroundingStep()">Начать</button>
+                    </div>
+                `;
+            } else if (step.type === 'outro') {
+                content = `
+                    <div class="grounding-card-content">
+                        <div class="grounding-intro-title">${step.title}</div>
+                        <div class="grounding-intro-subtitle">${step.subtitle.replace(/\n/g, '<br>')}</div>
+                        <button class="start-grounding-button" onclick="initGrounding()">Начать заново</button>
+                    </div>
+                `;
+            } else {
+                const stepNum = currentGroundingStep;
+                const totalSteps = groundingSteps.length - 2;
+                content = `
+                    <div class="grounding-card-content">
+                        <div class="grounding-step-number">${step.number}</div>
+                        <div class="grounding-step-title">${step.title}</div>
+                        <div class="grounding-step-description">${step.description}</div>
+                        <div class="grounding-step-example">${step.example}</div>
+                    </div>
+                    <div class="grounding-navigation">
+                        <button class="grounding-nav-button" onclick="prevGroundingStep()" ${stepNum === 1 ? 'disabled' : ''}>←</button>
+                        <div class="grounding-progress">${stepNum} / ${totalSteps}</div>
+                        <button class="grounding-nav-button" onclick="nextGroundingStep()" ${stepNum === totalSteps ? 'disabled' : ''}>→</button>
+                    </div>
+                `;
+            }
+            
+            card.innerHTML = content;
+            
+            if (!step.type && currentGroundingStep > 0 && currentGroundingStep < groundingSteps.length - 1) {
+                triggerHaptic();
+            }
+        }
+
+        function nextGroundingStep() {
+            if (currentGroundingStep < groundingSteps.length - 1) {
+                currentGroundingStep++;
+                renderGroundingCard();
+            }
+        }
+
+        function prevGroundingStep() {
+            if (currentGroundingStep > 0) {
+                currentGroundingStep--;
+                renderGroundingCard();
+            }
+        }
+        
+        function startMeditation(type, duration) {
+            if (meditationInterval) clearInterval(meditationInterval);
+            if (promptInterval) clearInterval(promptInterval);
+            
+            currentMeditationType = type;
+            meditationTimeLeft = duration * 60;
+            currentPromptIndex = 0;
+            isPaused = false;
+            
+            const data = meditationData[type];
+            document.getElementById('meditationTitle').textContent = data.title;
+            document.getElementById('meditationPrompt').textContent = data.prompts[0];
+            document.getElementById('meditationTimer').textContent = formatTime(meditationTimeLeft);
+            
+            showScreen('meditationScreen');
+            
+            meditationInterval = setInterval(() => {
+                if (!isPaused) {
+                    meditationTimeLeft--;
+                    document.getElementById('meditationTimer').textContent = formatTime(meditationTimeLeft);
+                    if (meditationTimeLeft <= 0) {
+                        stopMeditation();
+                        alert('Медитация завершена! 🙏');
+                    }
+                }
+            }, 1000);
+            
+            const promptDelay = 30;
+            let promptTime = promptDelay;
+            
+            promptInterval = setInterval(() => {
+                if (!isPaused) {
+                    promptTime--;
+                    if (promptTime <= 0 && currentPromptIndex < data.prompts.length - 1) {
+                        currentPromptIndex++;
+                        document.getElementById('meditationPrompt').textContent = data.prompts[currentPromptIndex];
+                        promptTime = promptDelay;
+                        triggerHaptic();
+                    }
+                }
+            }, 1000);
+        }
+        
+        function togglePause() {
+            isPaused = !isPaused;
+            const btn = document.getElementById('pauseBtn');
+            if (isPaused) {
+                btn.textContent = 'ПРОДОЛЖИТЬ';
+                btn.style.background = '#4CAF50';
+            } else {
+                btn.textContent = 'ПАУЗА';
+                btn.style.background = '#FFA500';
+            }
+        }
+        
+        function stopMeditation() {
+            if (meditationInterval) clearInterval(meditationInterval);
+            if (promptInterval) clearInterval(promptInterval);
+            isPaused = false;
+            currentMeditationType = null;
+            meditationInterval = null;
+            promptInterval = null;
+            
+            const btn = document.getElementById('pauseBtn');
+            if (btn) {
+                btn.textContent = 'ПАУЗА';
+                btn.style.background = '#FFA500';
+            }
+            
+            const ms = document.getElementById('meditationScreen');
+            if (ms && ms.classList.contains('active')) {
+                showScreen('meditationMenu');
+            }
+        }
+        
+        function startRelaxation(type, duration) {
+            if (relaxationInterval) clearInterval(relaxationInterval);
+            if (relaxPromptInterval) clearInterval(relaxPromptInterval);
+            
+            currentRelaxationType = type;
+            relaxationTimeLeft = duration * 60;
+            currentRelaxPromptIndex = 0;
+            isRelaxPaused = false;
+            
+            const data = relaxationData[type];
+            document.getElementById('relaxationTitle').textContent = data.title;
+            document.getElementById('relaxationPrompt').textContent = data.prompts[0];
+            document.getElementById('relaxationTimer').textContent = formatTime(relaxationTimeLeft);
+            
+            showScreen('relaxationScreen');
+            
+            relaxationInterval = setInterval(() => {
+                if (!isRelaxPaused) {
+                    relaxationTimeLeft--;
+                    document.getElementById('relaxationTimer').textContent = formatTime(relaxationTimeLeft);
+                    if (relaxationTimeLeft <= 0) {
+                        stopRelaxation();
+                        alert('Релаксация завершена! 🌸');
+                    }
+                }
+            }, 1000);
+            
+            const promptDelay = 30;
+            let promptTime = promptDelay;
+            
+            relaxPromptInterval = setInterval(() => {
+                if (!isRelaxPaused) {
+                    promptTime--;
+                    if (promptTime <= 0 && currentRelaxPromptIndex < data.prompts.length - 1) {
+                        currentRelaxPromptIndex++;
+                        document.getElementById('relaxationPrompt').textContent = data.prompts[currentRelaxPromptIndex];
+                        promptTime = promptDelay;
+                        triggerHaptic();
+                    }
+                }
+            }, 1000);
+        }
+        
+        function togglePauseRelax() {
+            isRelaxPaused = !isRelaxPaused;
+            const btn = document.getElementById('pauseBtnRelax');
+            if (isRelaxPaused) {
+                btn.textContent = 'ПРОДОЛЖИТЬ';
+                btn.style.background = '#4CAF50';
+            } else {
+                btn.textContent = 'ПАУЗА';
+                btn.style.background = '#FFA500';
+            }
+        }
+        
+        function stopRelaxation() {
+            if (relaxationInterval) clearInterval(relaxationInterval);
+            if (relaxPromptInterval) clearInterval(relaxPromptInterval);
+            isRelaxPaused = false;
+            currentRelaxationType = null;
+            relaxationInterval = null;
+            relaxPromptInterval = null;
+            
+            const btn = document.getElementById('pauseBtnRelax');
+            if (btn) {
+                btn.textContent = 'ПАУЗА';
+                btn.style.background = '#FFA500';
+            }
+            
+            const rs = document.getElementById('relaxationScreen');
+            if (rs && rs.classList.contains('active')) {
+                showScreen('relaxationMenu');
+            }
+        }
+    </script>
+</body>
+</html>

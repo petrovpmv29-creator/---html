@@ -1,0 +1,63 @@
+const CACHE_NAME = 'dr-petrov-v1.0.1';
+const urlsToCache = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-180.png',
+  './logo.png',
+  './Manrope-Regular.woff2',
+  './Manrope-Bold.woff2'
+];
+
+// Установка Service Worker
+self.addEventListener('install', (event) => {
+  console.log('Service Worker: Установка...');
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => {
+        console.log('Service Worker: Кэширование файлов');
+        return cache.addAll(urlsToCache).catch((error) => {
+          console.log('Ошибка кэширования:', error);
+          // Продолжаем даже если какие-то файлы не загрузились
+          return Promise.resolve();
+        });
+      })
+  );
+  self.skipWaiting();
+});
+
+// Активация Service Worker
+self.addEventListener('activate', (event) => {
+  console.log('Service Worker: Активация');
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cache) => {
+          if (cache !== CACHE_NAME) {
+            console.log('Service Worker: Удаление старого кэша', cache);
+            return caches.delete(cache);
+          }
+        })
+      );
+    })
+  );
+  return self.clients.claim();
+});
+
+// Обработка запросов
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request)
+      .then((response) => {
+        // Возвращаем из кэша или загружаем из сети
+        return response || fetch(event.request).catch(() => {
+          // Если офлайн и файла нет в кэше
+          if (event.request.destination === 'document') {
+            return caches.match('./index.html');
+          }
+        });
+      })
+  );
+});
