@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dr-petrov-v1.0.1';
+const CACHE_NAME = 'dr-petrov-v1.0.5';
 const urlsToCache = [
   './',
   './index.html',
