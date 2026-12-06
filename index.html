@@ -314,6 +314,137 @@
             margin: 0;
         }
 
+        .history-home-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            margin: 0 0 16px;
+            padding: 16px 16px 16px 18px;
+            color: white;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(91, 155, 213, 0.34), rgba(61, 142, 184, 0.26));
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            border-radius: 22px 28px 20px 26px;
+            box-shadow:
+                0 8px 22px rgba(30, 90, 130, 0.16),
+                0 1px 0 rgba(255, 255, 255, 0.4) inset;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .history-home-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(30, 90, 130, 0.22);
+        }
+
+        .history-home-card:active {
+            transform: scale(0.98);
+        }
+
+        .history-home-copy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .history-home-kicker {
+            font-size: 11px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            opacity: 0.82;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .history-home-title {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .history-home-meta {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .history-home-arrow {
+            flex-shrink: 0;
+            font-size: 20px;
+            opacity: 0.8;
+        }
+
+        .history-day-title {
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 18px 6px 6px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        .history-day-card {
+            padding: 8px 18px 8px 20px;
+            margin-top: 0;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(30, 95, 122, 0.12);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-item-title {
+            color: #1e5f7a;
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .history-item-time {
+            color: #5a7a8a;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .history-item-dur {
+            color: #1e5f7a;
+            font-weight: 700;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .history-empty {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            line-height: 1.5;
+            padding: 28px 12px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        .history-clear {
+            display: none;
+            margin: 28px auto 8px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
         .menu-button {
             position: relative;
             overflow: hidden;
@@ -1645,6 +1776,15 @@
                 <button type="button" class="reminder-start" onclick="startDailyBreathing()">Начать</button>
             </div>
             <p id="breathReminderStatus" class="reminder-status"></p>
+
+            <button type="button" class="history-home-card" onclick="showScreen('practiceHistory')">
+                <div class="history-home-copy">
+                    <div class="history-home-kicker">История практик</div>
+                    <div class="history-home-title" id="historyHomeToday">Сегодня пока нет практики</div>
+                    <div class="history-home-meta" id="historyHomeStreak">Сделайте практику от минуты — так начнётся серия</div>
+                </div>
+                <span class="history-home-arrow" aria-hidden="true">→</span>
+            </button>
             
             <button class="menu-button" onclick="showScreen('testMenu')">
                 <span class="menu-button-title">ТЕСТИРУЮ</span>
@@ -2149,6 +2289,14 @@
             <h2 class="page-title">НЕ ПАНИКУЮ</h2>
             
             <div class="grounding-card" id="groundingCard"></div>
+        </div>
+
+        <div id="practiceHistory" class="screen">
+            <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+            <h2 class="page-title">История практик</h2>
+            <p class="page-subtitle" id="historyWeekSummary">За семь дней записей ещё нет</p>
+            <div id="historyList"></div>
+            <button type="button" class="history-clear" id="historyClearBtn" onclick="clearPracticeHistory()">Очистить историю</button>
         </div>
     </div>
 
@@ -3734,6 +3882,7 @@
         let totalTime = 0;
         let timeInterval = null;
         let isBreathPaused = false;
+        let breathLogged = false;
         let breathPhase = null;
         let breathPhaseMsLeft = 0;
         let breathPhaseEndsAt = 0;
@@ -3755,6 +3904,8 @@
         let medPromptTime = 30;
         let medSwipe = null;
         let medPromptAnimating = false;
+        let medElapsedSec = 0;
+        let medLogged = false;
         
         let relaxationInterval = null;
         let relaxationTimeLeft = 0;
@@ -3765,6 +3916,10 @@
         let relaxPromptTime = 30;
         let relaxSwipe = null;
         let relaxPromptAnimating = false;
+        let relaxElapsedSec = 0;
+        let relaxLogged = false;
+        let groundingStartedAt = 0;
+        let groundingLogged = false;
 
         // PWA Install
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -3907,6 +4062,8 @@
             document.getElementById(screenId).classList.add('active');
             
             if (screenId === 'grounding') initGrounding();
+            if (screenId === 'practiceHistory') renderPracticeHistory();
+            if (screenId === 'mainMenu') updateHistoryCard();
             if (screenId === 'personalityTest') initTest();
             if (screenId === 'raadsTest') initRaads();
             
@@ -3927,12 +4084,175 @@
             if (screenId !== 'breathing478' && screenId !== 'breathing4812') stopBreathing();
             if (screenId !== 'meditationScreen') stopMeditation();
             if (screenId !== 'relaxationScreen') stopRelaxation();
+            if (screenId !== 'grounding') finishGroundingSession();
         }
 
         function formatTime(seconds) {
             const m = Math.floor(seconds / 60);
             const s = seconds % 60;
             return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+
+        const HISTORY_KEY = 'dpHistory';
+        const HISTORY_MAX = 250;
+        const HISTORY_MIN_SEC = 30;
+        const STREAK_MIN_SEC = 60;
+
+        function ruPlural(n, forms) {
+            const n100 = Math.abs(n) % 100;
+            const n10 = n100 % 10;
+            if (n10 === 1 && n100 !== 11) return forms[0];
+            if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+            return forms[2];
+        }
+
+        function localDayKey(ts) {
+            const d = new Date(ts);
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function shiftDayKey(key, delta) {
+            const parts = key.split('-').map(Number);
+            const d = new Date(parts[0], parts[1] - 1, parts[2] + delta);
+            return localDayKey(d.getTime());
+        }
+
+        function loadPracticeHistory() {
+            try {
+                const raw = localStorage.getItem(HISTORY_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(arr)) return [];
+                return arr.filter((e) => e && typeof e.t === 'number' && typeof e.sec === 'number');
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function savePracticeHistory(list) {
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, HISTORY_MAX)));
+        }
+
+        function formatPracticeDurationShort(sec) {
+            if (sec < 60) return sec + ' сек';
+            return Math.max(1, Math.round(sec / 60)) + ' мин';
+        }
+
+        function logPractice(entry) {
+            const sec = Math.round(entry.sec);
+            if (sec < HISTORY_MIN_SEC) return;
+            const list = loadPracticeHistory();
+            list.unshift({
+                t: Date.now(),
+                kind: entry.kind,
+                id: entry.id,
+                title: entry.title,
+                sec: sec,
+                done: !!entry.done
+            });
+            savePracticeHistory(list);
+            updateHistoryCard();
+        }
+
+        function historyStreak(days) {
+            const today = localDayKey(Date.now());
+            let cursor = days.has(today) ? today : shiftDayKey(today, -1);
+            if (!days.has(cursor)) return 0;
+            let n = 0;
+            while (days.has(cursor)) {
+                n++;
+                cursor = shiftDayKey(cursor, -1);
+            }
+            return n;
+        }
+
+        function updateHistoryCard() {
+            const todayEl = document.getElementById('historyHomeToday');
+            const streakEl = document.getElementById('historyHomeStreak');
+            if (!todayEl || !streakEl) return;
+            const list = loadPracticeHistory();
+            const today = localDayKey(Date.now());
+            const todayItems = list.filter((e) => localDayKey(e.t) === today);
+            const todaySec = todayItems.reduce((s, e) => s + e.sec, 0);
+            if (!todayItems.length) {
+                todayEl.textContent = 'Сегодня пока нет практики';
+            } else if (todayItems.length === 1) {
+                todayEl.textContent = 'Сегодня: ' + todayItems[0].title + ' • ' + formatPracticeDurationShort(todayItems[0].sec);
+            } else {
+                todayEl.textContent = 'Сегодня: ' + todayItems.length + ' ' + ruPlural(todayItems.length, ['практика', 'практики', 'практик']) + ' • ' + formatPracticeDurationShort(todaySec);
+            }
+            const days = new Set();
+            list.forEach((e) => {
+                if (e.sec >= STREAK_MIN_SEC) days.add(localDayKey(e.t));
+            });
+            const streak = historyStreak(days);
+            if (streak > 0) {
+                streakEl.textContent = 'Серия: ' + streak + ' ' + ruPlural(streak, ['день', 'дня', 'дней']);
+            } else {
+                streakEl.textContent = 'Сделайте практику от минуты — так начнётся серия';
+            }
+        }
+
+        function formatHistoryDayTitle(key) {
+            const today = localDayKey(Date.now());
+            if (key === today) return 'Сегодня';
+            if (key === shiftDayKey(today, -1)) return 'Вчера';
+            const parts = key.split('-').map(Number);
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            const sameYear = parts[0] === new Date().getFullYear();
+            return d.toLocaleDateString('ru-RU', sameYear
+                ? { day: 'numeric', month: 'long' }
+                : { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function renderPracticeHistory() {
+            const weekEl = document.getElementById('historyWeekSummary');
+            const listEl = document.getElementById('historyList');
+            const clearBtn = document.getElementById('historyClearBtn');
+            if (!listEl) return;
+            const list = loadPracticeHistory();
+            const today = localDayKey(Date.now());
+            const weekFrom = shiftDayKey(today, -6);
+            const weekItems = list.filter((e) => {
+                const day = localDayKey(e.t);
+                return day >= weekFrom && day <= today;
+            });
+            const weekSec = weekItems.reduce((s, e) => s + e.sec, 0);
+            if (weekEl) {
+                if (!weekItems.length) {
+                    weekEl.textContent = 'За семь дней записей ещё нет';
+                } else {
+                    weekEl.textContent = 'За 7 дней: ' + weekItems.length + ' ' + ruPlural(weekItems.length, ['практика', 'практики', 'практик']) + ' • ' + formatPracticeDurationShort(weekSec);
+                }
+            }
+            if (clearBtn) clearBtn.style.display = list.length ? 'block' : 'none';
+            if (!list.length) {
+                listEl.innerHTML = '<p class="history-empty">Здесь появятся дыхание, медитация, релаксация и заземление — после первой полноценной практики.</p>';
+                return;
+            }
+            const groups = [];
+            list.forEach((e) => {
+                const day = localDayKey(e.t);
+                if (!groups.length || groups[groups.length - 1].day !== day) {
+                    groups.push({ day: day, items: [] });
+                }
+                groups[groups.length - 1].items.push(e);
+            });
+            listEl.innerHTML = groups.map((g) => {
+                const rows = g.items.map((e) => {
+                    const time = new Date(e.t).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                    const title = String(e.title || 'Практика').replace(/</g, '&lt;');
+                    return '<div class="history-item"><div><div class="history-item-title">' + title + '</div><div class="history-item-time">' + time + '</div></div><div class="history-item-dur">' + formatPracticeDurationShort(e.sec) + '</div></div>';
+                }).join('');
+                return '<div class="history-day-title">' + formatHistoryDayTitle(g.day) + '</div><div class="card history-day-card">' + rows + '</div>';
+            }).join('');
+        }
+
+        function clearPracticeHistory() {
+            if (!loadPracticeHistory().length) return;
+            if (!confirm('Удалить всю историю практик на этом устройстве?')) return;
+            savePracticeHistory([]);
+            updateHistoryCard();
+            renderPracticeHistory();
         }
 
         function triggerHaptic() {
@@ -4190,6 +4510,7 @@
             const circle = getBreathCircle();
             if (!circle) return;
             isBreathPaused = false;
+            breathLogged = false;
             breathDurs = { inhale, hold, exhale };
             breathPhase = null;
             circle.style.setProperty('--inhale-dur', inhale + 's');
@@ -4299,7 +4620,22 @@
             }
         }
 
+        function captureBreathingSession() {
+            if (!currentBreathingMode || breathLogged) return;
+            breathLogged = true;
+            const timerSetting = currentBreathingMode === '478' ? breathingTimer478 : breathingTimer4812;
+            const completed = timerSetting === 'none' || (breathingTimerCountdown !== null && breathingTimerCountdown <= 0);
+            logPractice({
+                kind: 'breath',
+                id: currentBreathingMode,
+                title: currentBreathingMode === '478' ? 'Дыхание 4-7-8' : 'Дыхание 4-8-12',
+                sec: totalTime,
+                done: completed
+            });
+        }
+
         function stopBreathing() {
+            captureBreathingSession();
             isBreathPaused = false;
             breathPhase = null;
             breathPhaseMsLeft = 0;
@@ -4336,7 +4672,42 @@
             breathingTimerCountdown = null;
         }
 
+        function beginGroundingSession() {
+            if (!groundingStartedAt || groundingLogged) {
+                groundingStartedAt = Date.now();
+                groundingLogged = false;
+            }
+        }
+
+        function logGrounding(done) {
+            if (groundingLogged || !groundingStartedAt) return;
+            const sec = Math.round((Date.now() - groundingStartedAt) / 1000);
+            groundingLogged = true;
+            logPractice({
+                kind: 'ground',
+                id: '54321',
+                title: 'Заземление 5-4-3-2-1',
+                sec: sec,
+                done: !!done
+            });
+        }
+
+        function finishGroundingSession() {
+            if (groundingStartedAt && !groundingLogged) {
+                const step = groundingSteps[currentGroundingStep];
+                logGrounding(step && step.type === 'outro');
+            }
+            groundingStartedAt = 0;
+            groundingLogged = false;
+        }
+
         function initGrounding() {
+            if (groundingStartedAt && !groundingLogged) {
+                const step = groundingSteps[currentGroundingStep];
+                logGrounding(step && step.type === 'outro');
+            }
+            groundingStartedAt = 0;
+            groundingLogged = false;
             currentGroundingStep = 0;
             renderGroundingCard();
         }
@@ -4390,8 +4761,11 @@
 
         function nextGroundingStep() {
             if (currentGroundingStep < groundingSteps.length - 1) {
+                if (currentGroundingStep === 0) beginGroundingSession();
                 currentGroundingStep++;
                 renderGroundingCard();
+                const step = groundingSteps[currentGroundingStep];
+                if (step && step.type === 'outro') logGrounding(true);
             }
         }
 
@@ -4508,6 +4882,8 @@
             
             currentMeditationType = type;
             meditationTimeLeft = duration * 60;
+            medElapsedSec = 0;
+            medLogged = false;
             currentPromptIndex = 0;
             isPaused = false;
             medSwipe = null;
@@ -4531,6 +4907,7 @@
             meditationInterval = setInterval(() => {
                 if (!isPaused) {
                     meditationTimeLeft--;
+                    medElapsedSec++;
                     document.getElementById('meditationTimer').textContent = formatTime(meditationTimeLeft);
                     if (meditationTimeLeft <= 0) {
                         stopMeditation();
@@ -4559,7 +4936,21 @@
             else resumeVoice();
         }
         
+        function captureMeditationSession() {
+            if (!currentMeditationType || medLogged) return;
+            medLogged = true;
+            const data = meditationData[currentMeditationType];
+            logPractice({
+                kind: 'med',
+                id: currentMeditationType,
+                title: (data && data.title) || 'Медитация',
+                sec: medElapsedSec,
+                done: meditationTimeLeft <= 0
+            });
+        }
+
         function stopMeditation() {
+            captureMeditationSession();
             stopVoice();
             if (meditationInterval) clearInterval(meditationInterval);
             if (promptInterval) clearInterval(promptInterval);
@@ -4683,6 +5074,8 @@
             
             currentRelaxationType = type;
             relaxationTimeLeft = duration * 60;
+            relaxElapsedSec = 0;
+            relaxLogged = false;
             currentRelaxPromptIndex = 0;
             isRelaxPaused = false;
             relaxSwipe = null;
@@ -4706,6 +5099,7 @@
             relaxationInterval = setInterval(() => {
                 if (!isRelaxPaused) {
                     relaxationTimeLeft--;
+                    relaxElapsedSec++;
                     document.getElementById('relaxationTimer').textContent = formatTime(relaxationTimeLeft);
                     if (relaxationTimeLeft <= 0) {
                         stopRelaxation();
@@ -4734,7 +5128,21 @@
             else resumeVoice();
         }
         
+        function captureRelaxationSession() {
+            if (!currentRelaxationType || relaxLogged) return;
+            relaxLogged = true;
+            const data = relaxationData[currentRelaxationType];
+            logPractice({
+                kind: 'relax',
+                id: currentRelaxationType,
+                title: (data && data.title) || 'Релаксация',
+                sec: relaxElapsedSec,
+                done: relaxationTimeLeft <= 0
+            });
+        }
+
         function stopRelaxation() {
+            captureRelaxationSession();
             stopVoice();
             if (relaxationInterval) clearInterval(relaxationInterval);
             if (relaxPromptInterval) clearInterval(relaxPromptInterval);
@@ -4754,6 +5162,7 @@
 
         syncSoundButtons();
         initBreathReminder();
+        updateHistoryCard();
     </script>
 </body>
 </html>
