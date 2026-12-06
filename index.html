@@ -185,6 +185,135 @@
             text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
         }
 
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            margin-top: 16px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, transparent 55%),
+                rgba(255, 255, 255, 0.22);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            box-shadow:
+                0 8px 18px rgba(30, 90, 130, 0.18),
+                0 1px 0 rgba(255, 255, 255, 0.5) inset;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .telegram-link svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .telegram-link:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 12px 22px rgba(30, 90, 130, 0.24),
+                0 1px 0 rgba(255, 255, 255, 0.65) inset;
+        }
+
+        .telegram-link:active {
+            transform: scale(0.96);
+        }
+
+        .reminder-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 8px 0 16px;
+            padding: 16px 16px 16px 18px;
+            color: white;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(72, 209, 204, 0.38), rgba(46, 139, 158, 0.28));
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            border-radius: 22px 28px 20px 26px;
+            box-shadow:
+                0 8px 22px rgba(30, 90, 130, 0.16),
+                0 1px 0 rgba(255, 255, 255, 0.4) inset;
+            backdrop-filter: blur(12px);
+        }
+
+        .reminder-copy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .reminder-title {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.2px;
+            margin-bottom: 8px;
+        }
+
+        .reminder-daily {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            opacity: 0.92;
+            cursor: pointer;
+        }
+
+        .reminder-daily input {
+            accent-color: #48D1CC;
+        }
+
+        .reminder-time {
+            margin-top: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            padding: 6px 8px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .reminder-start {
+            flex-shrink: 0;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(236, 247, 252, 0.96) 100%);
+            color: #1e5f7a;
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 14px 18px 12px 16px;
+            padding: 10px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(30, 90, 130, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .reminder-start:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(30, 90, 130, 0.24);
+        }
+
+        .reminder-start:active {
+            transform: scale(0.96);
+        }
+
+        .reminder-status {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            margin: -8px 0 12px;
+        }
+
+        .reminder-status:empty {
+            display: none;
+            margin: 0;
+        }
+
         .menu-button {
             position: relative;
             overflow: hidden;
@@ -392,6 +521,7 @@
                 0 0 90px rgba(155, 184, 232, 0.22),
                 inset 0 0 28px rgba(255, 255, 255, 0.28);
             margin: 36px auto;
+            cursor: pointer;
             animation: breathFlow 12s ease infinite, waveShape 9s ease-in-out infinite, idleGlow 5s ease-in-out infinite;
         }
 
@@ -483,6 +613,14 @@
         
         .breathing-circle.exhale {
             animation: exhaleAnimation var(--exhale-dur, 8s) ease-in-out forwards, breathFlow 12s ease infinite, waveShape 9s ease-in-out infinite;
+        }
+
+        .breathing-circle.paused,
+        .breathing-circle.paused.inhale,
+        .breathing-circle.paused.hold,
+        .breathing-circle.paused.exhale,
+        .breathing-circle.paused::before {
+            animation-play-state: paused;
         }
         
         @keyframes inhaleAnimation {
@@ -609,6 +747,21 @@
             text-shadow:
                 0 0 8px rgba(8, 24, 56, 0.95),
                 0 1px 2px #021428;
+        }
+
+        .meditation-circle,
+        .relaxation-circle {
+            cursor: pointer;
+        }
+
+        #meditationScreen.session-paused .meditation-circle::before,
+        #relaxationScreen.session-paused .relaxation-circle::before {
+            animation-play-state: paused;
+        }
+
+        #meditationScreen.session-paused #meditationPrompt,
+        #relaxationScreen.session-paused #relaxationPrompt {
+            opacity: 0.55;
         }
 
         @keyframes mandalaSpin {
@@ -1394,6 +1547,46 @@
             align-items: center;
             gap: 8px;
         }
+
+        .screen-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .screen-toolbar .back-button {
+            margin-bottom: 0;
+        }
+
+        .sound-toggle {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 16px 18px 14px 16px;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 55%),
+                rgba(255, 255, 255, 0.22);
+            color: white;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            box-shadow:
+                0 6px 16px rgba(30, 90, 130, 0.16),
+                0 1px 0 rgba(255, 255, 255, 0.45) inset;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .sound-toggle.muted {
+            opacity: 0.5;
+        }
+
+        .sound-toggle:active {
+            transform: scale(0.96);
+        }
     </style>
 </head>
 <body>
@@ -1426,6 +1619,11 @@
                 <div class="logo" role="img" aria-label="Мандала"></div>
                 <h1 class="main-title">д-р Петров</h1>
                 <p class="subtitle">врач-психотерапевт</p>
+                <a class="telegram-link" href="https://t.me/drrpetrov" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал д-р Петров">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9.78 18.65c-.32 0-.27-.12-.38-.42l-1.06-3.49 8.41-5.27c.37-.23.16-.36-.15-.15L6.6 13.26l-3.38-1.06c-.73-.23-.75-.73.16-1.1L19.73 5.3c.61-.27 1.14.15.92 1.1l-2.72 12.81c-.19.84-.74 1.04-1.5.65l-4.15-3.06-2-.97.5 2.85c.07.28.27.38.52.38z"/>
+                    </svg>
+                </a>
             </div>
             
             <div id="installPrompt" class="install-prompt">
@@ -1434,6 +1632,19 @@
                 </div>
                 <button class="install-prompt-button" onclick="installPWA()">Установить</button>
             </div>
+
+            <div class="reminder-card">
+                <div class="reminder-copy">
+                    <div class="reminder-title">Три минуты дыхательной практики</div>
+                    <label class="reminder-daily">
+                        <input type="checkbox" id="breathReminderToggle" autocomplete="off">
+                        <span>Напоминать каждый день</span>
+                    </label>
+                    <input type="time" id="breathReminderTime" class="reminder-time" value="10:00" hidden onchange="setBreathReminderTime(this.value)">
+                </div>
+                <button type="button" class="reminder-start" onclick="startDailyBreathing()">Начать</button>
+            </div>
+            <p id="breathReminderStatus" class="reminder-status"></p>
             
             <button class="menu-button" onclick="showScreen('testMenu')">
                 <span class="menu-button-title">ТЕСТИРУЮ</span>
@@ -1752,7 +1963,10 @@
 
         <!-- Дыхание 4-7-8 -->
         <div id="breathing478" class="screen">
-            <button class="back-button" onclick="showScreen('breathingMenu')">← Назад</button>
+            <div class="screen-toolbar">
+                <button class="back-button" onclick="showScreen('breathingMenu')">← Назад</button>
+                <button type="button" class="sound-toggle" onclick="toggleSound()" aria-label="Звук">🔊</button>
+            </div>
             
             <h2 class="page-title">Дыхание 4-7-8</h2>
             <p class="page-subtitle">Для снятия стресса и тревоги</p>
@@ -1762,13 +1976,14 @@
                 <button class="timer-button" id="timer3478" onclick="setTimer478(3)">3 минуты</button>
             </div>
             
-            <div class="breathing-circle" id="breathingCircle478">
+            <div class="breathing-circle" id="breathingCircle478" onclick="toggleBreathPause()">
                 <div class="phase-text">Готовность</div>
                 <div class="phase-subtext">начните когда готовы</div>
                 <div class="countdown">—</div>
             </div>
             
             <button id="startBtn478" class="control-button" onclick="startBreathing478()">НАЧАТЬ ДЫШАТЬ</button>
+            <button id="pauseBtn478" class="control-button pause" style="display:none" onclick="toggleBreathPause()">ПАУЗА</button>
             <button id="stopBtn478" class="control-button stop" style="display:none" onclick="stopBreathing()">ОСТАНОВИТЬ</button>
             
             <div class="stats-container">
@@ -1785,7 +2000,10 @@
 
         <!-- Дыхание 4-8-12 -->
         <div id="breathing4812" class="screen">
-            <button class="back-button" onclick="showScreen('breathingMenu')">← Назад</button>
+            <div class="screen-toolbar">
+                <button class="back-button" onclick="showScreen('breathingMenu')">← Назад</button>
+                <button type="button" class="sound-toggle" onclick="toggleSound()" aria-label="Звук">🔊</button>
+            </div>
             
             <h2 class="page-title">Дыхание 4-8-12</h2>
             <p class="page-subtitle">Усиленная версия</p>
@@ -1795,13 +2013,14 @@
                 <button class="timer-button" id="timer34812" onclick="setTimer4812(3)">3 минуты</button>
             </div>
             
-            <div class="breathing-circle" id="breathingCircle4812">
+            <div class="breathing-circle" id="breathingCircle4812" onclick="toggleBreathPause()">
                 <div class="phase-text">Готовность</div>
                 <div class="phase-subtext">начните когда готовы</div>
                 <div class="countdown">—</div>
             </div>
             
             <button id="startBtn4812" class="control-button" onclick="startBreathing4812()">НАЧАТЬ ДЫШАТЬ</button>
+            <button id="pauseBtn4812" class="control-button pause" style="display:none" onclick="toggleBreathPause()">ПАУЗА</button>
             <button id="stopBtn4812" class="control-button stop" style="display:none" onclick="stopBreathing()">ОСТАНОВИТЬ</button>
             
             <div class="stats-container">
@@ -1844,15 +2063,18 @@
 
         <!-- Экран медитации -->
         <div id="meditationScreen" class="screen">
-            <button class="back-button" onclick="stopMeditation()">← Завершить</button>
+            <div class="screen-toolbar">
+                <button class="back-button" onclick="stopMeditation()">← Завершить</button>
+                <button type="button" class="sound-toggle" onclick="toggleSound()" aria-label="Звук">🔊</button>
+            </div>
             
             <h2 id="meditationTitle" class="page-title">Медитация</h2>
             <p id="meditationHint" style="text-align: center; color: rgba(255,255,255,0.7); font-size: 12px; margin-bottom: 4px;">подсказки меняются каждые 30 секунд</p>
             <p id="meditationSwipeHint" style="display: none; text-align: center; color: rgba(255,255,255,0.55); font-size: 12px; line-height: 1.3; margin: 0 12px 16px;">для переключения к следующей подсказке смахните влево</p>
             
-            <div class="meditation-circle">
+            <div class="meditation-circle" onclick="togglePause()" role="button" aria-label="Пауза или продолжить">
                 <div class="phase-text" id="meditationTimer">5:00</div>
-                <div class="phase-subtext">осталось</div>
+                <div class="phase-subtext" id="meditationSubtext">осталось</div>
             </div>
             
             <div class="card" id="meditationPromptCard">
@@ -1893,15 +2115,18 @@
 
         <!-- Экран релаксации -->
         <div id="relaxationScreen" class="screen">
-            <button class="back-button" onclick="stopRelaxation()">← Завершить</button>
+            <div class="screen-toolbar">
+                <button class="back-button" onclick="stopRelaxation()">← Завершить</button>
+                <button type="button" class="sound-toggle" onclick="toggleSound()" aria-label="Звук">🔊</button>
+            </div>
             
             <h2 id="relaxationTitle" class="page-title">Релаксация</h2>
             <p id="relaxationHint" style="text-align: center; color: rgba(255,255,255,0.7); font-size: 12px; margin-bottom: 4px;">подсказки меняются каждые 30 секунд</p>
             <p id="relaxationSwipeHint" style="display: none; text-align: center; color: rgba(255,255,255,0.55); font-size: 12px; line-height: 1.3; margin: 0 12px 16px;">для переключения к следующей подсказке смахните влево</p>
             
-            <div class="relaxation-circle">
+            <div class="relaxation-circle" onclick="togglePauseRelax()" role="button" aria-label="Пауза или продолжить">
                 <div class="phase-text" id="relaxationTimer">10:00</div>
-                <div class="phase-subtext">осталось</div>
+                <div class="phase-subtext" id="relaxationSubtext">осталось</div>
             </div>
             
             <div class="card" id="relaxationPromptCard">
@@ -1916,7 +2141,10 @@
 
         <!-- Заземление -->
         <div id="grounding" class="screen">
-            <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+            <div class="screen-toolbar">
+                <button class="back-button" onclick="showScreen('mainMenu')">← Главное меню</button>
+                <button type="button" class="sound-toggle" onclick="toggleSound()" aria-label="Звук">🔊</button>
+            </div>
             
             <h2 class="page-title">НЕ ПАНИКУЮ</h2>
             
@@ -3505,6 +3733,11 @@
         let cycles = 0;
         let totalTime = 0;
         let timeInterval = null;
+        let isBreathPaused = false;
+        let breathPhase = null;
+        let breathPhaseMsLeft = 0;
+        let breathPhaseEndsAt = 0;
+        let breathDurs = { inhale: 4, hold: 7, exhale: 8 };
         let currentGroundingStep = 0;
         let deferredPrompt = null;
         
@@ -3575,7 +3808,101 @@
             document.getElementById('installPrompt').classList.remove('show');
         });
 
+        let soundEnabled = localStorage.getItem('dpSound') !== '0';
+        let currentAudio = null;
+
+        function syncSoundButtons() {
+            document.querySelectorAll('.sound-toggle').forEach((btn) => {
+                btn.textContent = soundEnabled ? '🔊' : '🔇';
+                btn.setAttribute('aria-label', soundEnabled ? 'Выключить звук' : 'Включить звук');
+                btn.classList.toggle('muted', !soundEnabled);
+            });
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('dpSound', soundEnabled ? '1' : '0');
+            if (!soundEnabled) stopVoice();
+            syncSoundButtons();
+        }
+
+        function stopVoice() {
+            if (!currentAudio) return;
+            currentAudio.pause();
+            currentAudio.removeAttribute('src');
+            currentAudio.load();
+            currentAudio = null;
+        }
+
+        function playVoice(src) {
+            if (!soundEnabled || !src) return;
+            if (isPaused || isRelaxPaused || isBreathPaused) return;
+            stopVoice();
+            const audio = new Audio(src);
+            currentAudio = audio;
+            audio.play().catch(() => {
+                if (currentAudio === audio) currentAudio = null;
+            });
+        }
+
+        function pauseVoice() {
+            if (currentAudio && !currentAudio.paused && !currentAudio.ended) {
+                currentAudio.pause();
+            }
+        }
+
+        function resumeVoice() {
+            if (!soundEnabled || !currentAudio || currentAudio.ended) return;
+            currentAudio.play().catch(() => {});
+        }
+
+        function setMedPausedUi(paused) {
+            const screen = document.getElementById('meditationScreen');
+            const sub = document.getElementById('meditationSubtext');
+            const btn = document.getElementById('pauseBtn');
+            if (screen) screen.classList.toggle('session-paused', paused);
+            if (sub) sub.textContent = paused ? 'пауза' : 'осталось';
+            if (btn) {
+                btn.textContent = paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА';
+                btn.classList.toggle('resume', paused);
+                btn.classList.toggle('pause', !paused);
+            }
+        }
+
+        function setRelaxPausedUi(paused) {
+            const screen = document.getElementById('relaxationScreen');
+            const sub = document.getElementById('relaxationSubtext');
+            const btn = document.getElementById('pauseBtnRelax');
+            if (screen) screen.classList.toggle('session-paused', paused);
+            if (sub) sub.textContent = paused ? 'пауза' : 'осталось';
+            if (btn) {
+                btn.textContent = paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА';
+                btn.classList.toggle('resume', paused);
+                btn.classList.toggle('pause', !paused);
+            }
+        }
+
+        function playBreathVoice(phase) {
+            const files = { 'Вдох': 'inhale', 'Задержка': 'hold', 'Выдох': 'exhale' };
+            if (files[phase]) playVoice('audio/breath/' + files[phase] + '.mp3');
+        }
+
+        function playMedVoice() {
+            if (!currentMeditationType) return;
+            playVoice('audio/med/' + currentMeditationType + '/' + currentPromptIndex + '.mp3');
+        }
+
+        function playRelaxVoice() {
+            if (!currentRelaxationType) return;
+            playVoice('audio/relax/' + currentRelaxationType + '/' + currentRelaxPromptIndex + '.mp3');
+        }
+
+        function playGroundVoice() {
+            playVoice('audio/ground/' + currentGroundingStep + '.mp3');
+        }
+
         function showScreen(screenId) {
+            stopVoice();
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
             
@@ -3620,6 +3947,129 @@
             document.getElementById('timer3478').classList.toggle('active', duration === 3);
         }
 
+        let breathReminderTimer = null;
+        let breathReminderSeq = 0;
+
+        function startDailyBreathing() {
+            setTimer478(3);
+            showScreen('breathing478');
+            startBreathing478();
+        }
+
+        function breathReminderTimeValue() {
+            return localStorage.getItem('dpReminderTime') || '10:00';
+        }
+
+        function msUntilBreathReminder() {
+            const parts = breathReminderTimeValue().split(':');
+            const next = new Date();
+            next.setHours(parseInt(parts[0], 10) || 10, parseInt(parts[1], 10) || 0, 0, 0);
+            if (next.getTime() <= Date.now() + 1500) next.setDate(next.getDate() + 1);
+            return next.getTime() - Date.now();
+        }
+
+        function updateBreathReminderStatus() {
+            const status = document.getElementById('breathReminderStatus');
+            const timeEl = document.getElementById('breathReminderTime');
+            const on = localStorage.getItem('dpReminderOn') === '1';
+            if (timeEl) timeEl.hidden = !on;
+            if (!status) return;
+            status.textContent = on ? ('Напомним в ' + breathReminderTimeValue()) : '';
+        }
+
+        function fireBreathReminder() {
+            const today = new Date().toDateString();
+            if (localStorage.getItem('dpReminderLast') === today) {
+                scheduleBreathReminder();
+                return;
+            }
+            localStorage.setItem('dpReminderLast', today);
+            if (document.hidden && Notification.permission === 'granted' && navigator.serviceWorker) {
+                navigator.serviceWorker.ready.then((reg) => {
+                    reg.showNotification('д-р Петров', {
+                        body: 'Три минуты дыхательной практики',
+                        icon: 'icon-192.png',
+                        badge: 'icon-192.png',
+                        tag: 'breath-3min',
+                        renotify: true,
+                        data: { open: 'breathing478' }
+                    });
+                }).catch(() => {});
+            }
+            scheduleBreathReminder();
+        }
+
+        function scheduleBreathReminder() {
+            if (breathReminderTimer) {
+                clearTimeout(breathReminderTimer);
+                breathReminderTimer = null;
+            }
+            if (localStorage.getItem('dpReminderOn') !== '1') return;
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            breathReminderTimer = setTimeout(fireBreathReminder, Math.min(msUntilBreathReminder(), 2147483647));
+        }
+
+        function setBreathReminderTime(value) {
+            localStorage.setItem('dpReminderTime', value || '10:00');
+            updateBreathReminderStatus();
+            scheduleBreathReminder();
+        }
+
+        function toggleBreathReminder(on) {
+            const seq = ++breathReminderSeq;
+            const toggle = document.getElementById('breathReminderToggle');
+            const status = document.getElementById('breathReminderStatus');
+            if (!on) {
+                localStorage.setItem('dpReminderOn', '0');
+                if (breathReminderTimer) clearTimeout(breathReminderTimer);
+                updateBreathReminderStatus();
+                return;
+            }
+            if (!('Notification' in window)) {
+                if (toggle) toggle.checked = false;
+                if (status) status.textContent = 'Уведомления недоступны в этом браузере';
+                return;
+            }
+            Notification.requestPermission().then((perm) => {
+                if (seq !== breathReminderSeq) return;
+                if (perm !== 'granted') {
+                    if (toggle) toggle.checked = false;
+                    localStorage.setItem('dpReminderOn', '0');
+                    if (status) status.textContent = 'Нужно разрешить уведомления';
+                    return;
+                }
+                localStorage.setItem('dpReminderOn', '1');
+                updateBreathReminderStatus();
+                scheduleBreathReminder();
+            });
+        }
+
+        function initBreathReminder() {
+            const on = localStorage.getItem('dpReminderOn') === '1' && 'Notification' in window && Notification.permission === 'granted';
+            const toggle = document.getElementById('breathReminderToggle');
+            const timeEl = document.getElementById('breathReminderTime');
+            if (toggle) {
+                toggle.checked = on;
+                toggle.addEventListener('change', () => toggleBreathReminder(toggle.checked));
+            }
+            if (timeEl) timeEl.value = breathReminderTimeValue();
+            if (!on) localStorage.setItem('dpReminderOn', '0');
+            breathReminderSeq++;
+            updateBreathReminderStatus();
+            scheduleBreathReminder();
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) scheduleBreathReminder();
+            });
+            if (navigator.serviceWorker) {
+                navigator.serviceWorker.addEventListener('message', (event) => {
+                    if (event.data && event.data.type === 'open-breathing') startDailyBreathing();
+                });
+            }
+            if (new URLSearchParams(location.search).get('practice') === 'breathing') {
+                startDailyBreathing();
+            }
+        }
+
         function setTimer4812(duration) {
             breathingTimer4812 = duration;
             document.getElementById('noTimer4812').classList.toggle('active', duration === 'none');
@@ -3640,9 +4090,11 @@
             
             startBreathing(4, 7, 8);
             document.getElementById('startBtn478').style.display = 'none';
+            document.getElementById('pauseBtn478').style.display = 'block';
             document.getElementById('stopBtn478').style.display = 'block';
             
             timeInterval = setInterval(() => {
+                if (isBreathPaused) return;
                 totalTime++;
                 document.getElementById('time478').textContent = formatTime(totalTime);
                 
@@ -3671,9 +4123,11 @@
             
             startBreathing(4, 8, 12);
             document.getElementById('startBtn4812').style.display = 'none';
+            document.getElementById('pauseBtn4812').style.display = 'block';
             document.getElementById('stopBtn4812').style.display = 'block';
             
             timeInterval = setInterval(() => {
+                if (isBreathPaused) return;
                 totalTime++;
                 document.getElementById('time4812').textContent = formatTime(totalTime);
                 
@@ -3688,44 +4142,134 @@
             }, 1000);
         }
 
+        function getBreathCircle() {
+            if (currentBreathingMode !== '478' && currentBreathingMode !== '4812') return null;
+            return document.getElementById(currentBreathingMode === '478' ? 'breathingCircle478' : 'breathingCircle4812');
+        }
+
+        function setBreathPausedUi(paused) {
+            const screen = document.getElementById(currentBreathingMode === '478' ? 'breathing478' : 'breathing4812');
+            const btn = document.getElementById(currentBreathingMode === '478' ? 'pauseBtn478' : 'pauseBtn4812');
+            const circle = getBreathCircle();
+            if (screen) screen.classList.toggle('session-paused', paused);
+            if (btn) {
+                btn.textContent = paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА';
+                btn.classList.toggle('resume', paused);
+                btn.classList.toggle('pause', !paused);
+            }
+            if (circle) {
+                circle.classList.toggle('paused', paused);
+                const sub = circle.querySelector('.phase-subtext');
+                if (sub) {
+                    if (paused) {
+                        sub.dataset.prev = sub.textContent;
+                        sub.textContent = 'пауза';
+                    } else if (sub.dataset.prev) {
+                        sub.textContent = sub.dataset.prev;
+                        delete sub.dataset.prev;
+                    }
+                }
+            }
+        }
+
+        function resetBreathPauseButtons() {
+            ['478', '4812'].forEach((id) => {
+                const screen = document.getElementById('breathing' + id);
+                const btn = document.getElementById('pauseBtn' + id);
+                if (screen) screen.classList.remove('session-paused');
+                if (btn) {
+                    btn.style.display = 'none';
+                    btn.textContent = 'ПАУЗА';
+                    btn.classList.add('pause');
+                    btn.classList.remove('resume');
+                }
+            });
+        }
+
         function startBreathing(inhale, hold, exhale) {
-            const circleId = currentBreathingMode === '478' ? 'breathingCircle478' : 'breathingCircle4812';
-            const circle = document.getElementById(circleId);
+            const circle = getBreathCircle();
+            if (!circle) return;
+            isBreathPaused = false;
+            breathDurs = { inhale, hold, exhale };
+            breathPhase = null;
             circle.style.setProperty('--inhale-dur', inhale + 's');
             circle.style.setProperty('--hold-dur', hold + 's');
             circle.style.setProperty('--exhale-dur', exhale + 's');
-            const cyclesId = currentBreathingMode === '478' ? 'cycles478' : 'cycles4812';
-            const cyclesEl = document.getElementById(cyclesId);
-            
-            breathingCycle();
-            
-            function breathingCycle() {
-                if (!currentBreathingMode) return;
-                
-                updateCircle(circle, 'Вдох', 'через нос', inhale);
-                circle.classList.remove('hold', 'exhale');
-                circle.classList.add('inhale');
-                
-                breathingTimeout = setTimeout(() => {
-                    if (!currentBreathingMode) return;
-                    updateCircle(circle, 'Задержка', 'спокойно', hold);
-                    circle.classList.remove('inhale', 'exhale');
-                    circle.classList.add('hold');
-                    
-                    breathingTimeout = setTimeout(() => {
-                        if (!currentBreathingMode) return;
-                        updateCircle(circle, 'Выдох', 'через рот', exhale);
-                        circle.classList.remove('inhale', 'hold');
-                        circle.classList.add('exhale');
-                        
-                        breathingTimeout = setTimeout(() => {
-                            if (!currentBreathingMode) return;
-                            cycles++;
-                            cyclesEl.textContent = cycles;
-                            breathingCycle();
-                        }, exhale * 1000);
-                    }, hold * 1000);
-                }, inhale * 1000);
+            circle.classList.remove('paused');
+            setBreathPausedUi(false);
+            runBreathPhase('inhale');
+        }
+
+        function runBreathPhase(phase) {
+            if (!currentBreathingMode || isBreathPaused) return;
+            const circle = getBreathCircle();
+            if (!circle) return;
+            const labels = {
+                inhale: ['Вдох', 'через нос', 'inhale', breathDurs.inhale],
+                hold: ['Задержка', 'спокойно', 'hold', breathDurs.hold],
+                exhale: ['Выдох', 'через рот', 'exhale', breathDurs.exhale]
+            };
+            const [title, sub, cls, seconds] = labels[phase];
+            breathPhase = phase;
+            circle.classList.remove('inhale', 'hold', 'exhale', 'paused');
+            void circle.offsetWidth;
+            circle.classList.add(cls);
+            updateCircle(circle, title, sub, seconds);
+            scheduleBreathPhase(seconds * 1000);
+        }
+
+        function scheduleBreathPhase(ms) {
+            clearTimeout(breathingTimeout);
+            breathPhaseMsLeft = ms;
+            breathPhaseEndsAt = Date.now() + ms;
+            breathingTimeout = setTimeout(() => {
+                if (!currentBreathingMode || isBreathPaused) return;
+                advanceBreathPhase();
+            }, ms);
+        }
+
+        function advanceBreathPhase() {
+            if (breathPhase === 'inhale') {
+                runBreathPhase('hold');
+            } else if (breathPhase === 'hold') {
+                runBreathPhase('exhale');
+            } else {
+                cycles++;
+                const cyclesEl = document.getElementById(currentBreathingMode === '478' ? 'cycles478' : 'cycles4812');
+                if (cyclesEl) cyclesEl.textContent = cycles;
+                runBreathPhase('inhale');
+            }
+        }
+
+        function startBreathCountdown(seconds) {
+            const circle = getBreathCircle();
+            if (!circle) return;
+            const countdown = circle.querySelector('.countdown');
+            clearInterval(breathingInterval);
+            let time = Math.max(0, Math.ceil(seconds));
+            if (countdown) countdown.textContent = time || '—';
+            if (time <= 0) return;
+            breathingInterval = setInterval(() => {
+                if (isBreathPaused) return;
+                time--;
+                if (countdown) countdown.textContent = Math.max(0, time);
+                if (time <= 0) clearInterval(breathingInterval);
+            }, 1000);
+        }
+
+        function toggleBreathPause() {
+            if (!currentBreathingMode) return;
+            isBreathPaused = !isBreathPaused;
+            setBreathPausedUi(isBreathPaused);
+            if (isBreathPaused) {
+                clearTimeout(breathingTimeout);
+                breathPhaseMsLeft = Math.max(0, breathPhaseEndsAt - Date.now());
+                if (breathingInterval) clearInterval(breathingInterval);
+                pauseVoice();
+            } else {
+                resumeVoice();
+                startBreathCountdown(breathPhaseMsLeft / 1000);
+                scheduleBreathPhase(breathPhaseMsLeft);
             }
         }
 
@@ -3740,40 +4284,39 @@
             
             phaseText.textContent = phase;
             phaseSubtext.textContent = subtext;
+            delete phaseSubtext.dataset.prev;
             
             if (phase !== 'Готовность') {
                 triggerHaptic();
+                playBreathVoice(phase);
             }
             
-            clearInterval(breathingInterval);
-            
             if (duration > 0) {
-                let time = duration;
-                countdown.textContent = time;
-                breathingInterval = setInterval(() => {
-                    time--;
-                    countdown.textContent = time;
-                    if (time <= 0) clearInterval(breathingInterval);
-                }, 1000);
+                startBreathCountdown(duration);
             } else {
+                clearInterval(breathingInterval);
                 countdown.textContent = '—';
             }
         }
 
         function stopBreathing() {
+            isBreathPaused = false;
+            breathPhase = null;
+            breathPhaseMsLeft = 0;
+            stopVoice();
             if (breathingInterval) clearInterval(breathingInterval);
             if (breathingTimeout) clearTimeout(breathingTimeout);
             if (timeInterval) clearInterval(timeInterval);
             
             const circle478 = document.getElementById('breathingCircle478');
             if (circle478) {
-                circle478.classList.remove('inhale', 'hold', 'exhale');
+                circle478.classList.remove('inhale', 'hold', 'exhale', 'paused');
                 updateCircle(circle478, 'Готовность', 'начните когда готовы', 0);
             }
             
             const circle4812 = document.getElementById('breathingCircle4812');
             if (circle4812) {
-                circle4812.classList.remove('inhale', 'hold', 'exhale');
+                circle4812.classList.remove('inhale', 'hold', 'exhale', 'paused');
                 updateCircle(circle4812, 'Готовность', 'начните когда готовы', 0);
             }
             
@@ -3786,6 +4329,8 @@
             const stop4812 = document.getElementById('stopBtn4812');
             if (start4812) start4812.style.display = 'block';
             if (stop4812) stop4812.style.display = 'none';
+
+            resetBreathPauseButtons();
             
             currentBreathingMode = null;
             breathingTimerCountdown = null;
@@ -3836,6 +4381,7 @@
             }
             
             card.innerHTML = content;
+            playGroundVoice();
             
             if (!step.type && currentGroundingStep > 0 && currentGroundingStep < groundingSteps.length - 1) {
                 triggerHaptic();
@@ -3872,7 +4418,7 @@
 
         function stepMedPrompt(dir, fromSwipe) {
             const data = meditationData[currentMeditationType];
-            if (!data || medPromptAnimating) return false;
+            if (!data || medPromptAnimating || isPaused) return false;
             const next = currentPromptIndex + dir;
             if (next < 0 || next >= data.prompts.length) {
                 resetMedPromptMotion();
@@ -3899,6 +4445,7 @@
                 prompt.style.transform = 'translateX(' + (dir > 0 ? '80%' : '-80%') + ')';
                 prompt.style.opacity = '0';
                 updateMedHint();
+                playMedVoice();
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         prompt.style.transition = 'transform 0.28s ease, opacity 0.28s ease';
@@ -3913,7 +4460,7 @@
         }
 
         function onMedPointerDown(e) {
-            if (!currentMeditationType || medPromptAnimating) return;
+            if (!currentMeditationType || medPromptAnimating || isPaused) return;
             if (e.target.closest('button')) return;
             medSwipe = { x: e.clientX, id: e.pointerId };
             const prompt = document.getElementById('meditationPrompt');
@@ -3965,6 +4512,7 @@
             isPaused = false;
             medSwipe = null;
             medPromptAnimating = false;
+            setMedPausedUi(false);
             
             const data = meditationData[type];
             const prompt = document.getElementById('meditationPrompt');
@@ -3978,6 +4526,7 @@
             bindMedSwipe();
             
             showScreen('meditationScreen');
+            playMedVoice();
             
             meditationInterval = setInterval(() => {
                 if (!isPaused) {
@@ -4003,20 +4552,15 @@
         }
         
         function togglePause() {
+            if (!currentMeditationType) return;
             isPaused = !isPaused;
-            const btn = document.getElementById('pauseBtn');
-            if (isPaused) {
-                btn.textContent = 'ПРОДОЛЖИТЬ';
-                btn.classList.add('resume');
-                btn.classList.remove('pause');
-            } else {
-                btn.textContent = 'ПАУЗА';
-                btn.classList.add('pause');
-                btn.classList.remove('resume');
-            }
+            setMedPausedUi(isPaused);
+            if (isPaused) pauseVoice();
+            else resumeVoice();
         }
         
         function stopMeditation() {
+            stopVoice();
             if (meditationInterval) clearInterval(meditationInterval);
             if (promptInterval) clearInterval(promptInterval);
             isPaused = false;
@@ -4025,13 +4569,7 @@
             promptInterval = null;
             medSwipe = null;
             medPromptAnimating = false;
-            
-            const btn = document.getElementById('pauseBtn');
-            if (btn) {
-                btn.textContent = 'ПАУЗА';
-                btn.classList.add('pause');
-                btn.classList.remove('resume');
-            }
+            setMedPausedUi(false);
             
             const ms = document.getElementById('meditationScreen');
             if (ms && ms.classList.contains('active')) {
@@ -4055,7 +4593,7 @@
 
         function stepRelaxPrompt(dir, fromSwipe) {
             const data = relaxationData[currentRelaxationType];
-            if (!data || relaxPromptAnimating) return false;
+            if (!data || relaxPromptAnimating || isRelaxPaused) return false;
             const next = currentRelaxPromptIndex + dir;
             if (next < 0 || next >= data.prompts.length) {
                 resetRelaxPromptMotion();
@@ -4082,6 +4620,7 @@
                 prompt.style.transform = 'translateX(' + (dir > 0 ? '80%' : '-80%') + ')';
                 prompt.style.opacity = '0';
                 updateRelaxHint();
+                playRelaxVoice();
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         prompt.style.transition = 'transform 0.28s ease, opacity 0.28s ease';
@@ -4096,7 +4635,7 @@
         }
 
         function onRelaxPointerDown(e) {
-            if (!currentRelaxationType || relaxPromptAnimating) return;
+            if (!currentRelaxationType || relaxPromptAnimating || isRelaxPaused) return;
             if (e.target.closest('button')) return;
             relaxSwipe = { x: e.clientX, id: e.pointerId };
             const prompt = document.getElementById('relaxationPrompt');
@@ -4148,6 +4687,7 @@
             isRelaxPaused = false;
             relaxSwipe = null;
             relaxPromptAnimating = false;
+            setRelaxPausedUi(false);
             
             const data = relaxationData[type];
             const prompt = document.getElementById('relaxationPrompt');
@@ -4161,6 +4701,7 @@
             bindRelaxSwipe();
             
             showScreen('relaxationScreen');
+            playRelaxVoice();
             
             relaxationInterval = setInterval(() => {
                 if (!isRelaxPaused) {
@@ -4186,20 +4727,15 @@
         }
         
         function togglePauseRelax() {
+            if (!currentRelaxationType) return;
             isRelaxPaused = !isRelaxPaused;
-            const btn = document.getElementById('pauseBtnRelax');
-            if (isRelaxPaused) {
-                btn.textContent = 'ПРОДОЛЖИТЬ';
-                btn.classList.add('resume');
-                btn.classList.remove('pause');
-            } else {
-                btn.textContent = 'ПАУЗА';
-                btn.classList.add('pause');
-                btn.classList.remove('resume');
-            }
+            setRelaxPausedUi(isRelaxPaused);
+            if (isRelaxPaused) pauseVoice();
+            else resumeVoice();
         }
         
         function stopRelaxation() {
+            stopVoice();
             if (relaxationInterval) clearInterval(relaxationInterval);
             if (relaxPromptInterval) clearInterval(relaxPromptInterval);
             isRelaxPaused = false;
@@ -4208,19 +4744,16 @@
             relaxPromptInterval = null;
             relaxSwipe = null;
             relaxPromptAnimating = false;
-            
-            const btn = document.getElementById('pauseBtnRelax');
-            if (btn) {
-                btn.textContent = 'ПАУЗА';
-                btn.classList.add('pause');
-                btn.classList.remove('resume');
-            }
+            setRelaxPausedUi(false);
             
             const rs = document.getElementById('relaxationScreen');
             if (rs && rs.classList.contains('active')) {
                 showScreen('relaxationMenu');
             }
         }
+
+        syncSoundButtons();
+        initBreathReminder();
     </script>
 </body>
 </html>
