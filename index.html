@@ -185,16 +185,51 @@
             text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
         }
 
-        .telegram-link {
+        .history-home-line {
+            display: block;
+            width: 100%;
+            margin: 12px 0 0;
+            padding: 0;
+            border: none;
+            background: none;
+            color: rgba(255, 255, 255, 0.92);
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.4;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        .history-home-line:hover {
+            opacity: 0.82;
+        }
+
+        .history-home-line:active {
+            transform: scale(0.98);
+        }
+
+        .header-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .header-link {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 48px;
             height: 48px;
-            margin-top: 16px;
+            padding: 0;
             border-radius: 50%;
             color: white;
             text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+            appearance: none;
             background:
                 linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, transparent 55%),
                 rgba(255, 255, 255, 0.22);
@@ -206,20 +241,20 @@
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .telegram-link svg {
+        .header-link svg {
             width: 24px;
             height: 24px;
             fill: currentColor;
         }
 
-        .telegram-link:hover {
+        .header-link:hover {
             transform: translateY(-2px);
             box-shadow:
                 0 12px 22px rgba(30, 90, 130, 0.24),
                 0 1px 0 rgba(255, 255, 255, 0.65) inset;
         }
 
-        .telegram-link:active {
+        .header-link:active {
             transform: scale(0.96);
         }
 
@@ -227,7 +262,7 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            margin: 8px 0 16px;
+            margin: -6px 0 18px;
             padding: 16px 16px 16px 18px;
             color: white;
             background:
@@ -312,70 +347,6 @@
         .reminder-status:empty {
             display: none;
             margin: 0;
-        }
-
-        .history-home-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            margin: 0 0 16px;
-            padding: 16px 16px 16px 18px;
-            color: white;
-            text-align: left;
-            font-family: inherit;
-            cursor: pointer;
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 50%),
-                linear-gradient(135deg, rgba(91, 155, 213, 0.34), rgba(61, 142, 184, 0.26));
-            border: 1.5px solid rgba(255, 255, 255, 0.55);
-            border-radius: 22px 28px 20px 26px;
-            box-shadow:
-                0 8px 22px rgba(30, 90, 130, 0.16),
-                0 1px 0 rgba(255, 255, 255, 0.4) inset;
-            backdrop-filter: blur(12px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .history-home-card:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(30, 90, 130, 0.22);
-        }
-
-        .history-home-card:active {
-            transform: scale(0.98);
-        }
-
-        .history-home-copy {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .history-home-kicker {
-            font-size: 11px;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            opacity: 0.82;
-            margin-bottom: 6px;
-            font-weight: 700;
-        }
-
-        .history-home-title {
-            font-size: 16px;
-            font-weight: 700;
-            line-height: 1.35;
-            margin-bottom: 4px;
-        }
-
-        .history-home-meta {
-            font-size: 12px;
-            opacity: 0.9;
-        }
-
-        .history-home-arrow {
-            flex-shrink: 0;
-            font-size: 20px;
-            opacity: 0.8;
         }
 
         .history-day-title {
@@ -1750,11 +1721,19 @@
                 <div class="logo" role="img" aria-label="Мандала"></div>
                 <h1 class="main-title">д-р Петров</h1>
                 <p class="subtitle">врач-психотерапевт</p>
-                <a class="telegram-link" href="https://t.me/drrpetrov" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал д-р Петров">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M9.78 18.65c-.32 0-.27-.12-.38-.42l-1.06-3.49 8.41-5.27c.37-.23.16-.36-.15-.15L6.6 13.26l-3.38-1.06c-.73-.23-.75-.73.16-1.1L19.73 5.3c.61-.27 1.14.15.92 1.1l-2.72 12.81c-.19.84-.74 1.04-1.5.65l-4.15-3.06-2-.97.5 2.85c.07.28.27.38.52.38z"/>
-                    </svg>
-                </a>
+                <div class="header-links">
+                    <a class="header-link" href="https://t.me/drrpetrov" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал д-р Петров">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9.78 18.65c-.32 0-.27-.12-.38-.42l-1.06-3.49 8.41-5.27c.37-.23.16-.36-.15-.15L6.6 13.26l-3.38-1.06c-.73-.23-.75-.73.16-1.1L19.73 5.3c.61-.27 1.14.15.92 1.1l-2.72 12.81c-.19.84-.74 1.04-1.5.65l-4.15-3.06-2-.97.5 2.85c.07.28.27.38.52.38z"/>
+                        </svg>
+                    </a>
+                    <button type="button" class="header-link" onclick="showScreen('practiceHistory')" aria-label="История практик">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 3h10a2 2 0 0 1 2 2v15H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h10V5H7zm3 3h6v2h-6V8zm0 4h6v2h-6v-2z"/>
+                        </svg>
+                    </button>
+                </div>
+                <button type="button" class="history-home-line" id="historyHomeLine" onclick="showScreen('practiceHistory')">Сегодня пока нет практики</button>
             </div>
             
             <div id="installPrompt" class="install-prompt">
@@ -1763,28 +1742,6 @@
                 </div>
                 <button class="install-prompt-button" onclick="installPWA()">Установить</button>
             </div>
-
-            <div class="reminder-card">
-                <div class="reminder-copy">
-                    <div class="reminder-title">Три минуты дыхательной практики</div>
-                    <label class="reminder-daily">
-                        <input type="checkbox" id="breathReminderToggle" autocomplete="off">
-                        <span>Напоминать каждый день</span>
-                    </label>
-                    <input type="time" id="breathReminderTime" class="reminder-time" value="10:00" hidden onchange="setBreathReminderTime(this.value)">
-                </div>
-                <button type="button" class="reminder-start" onclick="startDailyBreathing()">Начать</button>
-            </div>
-            <p id="breathReminderStatus" class="reminder-status"></p>
-
-            <button type="button" class="history-home-card" onclick="showScreen('practiceHistory')">
-                <div class="history-home-copy">
-                    <div class="history-home-kicker">История практик</div>
-                    <div class="history-home-title" id="historyHomeToday">Сегодня пока нет практики</div>
-                    <div class="history-home-meta" id="historyHomeStreak">Сделайте практику от минуты — так начнётся серия</div>
-                </div>
-                <span class="history-home-arrow" aria-hidden="true">→</span>
-            </button>
             
             <button class="menu-button" onclick="showScreen('testMenu')">
                 <span class="menu-button-title">ТЕСТИРУЮ</span>
@@ -2077,6 +2034,19 @@
             
             <h2 class="page-title">Техники дыхания</h2>
             <p class="page-subtitle">Выберите подходящую практику</p>
+
+            <div class="reminder-card">
+                <div class="reminder-copy">
+                    <div class="reminder-title">Три минуты дыхательной практики</div>
+                    <label class="reminder-daily">
+                        <input type="checkbox" id="breathReminderToggle" autocomplete="off">
+                        <span>Напоминать каждый день</span>
+                    </label>
+                    <input type="time" id="breathReminderTime" class="reminder-time" value="10:00" hidden onchange="setBreathReminderTime(this.value)">
+                </div>
+                <button type="button" class="reminder-start" onclick="startDailyBreathing()">Начать</button>
+            </div>
+            <p id="breathReminderStatus" class="reminder-status"></p>
             
             <div class="card">
                 <div class="card-title">🌬️ Дыхание 4-7-8</div>
@@ -4166,19 +4136,17 @@
         }
 
         function updateHistoryCard() {
-            const todayEl = document.getElementById('historyHomeToday');
-            const streakEl = document.getElementById('historyHomeStreak');
-            if (!todayEl || !streakEl) return;
+            const line = document.getElementById('historyHomeLine');
+            if (!line) return;
             const list = loadPracticeHistory();
             const today = localDayKey(Date.now());
             const todayItems = list.filter((e) => localDayKey(e.t) === today);
             const todaySec = todayItems.reduce((s, e) => s + e.sec, 0);
-            if (!todayItems.length) {
-                todayEl.textContent = 'Сегодня пока нет практики';
-            } else if (todayItems.length === 1) {
-                todayEl.textContent = 'Сегодня: ' + todayItems[0].title + ' • ' + formatPracticeDurationShort(todayItems[0].sec);
-            } else {
-                todayEl.textContent = 'Сегодня: ' + todayItems.length + ' ' + ruPlural(todayItems.length, ['практика', 'практики', 'практик']) + ' • ' + formatPracticeDurationShort(todaySec);
+            let todayText = 'Сегодня пока нет практики';
+            if (todayItems.length === 1) {
+                todayText = 'Сегодня: ' + todayItems[0].title + ' • ' + formatPracticeDurationShort(todayItems[0].sec);
+            } else if (todayItems.length > 1) {
+                todayText = 'Сегодня: ' + todayItems.length + ' ' + ruPlural(todayItems.length, ['практика', 'практики', 'практик']) + ' • ' + formatPracticeDurationShort(todaySec);
             }
             const days = new Set();
             list.forEach((e) => {
@@ -4186,9 +4154,9 @@
             });
             const streak = historyStreak(days);
             if (streak > 0) {
-                streakEl.textContent = 'Серия: ' + streak + ' ' + ruPlural(streak, ['день', 'дня', 'дней']);
+                line.textContent = todayText + ' · серия: ' + streak + ' ' + ruPlural(streak, ['день', 'дня', 'дней']);
             } else {
-                streakEl.textContent = 'Сделайте практику от минуты — так начнётся серия';
+                line.textContent = todayText;
             }
         }
 
