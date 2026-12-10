@@ -604,6 +604,7 @@
             --inhale-dur: 4s;
             --hold-dur: 7s;
             --exhale-dur: 8s;
+            --hold2-dur: 4s;
             position: relative;
             width: 220px;
             height: 220px;
@@ -717,10 +718,15 @@
             animation: exhaleAnimation var(--exhale-dur, 8s) ease-in-out forwards, breathFlow 12s ease infinite, waveShape 9s ease-in-out infinite;
         }
 
+        .breathing-circle.hold2 {
+            animation: holdEmptyAnimation var(--hold2-dur, 4s) ease-in-out, breathFlow 12s ease infinite, waveShape 9s ease-in-out infinite;
+        }
+
         .breathing-circle.paused,
         .breathing-circle.paused.inhale,
         .breathing-circle.paused.hold,
         .breathing-circle.paused.exhale,
+        .breathing-circle.paused.hold2,
         .breathing-circle.paused::before {
             animation-play-state: paused;
         }
@@ -780,6 +786,25 @@
                     0 0 18px rgba(61, 142, 190, 0.5),
                     0 0 36px rgba(74, 144, 196, 0.3),
                     inset 0 0 18px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        @keyframes holdEmptyAnimation {
+            0%, 100% {
+                transform: scale(0.82);
+                box-shadow:
+                    0 0 0 1px rgba(61, 142, 190, 0.45),
+                    0 0 18px rgba(61, 142, 190, 0.5),
+                    0 0 36px rgba(74, 144, 196, 0.3),
+                    inset 0 0 18px rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                transform: scale(0.82);
+                box-shadow:
+                    0 0 0 1px rgba(126, 180, 224, 0.5),
+                    0 0 28px rgba(91, 155, 213, 0.55),
+                    0 0 52px rgba(74, 144, 196, 0.32),
+                    inset 0 0 24px rgba(255, 255, 255, 0.28);
             }
         }
 
@@ -1068,6 +1093,32 @@
             color: #555;
             line-height: 1.5;
             margin-bottom: 15px;
+        }
+
+        .card-desc-list {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .card-desc-list p {
+            margin: 0 0 8px;
+        }
+
+        .card-desc-list p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-desc-list strong {
+            color: #1e5f7a;
+        }
+
+        .card-caution {
+            font-size: 12px;
+            color: #5a7a8a;
+            line-height: 1.45;
+            margin: -6px 0 14px;
         }
 
         #relaxationPromptCard,
@@ -2050,24 +2101,22 @@
             
             <div class="card">
                 <div class="card-title">🌬️ Дыхание 4-7-8</div>
-                <div class="card-description">
-                    Классическая техника для снятия стресса и засыпания.<br><br>
-                    • Вдох через нос 4 секунды<br>
-                    • Задержка дыхания 7 секунд<br>
-                    • Выдох через рот 8 секунд
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Вдох 4, задержка 7, выдох 8 через рот.</p>
+                    <p><strong>Зачем.</strong> Долгий выдох включает торможение нервной системы.</p>
+                    <p><strong>Помогает.</strong> Быстро снижает возбуждение, помогает перед сном.</p>
                 </div>
                 <button class="card-button" onclick="showScreen('breathing478')">НАЧАТЬ →</button>
             </div>
             
             <div class="card">
-                <div class="card-title">💪 Дыхание 4-8-12</div>
-                <div class="card-description">
-                    Усиленная версия для глубокой релаксации.<br><br>
-                    • Вдох через нос 4 секунды<br>
-                    • Задержка дыхания 8 секунд<br>
-                    • Выдох через рот 12 секунд
+                <div class="card-title">⬜ Дыхание по квадрату</div>
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Вдох 4, задержка 4, выдох 4, пауза 4.</p>
+                    <p><strong>Зачем.</strong> Равные стороны ритма выравнивают дыхание и внимание.</p>
+                    <p><strong>Помогает.</strong> Собраться при тревоге, рассеянности, перед работой.</p>
                 </div>
-                <button class="card-button" onclick="showScreen('breathing4812')">НАЧАТЬ →</button>
+                <button class="card-button" onclick="showScreen('breathingBox')">НАЧАТЬ →</button>
             </div>
         </div>
 
@@ -2108,39 +2157,39 @@
             </div>
         </div>
 
-        <!-- Дыхание 4-8-12 -->
-        <div id="breathing4812" class="screen">
+        <!-- Дыхание по квадрату -->
+        <div id="breathingBox" class="screen">
             <div class="screen-toolbar">
                 <button class="back-button" onclick="showScreen('breathingMenu')">← Назад</button>
                 <button type="button" class="sound-toggle" onclick="toggleSound()" aria-label="Звук">🔊</button>
             </div>
             
-            <h2 class="page-title">Дыхание 4-8-12</h2>
-            <p class="page-subtitle">Усиленная версия</p>
+            <h2 class="page-title">Дыхание по квадрату</h2>
+            <p class="page-subtitle">Равный ритм 4-4-4-4</p>
             
             <div class="timer-controls">
-                <button class="timer-button active" id="noTimer4812" onclick="setTimer4812('none')">Без таймера</button>
-                <button class="timer-button" id="timer34812" onclick="setTimer4812(3)">3 минуты</button>
+                <button class="timer-button active" id="noTimerBox" onclick="setTimerBox('none')">Без таймера</button>
+                <button class="timer-button" id="timer3Box" onclick="setTimerBox(3)">3 минуты</button>
             </div>
             
-            <div class="breathing-circle" id="breathingCircle4812" onclick="toggleBreathPause()">
+            <div class="breathing-circle" id="breathingCircleBox" onclick="toggleBreathPause()">
                 <div class="phase-text">Готовность</div>
                 <div class="phase-subtext">начните когда готовы</div>
                 <div class="countdown">—</div>
             </div>
             
-            <button id="startBtn4812" class="control-button" onclick="startBreathing4812()">НАЧАТЬ ДЫШАТЬ</button>
-            <button id="pauseBtn4812" class="control-button pause" style="display:none" onclick="toggleBreathPause()">ПАУЗА</button>
-            <button id="stopBtn4812" class="control-button stop" style="display:none" onclick="stopBreathing()">ОСТАНОВИТЬ</button>
+            <button id="startBtnBox" class="control-button" onclick="startBreathingBox()">НАЧАТЬ ДЫШАТЬ</button>
+            <button id="pauseBtnBox" class="control-button pause" style="display:none" onclick="toggleBreathPause()">ПАУЗА</button>
+            <button id="stopBtnBox" class="control-button stop" style="display:none" onclick="stopBreathing()">ОСТАНОВИТЬ</button>
             
             <div class="stats-container">
                 <div class="stat-card">
                     <div class="stat-label">Циклов</div>
-                    <div id="cycles4812" class="stat-value">0</div>
+                    <div id="cyclesBox" class="stat-value">0</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Время</div>
-                    <div id="time4812" class="stat-value">0:00</div>
+                    <div id="timeBox" class="stat-value">0:00</div>
                 </div>
             </div>
         </div>
@@ -2154,19 +2203,31 @@
             
             <div class="card">
                 <div class="card-title">🧘 Сосредоточение на дыхании</div>
-                <div class="card-description">Базовая практика mindfulness. Наблюдайте за естественным дыханием без изменений.</div>
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Внимание на физических ощущениях дыхания.</p>
+                    <p><strong>Зачем.</strong> Тренирует возвращение из мыслей в настоящий момент.</p>
+                    <p><strong>Помогает.</strong> Снижает тревожное прокручивание, улучшает концентрацию.</p>
+                </div>
                 <button class="card-button" onclick="startMeditation('breathing', 10)">НАЧАТЬ (10 минут) →</button>
             </div>
             
             <div class="card">
                 <div class="card-title">🌊 Сканирование тела</div>
-                <div class="card-description">Последовательное осознавание всех частей тела от головы до пальцев ног.</div>
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Внимание по телу от макушки до стоп.</p>
+                    <p><strong>Зачем.</strong> Учит замечать ощущения, не пытаясь их изменить.</p>
+                    <p><strong>Помогает.</strong> Снимает зажатость, снижает тревогу, помогает уснуть.</p>
+                </div>
                 <button class="card-button" onclick="startMeditation('bodyscan', 10)">НАЧАТЬ (10 минут) →</button>
             </div>
             
             <div class="card">
                 <div class="card-title">💜 Любящая доброта</div>
-                <div class="card-description">Практика культивирования доброжелательности к себе и другим.</div>
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Пожелания добра себе, близкому и другим людям.</p>
+                    <p><strong>Зачем.</strong> Меняет тон внутреннего голоса, а не содержание мыслей.</p>
+                    <p><strong>Помогает.</strong> Снижает самокритику, стыд и ощущение одиночества.</p>
+                </div>
                 <button class="card-button" onclick="startMeditation('lovingkindness', 7)">НАЧАТЬ (7 минут) →</button>
             </div>
         </div>
@@ -2206,20 +2267,32 @@
             
             <div class="card">
                 <div class="card-title">💪 Прогрессивная мышечная релаксация</div>
-                <div class="card-description">Последовательное напряжение и расслабление групп мышц для глубокого отдыха.</div>
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Короткое напряжение мышц с последующим отпусканием.</p>
+                    <p><strong>Зачем.</strong> Тело учится различать напряжение и покой.</p>
+                    <p><strong>Помогает.</strong> Снимает зажимы в плечах и спине, помогает уснуть.</p>
+                </div>
                 <button class="card-button" onclick="startRelaxation('pmr', 10)">НАЧАТЬ (10 минут) →</button>
             </div>
             
             <div class="card">
                 <div class="card-title">🏝️ Визуализация</div>
-                <div class="card-description">Мысленное путешествие в спокойное и безопасное место.</div>
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Образ места, где телу спокойно и безопасно.</p>
+                    <p><strong>Зачем.</strong> Учит вызывать состояние покоя по своему желанию.</p>
+                    <p><strong>Помогает.</strong> При тревоге, бессоннице, перед стрессом.</p>
+                </div>
                 <button class="card-button" onclick="startRelaxation('visualization', 10)">НАЧАТЬ (10 минут) →</button>
             </div>
             
             <div class="card">
-                <div class="card-title">🎯 Быстрое снятие напряжения</div>
-                <div class="card-description">Короткие упражнения для разных зон тела в течение дня.</div>
-                <button class="card-button" onclick="startRelaxation('quickrelax', 5)">НАЧАТЬ (5 минут) →</button>
+                <div class="card-title">🌡️ Аутогенная тренировка</div>
+                <div class="card-desc-list">
+                    <p><strong>Что.</strong> Самовнушение короткими формулами: тяжесть, тепло, покой.</p>
+                    <p><strong>Зачем.</strong> Формулы снижают тонус мышц и возбуждение перед сном.</p>
+                    <p><strong>Помогает.</strong> При бессоннице, вечерней тревоге, головной боли напряжения.</p>
+                </div>
+                <button class="card-button" onclick="startRelaxation('autogenic', 10)">НАЧАТЬ (10 минут) →</button>
             </div>
         </div>
 
@@ -3221,7 +3294,7 @@
 
         // ДАННЫЕ ЗАЗЕМЛЕНИЯ
         const groundingSteps = [
-            { type: 'intro', title: 'Техника заземления 5-4-3-2-1', subtitle: 'Помогает быстро справиться с паникой и вернуться в "здесь и сейчас".\n\nДелайте медленно и вдумчиво. На каждый пункт тратьте 30-60 секунд.' },
+            { type: 'intro', title: 'Техника заземления 5-4-3-2-1', subtitle: 'Что. Пять органов чувств по очереди, от зрения к вкусу.\nЗачем. Внимание уходит на внешние сигналы вместо тревожных мыслей.\nПомогает. Возвращает в реальность при панике и накручивании.\n\nДелайте медленно. На каждый пункт — 30–60 секунд.' },
             { number: '5', title: 'ПОСМОТРИТЕ', description: 'Назовите 5 вещей, которые вы видите вокруг себя', example: 'Например: окно, стол, телефон, дверь, лампа' },
             { number: '4', title: 'ПОТРОГАЙТЕ', description: 'Прикоснитесь к 4 разным поверхностям и ощутите их текстуру', example: 'Например: ткань одежды, край стола, волосы, телефон' },
             { number: '3', title: 'ПОСЛУШАЙТЕ', description: 'Назовите 3 звука, которые вы слышите прямо сейчас', example: 'Например: ваше дыхание, шум улицы, тиканье часов' },
@@ -3703,70 +3776,68 @@
                 prompts: [
                     'Устройтесь удобно. Закройте глаза или смягчите взгляд.',
                     'Почувствуйте опору: где тело касается стула или пола.',
-                    'Обратите внимание на своё дыхание. Не пытайтесь его изменить.',
-                    'Просто наблюдайте, как воздух входит и выходит.',
-                    'Заметьте, где дыхание ощущается яснее — в носу, груди или животе.',
-                    'Проследите вдох от начала до конца.',
+                    'Найдите дыхание. Не меняйте его.',
+                    'Наблюдайте, как воздух входит и выходит.',
+                    'Где оно яснее — в носу, груди или животе?',
+                    'Проследите один вдох от начала до конца.',
                     'Проследите выдох до самой паузы.',
-                    'Если между вдохом и выдохом есть короткая тишина — просто заметьте её.',
-                    'Когда мысли уводят вас — это нормально. Мягко возвращайте внимание к дыханию.',
-                    'Нет правильного или неправильного способа дышать.',
-                    'Если дыхание поверхностное или глубокое — просто наблюдайте, какое оно сейчас.',
-                    'Почувствуйте, как с каждым вдохом тело чуть расширяется.',
-                    'С выдохом позвольте плечам и животу стать чуть мягче.',
-                    'Если появилось желание дышать правильно — отпустите его. Дыхание уже идёт само.',
-                    'Звуки вокруг могут быть. Пусть они остаются на фоне, а якорь — дыхание.',
-                    'Скуку или нетерпение тоже можно заметить — и снова вернуться к воздуху.',
+                    'Заметьте короткую тишину между выдохом и вдохом.',
+                    'Если мысль увела — мягко вернитесь к воздуху.',
+                    'Ощутите воздух на вдохе: прохладный или тёплый.',
+                    'Какое дыхание сейчас — поверхностное или глубокое? Просто заметьте.',
+                    'С вдохом почувствуйте, как тело чуть расширяется.',
+                    'С выдохом отпустите плечи и живот.',
+                    'Отпустите желание дышать «правильно». Дыхание идёт само.',
+                    'Звуки пусть остаются фоном. Якорь — дыхание.',
+                    'Скуку или нетерпение тоже заметьте — и вернитесь к воздуху.',
                     'Почувствуйте всё тело, которое дышит.',
-                    'Продолжайте спокойно наблюдать за дыханием.',
-                    'Скоро практика завершится. Просто будьте здесь и сейчас.',
-                    'Последние моменты. Поблагодарите себя за эту практику.'
+                    'Снова найдите точку, где дыхание ощущается яснее.',
+                    'Ещё несколько циклов. Только вдох и выдох.',
+                    'Поблагодарите себя за эту практику.'
                 ]
             },
             bodyscan: {
                 title: 'Сканирование тела',
                 prompts: [
                     'Устройтесь удобно. Можно лечь или сесть.',
-                    'Обратите внимание на макушку головы. Какие там ощущения?',
-                    'Переместите внимание на лоб. Расслабьте все мышцы.',
-                    'Почувствуйте глаза, щёки, челюсть. Отпустите напряжение.',
-                    'Осознайте область рта и губ. Позвольте языку расслабиться.',
-                    'Осознайте шею и плечи. Позвольте им расслабиться.',
-                    'Обратите внимание на правую руку от плеча до кончиков пальцев.',
-                    'Теперь левую руку - от плеча до кончиков пальцев.',
-                    'Почувствуйте обе руки одновременно. Они расслаблены и тяжёлые.',
-                    'Почувствуйте грудь и живот. Дыхание движет вашим телом.',
-                    'Осознайте всю спину, от лопаток до поясницы.',
-                    'Обратите внимание на таз, ягодицы. Отпустите напряжение.',
-                    'Почувствуйте правую ногу - бедро, колено, голень, стопу.',
-                    'Теперь левую ногу - от бедра до стопы.',
-                    'Почувствуйте обе ноги. Они расслаблены.',
-                    'Почувствуйте стопы и пальцы ног. Осознайте всё тело целиком.',
-                    'Ваше тело полностью расслаблено. Просто наблюдайте.',
-                    'Останьтесь в этом спокойном состоянии.',
-                    'Медленно начните двигать пальцами рук и ног.',
+                    'Внимание на макушку. Какие там ощущения?',
+                    'Перейдите ко лбу. Расслабьте мышцы.',
+                    'Глаза, щёки, челюсть. Отпустите напряжение.',
+                    'Рот и губы. Позвольте языку расслабиться.',
+                    'Шея и плечи. Пусть они опустятся.',
+                    'Правая рука — от плеча до кончиков пальцев.',
+                    'Левая рука — от плеча до кончиков пальцев.',
+                    'Обе руки сразу. Какие они сейчас?',
+                    'Грудь и живот. Дыхание движет телом.',
+                    'Вся спина — от лопаток до поясницы.',
+                    'Таз и ягодицы. Отпустите напряжение.',
+                    'Правая нога — бедро, колено, голень, стопа.',
+                    'Левая нога — от бедра до стопы.',
+                    'Обе ноги сразу.',
+                    'Стопы и пальцы ног.',
+                    'Охватите вниманием всё тело — от макушки до стоп.',
+                    'Оставайтесь с этими ощущениями, ничего не меняя.',
+                    'Медленно пошевелите пальцами рук и ног.',
                     'Когда будете готовы, мягко откройте глаза.'
                 ]
             },
             lovingkindness: {
                 title: 'Любящая доброта',
                 prompts: [
-                    'Устройтесь удобно. Положите руку на сердце.',
-                    'Подумайте о себе с добротой. Вы достойны заботы.',
-                    'Про себя скажите: "Пусть я буду счастлив"',
-                    '"Пусть я буду здоров"',
-                    '"Пусть я буду в безопасности"',
-                    '"Пусть я живу с лёгкостью"',
-                    'Почувствуйте эти пожелания для себя. Вы их заслуживаете.',
-                    'Теперь подумайте о близком человеке, которого любите.',
-                    'Представьте его образ. Почувствуйте тепло к нему.',
-                    'Пожелайте ему: "Пусть ты будешь счастлив"',
-                    '"Пусть ты будешь здоров и в безопасности"',
-                    'Расширьте это чувство на всех близких людей вокруг.',
-                    'Теперь на всех людей - знакомых и незнакомых.',
-                    'Пожелайте благополучия всем живым существам.',
-                    'Почувствуйте тепло в области сердца. Это чувство любящей доброты.',
-                    'Побудьте с этим чувством. Оно всегда с вами.'
+                    'Устройтесь удобно. Положите ладонь на сердце.',
+                    'Смягчите лицо. Лёгкая добрая улыбка.',
+                    'Дышите в грудь. Почувствуйте тепло под ладонью.',
+                    'Пусть тепло чуть растечётся по сердцу.',
+                    'Про себя: я достоин заботы и тепла.',
+                    'Пусть я буду в безопасности. Пусть мне будет тепло.',
+                    'Представьте, что доброе тепло приходит к вам — как свет или как объятие.',
+                    'Примите его. Не нужно его заслуживать.',
+                    'Теперь близкий человек. Пошлите тепло от сердца к нему.',
+                    'Пожелайте: пусть тебе будет тепло и безопасно.',
+                    'То же тепло — всем, кого любите.',
+                    'Знакомым и незнакомым. Тепло идёт из груди.',
+                    'Пошлите тепло всем живым существам.',
+                    'Вернитесь к теплу в сердце. Побудьте с ним.'
                 ]
             }
         };
@@ -3775,72 +3846,76 @@
             pmr: {
                 title: 'Прогрессивная мышечная релаксация',
                 prompts: [
-                    'Устройтесь удобно, лёжа или сидя. Дышите естественно.',
-                    'Мы будем работать с разными группами мышц. Напрягайте на 5 секунд, затем расслабляйте.',
-                    'Правая рука: Сожмите кулак на 5 секунд... Отпустите. Почувствуйте тепло.',
-                    'Левая рука: Сожмите кулак... Расслабьте. Ощутите разницу.',
-                    'Лицо: Поднимите брови высоко вверх... Расслабьте лоб. Он становится гладким.',
-                    'Глаза: Зажмурьтесь крепко... Отпустите. Веки тяжёлые.',
-                    'Рот и челюсть: Сожмите зубы, напрегите челюсть... Расслабьте, приоткройте рот.',
-                    'Шея: Прижмите подбородок к груди... Отпустите напряжение.',
-                    'Плечи: Поднимите плечи к ушам... Опустите их вниз. Они тяжёлые.',
-                    'Грудь: Глубокий вдох, задержите дыхание... Медленный выдох, расслабьтесь.',
-                    'Спина: Сведите лопатки вместе... Отпустите. Спина мягкая.',
-                    'Живот: Втяните живот максимально... Расслабьте. Дышите свободно.',
-                    'Ягодицы: Сожмите ягодицы... Отпустите полностью.',
-                    'Бёдра: Напрягите мышцы бёдер... Расслабьте. Они становятся тяжёлыми.',
-                    'Икры: Потяните носки на себя... Расслабьте ноги.',
-                    'Стопы: Сожмите пальцы ног... Отпустите. Стопы расслаблены.',
-                    'Всё тело целиком: Напрегите всё сразу - руки, лицо, корпус, ноги...',
-                    'И полностью расслабьтесь. Отпустите всё напряжение из тела.',
-                    'Побудьте в этом состоянии глубокого расслабления. Наслаждайтесь покоем.',
-                    'Медленно начните двигаться. Откройте глаза когда будете готовы.'
+                    'Устройтесь удобно. Дышите естественно.',
+                    'Правая рука: сожмите кулак. Держите. Отпустите и замечайте тепло.',
+                    'Левая рука: сожмите кулак. Держите. Отпустите — рука тяжелеет.',
+                    'Лоб: поднимите брови. Держите. Расслабьте и почувствуйте гладкость.',
+                    'Глаза: зажмурьтесь. Держите. Отпустите — веки тяжёлые.',
+                    'Челюсть: сожмите зубы. Держите. Расслабьте, приоткройте рот.',
+                    'Шея: подбородок к груди. Держите. Отпустите и заметьте длину шеи.',
+                    'Плечи: к ушам. Держите. Опустите и почувствуйте тяжесть.',
+                    'Грудь: вдох. Задержите. Медленный выдох — грудь мягкая.',
+                    'Спина: сведите лопатки. Держите. Отпустите, спина широкая.',
+                    'Живот: втяните. Держите. Расслабьте и дышите свободно.',
+                    'Ягодицы: сожмите. Держите. Отпустите полностью.',
+                    'Бёдра: напрягите. Держите. Расслабьте — ноги тяжёлые.',
+                    'Икры: носки на себя. Держите. Отпустите и заметьте тепло.',
+                    'Стопы: сожмите пальцы. Держите. Отпустите, стопы мягкие.',
+                    'Всё тело: напрягите руки, лицо, корпус, ноги. Держите. Отпустите сразу.',
+                    'Нигде не держите. Замечайте тяжесть и тепло во всём теле.',
+                    'Побудьте в этом расслаблении. Ничего не делайте.',
+                    'Медленно пошевелите пальцами.',
+                    'Когда будете готовы, откройте глаза.'
                 ]
             },
             visualization: {
                 title: 'Визуализация безопасного места',
                 prompts: [
                     'Устройтесь удобно, закройте глаза. Дышите спокойно.',
-                    'Представьте место, где вы чувствуете себя в полной безопасности.',
-                    'Это может быть реальное место или вымышленное. Пляж, лес, горы, уютная комната.',
-                    'Дайте образу проявиться. Не торопитесь.',
-                    'Что вы видите? Начните с общей картины.',
-                    'Рассмотрите цвета вокруг вас. Какие оттенки преобладают?',
-                    'Заметьте свет - яркий солнечный или мягкий рассеянный?',
-                    'Обратите внимание на тени и контрасты.',
-                    'Какие формы и текстуры вас окружают?',
-                    'Что вы слышите? Может быть, звуки природы?',
-                    'Шум волн, пение птиц, шелест листьев, журчание воды...',
-                    'Или это приятная тишина? Какие звуки наполняют ваше место?',
-                    'Что вы чувствуете кожей? Температуру воздуха?',
-                    'Тепло солнца на лице, прохладу ветра, влажность воздуха.',
-                    'Какие поверхности под вашими руками? Мягкие, гладкие, тёплые?',
-                    'Ощутите комфорт всем телом. Вы в полной безопасности здесь.',
-                    'Что вы ощущаете носом? Какие запахи присутствуют?',
-                    'Морской бриз, аромат хвои, свежесть травы, запах цветов...',
-                    'Возможно, чувствуете вкус - морской соли, свежих фруктов, любимого напитка.',
-                    'Побудьте в этом месте. Исследуйте его.',
-                    'Запомните все ощущения. Это ваше безопасное убежище.',
-                    'Вы всегда можете вернуться сюда мысленно, когда захотите.',
-                    'Медленно начните осознавать своё физическое тело.',
-                    'Когда будете готовы, мягко откройте глаза.'
+                    'Пусть появится место, где вам безопасно.',
+                    'Не торопите образ. Дайте ему самому сложиться.',
+                    'Оглядитесь. Какая общая картина?',
+                    'Какие цвета вокруг вас?',
+                    'Какой свет: яркий или мягкий?',
+                    'Какие формы и поверхности рядом?',
+                    'Прислушайтесь. Какие звуки в этом месте?',
+                    'Побудьте со звуком или с тишиной.',
+                    'Что чувствует кожа? Тепло, прохлада, ветер?',
+                    'Ощутите воздух на лице.',
+                    'Что у вас под руками и под телом?',
+                    'Какой запах в этом месте?',
+                    'Есть ли вкус — или просто спокойный рот?',
+                    'Ощутите всем телом: здесь безопасно.',
+                    'Ещё раз медленно оглядитесь.',
+                    'Выберите одну деталь и удержите её.',
+                    'Побудьте в этом месте, ничего не меняя.',
+                    'Мягко вернитесь в своё физическое тело.',
+                    'Когда будете готовы, откройте глаза.'
                 ]
             },
-            quickrelax: {
-                title: 'Быстрая релаксация',
+            autogenic: {
+                title: 'Аутогенная тренировка',
                 prompts: [
-                    'Начнём с быстрых упражнений для снятия напряжения.',
-                    'Лицо: Поднимите брови - расслабьте. Зажмурьтесь - откройте.',
-                    'Надуйте щёки - выпустите воздух. Помассируйте виски круговыми движениями.',
-                    'Шея: Поднимите плечи к ушам - опустите. Повторите 3 раза.',
-                    'Медленные круговые движения плечами назад, затем вперёд.',
-                    'Наклоны головы: вправо - влево. Повороты головы в стороны.',
-                    'Руки: Сильно сожмите кулаки - разожмите. Растопырьте пальцы максимально.',
-                    'Потрясите руками. Помассируйте запястья.',
-                    'Дыхание: 3 глубоких вдоха-выдоха. Выдох в 2 раза длиннее вдоха.',
-                    'Дыхание животом. Зевните несколько раз, даже специально.',
-                    'Почувствуйте, как напряжение уходит из тела.',
-                    'Вы расслаблены и спокойны. Можете вернуться к своим делам.'
+                    'Лягте удобно. Закройте глаза.',
+                    'Руки и ноги свободно. Почувствуйте опору.',
+                    'Дышите как дышится. Ничего не меняйте.',
+                    'Скажите про себя: я спокоен.',
+                    'Ещё раз медленно: я совершенно спокоен.',
+                    'Моя правая рука тяжёлая.',
+                    'Правая рука наливается тяжестью.',
+                    'Моя левая рука тяжёлая.',
+                    'Обе руки тяжёлые. Обе ноги тяжёлые.',
+                    'Всё тело тяжёлое. Я спокоен.',
+                    'Моя правая рука тёплая.',
+                    'Тепло растекается по правой руке.',
+                    'Обе руки тёплые. Обе ноги тёплые.',
+                    'Дышится легко и свободно.',
+                    'Живот тёплый. Тепло внутри.',
+                    'Лоб приятно прохладный.',
+                    'Я спокоен. Я отдыхаю.',
+                    'Оставайтесь в этом покое. Никуда не возвращайтесь.',
+                    'Если приходит сон — позвольте ему прийти.',
+                    'Тело отдыхает. Можно остаться с закрытыми глазами.'
                 ]
             }
         };
@@ -3861,7 +3936,7 @@
         let deferredPrompt = null;
         
         let breathingTimer478 = 'none';
-        let breathingTimer4812 = 'none';
+        let breathingTimerBox = 'none';
         let breathingTimerCountdown = null;
         let breathingTimerInterval = null;
         
@@ -3963,7 +4038,7 @@
             if (!soundEnabled || !src) return;
             if (isPaused || isRelaxPaused || isBreathPaused) return;
             stopVoice();
-            const audio = new Audio(src);
+            const audio = new Audio(src + (src.includes('?') ? '&' : '?') + 'v=1317');
             currentAudio = audio;
             audio.play().catch(() => {
                 if (currentAudio === audio) currentAudio = null;
@@ -4051,7 +4126,7 @@
             if (screenId === 'auditTest') initClinicalTest('audit');
             if (screenId === 'desTest') initClinicalTest('des');
             
-            if (screenId !== 'breathing478' && screenId !== 'breathing4812') stopBreathing();
+            if (screenId !== 'breathing478' && screenId !== 'breathingBox') stopBreathing();
             if (screenId !== 'meditationScreen') stopMeditation();
             if (screenId !== 'relaxationScreen') stopRelaxation();
             if (screenId !== 'grounding') finishGroundingSession();
@@ -4358,10 +4433,10 @@
             }
         }
 
-        function setTimer4812(duration) {
-            breathingTimer4812 = duration;
-            document.getElementById('noTimer4812').classList.toggle('active', duration === 'none');
-            document.getElementById('timer34812').classList.toggle('active', duration === 3);
+        function setTimerBox(duration) {
+            breathingTimerBox = duration;
+            document.getElementById('noTimerBox').classList.toggle('active', duration === 'none');
+            document.getElementById('timer3Box').classList.toggle('active', duration === 3);
         }
 
         function startBreathing478() {
@@ -4397,27 +4472,27 @@
             }, 1000);
         }
 
-        function startBreathing4812() {
+        function startBreathingBox() {
             if (currentBreathingMode) stopBreathing();
-            currentBreathingMode = '4812';
+            currentBreathingMode = 'box';
             cycles = 0;
             totalTime = 0;
             
-            if (breathingTimer4812 !== 'none') {
-                breathingTimerCountdown = breathingTimer4812 * 60;
+            if (breathingTimerBox !== 'none') {
+                breathingTimerCountdown = breathingTimerBox * 60;
             } else {
                 breathingTimerCountdown = null;
             }
             
-            startBreathing(4, 8, 12);
-            document.getElementById('startBtn4812').style.display = 'none';
-            document.getElementById('pauseBtn4812').style.display = 'block';
-            document.getElementById('stopBtn4812').style.display = 'block';
+            startBreathing(4, 4, 4, 4);
+            document.getElementById('startBtnBox').style.display = 'none';
+            document.getElementById('pauseBtnBox').style.display = 'block';
+            document.getElementById('stopBtnBox').style.display = 'block';
             
             timeInterval = setInterval(() => {
                 if (isBreathPaused) return;
                 totalTime++;
-                document.getElementById('time4812').textContent = formatTime(totalTime);
+                document.getElementById('timeBox').textContent = formatTime(totalTime);
                 
                 if (breathingTimerCountdown !== null) {
                     breathingTimerCountdown--;
@@ -4431,13 +4506,13 @@
         }
 
         function getBreathCircle() {
-            if (currentBreathingMode !== '478' && currentBreathingMode !== '4812') return null;
-            return document.getElementById(currentBreathingMode === '478' ? 'breathingCircle478' : 'breathingCircle4812');
+            if (currentBreathingMode !== '478' && currentBreathingMode !== 'box') return null;
+            return document.getElementById(currentBreathingMode === '478' ? 'breathingCircle478' : 'breathingCircleBox');
         }
 
         function setBreathPausedUi(paused) {
-            const screen = document.getElementById(currentBreathingMode === '478' ? 'breathing478' : 'breathing4812');
-            const btn = document.getElementById(currentBreathingMode === '478' ? 'pauseBtn478' : 'pauseBtn4812');
+            const screen = document.getElementById(currentBreathingMode === '478' ? 'breathing478' : 'breathingBox');
+            const btn = document.getElementById(currentBreathingMode === '478' ? 'pauseBtn478' : 'pauseBtnBox');
             const circle = getBreathCircle();
             if (screen) screen.classList.toggle('session-paused', paused);
             if (btn) {
@@ -4461,7 +4536,7 @@
         }
 
         function resetBreathPauseButtons() {
-            ['478', '4812'].forEach((id) => {
+            ['478', 'Box'].forEach((id) => {
                 const screen = document.getElementById('breathing' + id);
                 const btn = document.getElementById('pauseBtn' + id);
                 if (screen) screen.classList.remove('session-paused');
@@ -4474,16 +4549,17 @@
             });
         }
 
-        function startBreathing(inhale, hold, exhale) {
+        function startBreathing(inhale, hold, exhale, hold2) {
             const circle = getBreathCircle();
             if (!circle) return;
             isBreathPaused = false;
             breathLogged = false;
-            breathDurs = { inhale, hold, exhale };
+            breathDurs = { inhale, hold, exhale, hold2: hold2 || 0 };
             breathPhase = null;
             circle.style.setProperty('--inhale-dur', inhale + 's');
             circle.style.setProperty('--hold-dur', hold + 's');
             circle.style.setProperty('--exhale-dur', exhale + 's');
+            circle.style.setProperty('--hold2-dur', (hold2 || 4) + 's');
             circle.classList.remove('paused');
             setBreathPausedUi(false);
             runBreathPhase('inhale');
@@ -4493,14 +4569,16 @@
             if (!currentBreathingMode || isBreathPaused) return;
             const circle = getBreathCircle();
             if (!circle) return;
+            const isBox = currentBreathingMode === 'box';
             const labels = {
                 inhale: ['Вдох', 'через нос', 'inhale', breathDurs.inhale],
-                hold: ['Задержка', 'спокойно', 'hold', breathDurs.hold],
-                exhale: ['Выдох', 'через рот', 'exhale', breathDurs.exhale]
+                hold: ['Задержка', isBox ? 'полные лёгкие' : 'спокойно', 'hold', breathDurs.hold],
+                exhale: ['Выдох', isBox ? 'через нос' : 'через рот', 'exhale', breathDurs.exhale],
+                hold2: ['Задержка', 'пустые лёгкие', 'hold2', breathDurs.hold2]
             };
             const [title, sub, cls, seconds] = labels[phase];
             breathPhase = phase;
-            circle.classList.remove('inhale', 'hold', 'exhale', 'paused');
+            circle.classList.remove('inhale', 'hold', 'exhale', 'hold2', 'paused');
             void circle.offsetWidth;
             circle.classList.add(cls);
             updateCircle(circle, title, sub, seconds);
@@ -4522,9 +4600,11 @@
                 runBreathPhase('hold');
             } else if (breathPhase === 'hold') {
                 runBreathPhase('exhale');
+            } else if (breathPhase === 'exhale' && breathDurs.hold2) {
+                runBreathPhase('hold2');
             } else {
                 cycles++;
-                const cyclesEl = document.getElementById(currentBreathingMode === '478' ? 'cycles478' : 'cycles4812');
+                const cyclesEl = document.getElementById(currentBreathingMode === '478' ? 'cycles478' : 'cyclesBox');
                 if (cyclesEl) cyclesEl.textContent = cycles;
                 runBreathPhase('inhale');
             }
@@ -4591,12 +4671,12 @@
         function captureBreathingSession() {
             if (!currentBreathingMode || breathLogged) return;
             breathLogged = true;
-            const timerSetting = currentBreathingMode === '478' ? breathingTimer478 : breathingTimer4812;
+            const timerSetting = currentBreathingMode === '478' ? breathingTimer478 : breathingTimerBox;
             const completed = timerSetting === 'none' || (breathingTimerCountdown !== null && breathingTimerCountdown <= 0);
             logPractice({
                 kind: 'breath',
                 id: currentBreathingMode,
-                title: currentBreathingMode === '478' ? 'Дыхание 4-7-8' : 'Дыхание 4-8-12',
+                title: currentBreathingMode === '478' ? 'Дыхание 4-7-8' : 'Дыхание по квадрату',
                 sec: totalTime,
                 done: completed
             });
@@ -4614,14 +4694,14 @@
             
             const circle478 = document.getElementById('breathingCircle478');
             if (circle478) {
-                circle478.classList.remove('inhale', 'hold', 'exhale', 'paused');
+                circle478.classList.remove('inhale', 'hold', 'exhale', 'hold2', 'paused');
                 updateCircle(circle478, 'Готовность', 'начните когда готовы', 0);
             }
             
-            const circle4812 = document.getElementById('breathingCircle4812');
-            if (circle4812) {
-                circle4812.classList.remove('inhale', 'hold', 'exhale', 'paused');
-                updateCircle(circle4812, 'Готовность', 'начните когда готовы', 0);
+            const circleBox = document.getElementById('breathingCircleBox');
+            if (circleBox) {
+                circleBox.classList.remove('inhale', 'hold', 'exhale', 'hold2', 'paused');
+                updateCircle(circleBox, 'Готовность', 'начните когда готовы', 0);
             }
             
             const start478 = document.getElementById('startBtn478');
@@ -4629,10 +4709,10 @@
             if (start478) start478.style.display = 'block';
             if (stop478) stop478.style.display = 'none';
             
-            const start4812 = document.getElementById('startBtn4812');
-            const stop4812 = document.getElementById('stopBtn4812');
-            if (start4812) start4812.style.display = 'block';
-            if (stop4812) stop4812.style.display = 'none';
+            const startBox = document.getElementById('startBtnBox');
+            const stopBox = document.getElementById('stopBtnBox');
+            if (startBox) startBox.style.display = 'block';
+            if (stopBox) stopBox.style.display = 'none';
 
             resetBreathPauseButtons();
             
