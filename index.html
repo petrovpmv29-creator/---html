@@ -906,22 +906,25 @@
             initial-value: 1;
         }
 
-        .logo::before,
-        .meditation-circle::before,
-        .relaxation-circle::before {
-            content: '';
+        .mandala-layer {
             position: absolute;
             inset: 0;
-            background: url('mandala.png') center / contain no-repeat;
+            background: url('mandala-watercolor.png') center / contain no-repeat;
             pointer-events: none;
             z-index: 0;
             --mandala-rot: 0deg;
             --mandala-scale: 1;
             transform: rotate(var(--mandala-rot)) scale(var(--mandala-scale));
             transform-origin: center center;
-            animation: mandalaSpin 90s linear infinite, mandalaBreathe 10s ease-in-out infinite;
+            animation: mandalaSpin 90s linear infinite, mandalaBreathe 10s ease-in-out infinite, mandalaFade0 28s ease-in-out infinite;
             filter: drop-shadow(0 0 16px rgba(30, 144, 255, 0.35));
         }
+
+        .mandala-layer:nth-child(2) { background-image: url('mandala-sun.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade1; }
+        .mandala-layer:nth-child(3) { background-image: url('mandala-rainbow.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade2; }
+        .mandala-layer:nth-child(4) { background-image: url('mandala-bright.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade3; }
+        .mandala-layer:nth-child(5) { background-image: url('mandala-flame.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade4; }
+        .mandala-layer:nth-child(6) { background-image: url('mandala-jewel.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade5; }
 
         .meditation-circle .phase-text,
         .relaxation-circle .phase-text {
@@ -947,8 +950,8 @@
             cursor: pointer;
         }
 
-        #meditationScreen.session-paused .meditation-circle::before,
-        #relaxationScreen.session-paused .relaxation-circle::before {
+        #meditationScreen.session-paused .mandala-layer,
+        #relaxationScreen.session-paused .mandala-layer {
             animation-play-state: paused;
         }
 
@@ -965,6 +968,42 @@
         @keyframes mandalaBreathe {
             0%, 100% { --mandala-scale: 0.90; }
             50% { --mandala-scale: 1.12; }
+        }
+
+        @keyframes mandalaFade0 {
+            0%, 8.7% { opacity: 1; }
+            16.7%, 92% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes mandalaFade1 {
+            0%, 8.7% { opacity: 0; }
+            16.7%, 25.3% { opacity: 1; }
+            33.3%, 100% { opacity: 0; }
+        }
+
+        @keyframes mandalaFade2 {
+            0%, 25.3% { opacity: 0; }
+            33.3%, 42% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        @keyframes mandalaFade3 {
+            0%, 42% { opacity: 0; }
+            50%, 58.7% { opacity: 1; }
+            66.7%, 100% { opacity: 0; }
+        }
+
+        @keyframes mandalaFade4 {
+            0%, 58.7% { opacity: 0; }
+            66.7%, 75.3% { opacity: 1; }
+            83.3%, 100% { opacity: 0; }
+        }
+
+        @keyframes mandalaFade5 {
+            0%, 75.3% { opacity: 0; }
+            83.3%, 92% { opacity: 1; }
+            100% { opacity: 0; }
         }
 
         .phase-text {
@@ -1835,7 +1874,7 @@
         <!-- Главное меню -->
         <div id="mainMenu" class="screen active">
             <div class="header">
-                <div class="logo" role="img" aria-label="Мандала"></div>
+                <div class="logo" role="img" aria-label="Мандала"><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span></div>
                 <h1 class="main-title">д-р Петров</h1>
                 <p class="subtitle">врач-психотерапевт</p>
                 <div class="header-links">
@@ -2310,6 +2349,7 @@
             <p id="meditationSwipeHint" style="display: none; text-align: center; color: rgba(255,255,255,0.55); font-size: 12px; line-height: 1.3; margin: 0 12px 16px;">для переключения к следующей подсказке смахните влево</p>
             
             <div class="meditation-circle" onclick="togglePause()" role="button" aria-label="Пауза или продолжить">
+                <span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span>
                 <div class="phase-text" id="meditationTimer">5:00</div>
                 <div class="phase-subtext" id="meditationSubtext">осталось</div>
             </div>
@@ -2374,6 +2414,7 @@
             <p id="relaxationSwipeHint" style="display: none; text-align: center; color: rgba(255,255,255,0.55); font-size: 12px; line-height: 1.3; margin: 0 12px 16px;">для переключения к следующей подсказке смахните влево</p>
             
             <div class="relaxation-circle" onclick="togglePauseRelax()" role="button" aria-label="Пауза или продолжить">
+                <span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span><span class="mandala-layer"></span>
                 <div class="phase-text" id="relaxationTimer">10:00</div>
                 <div class="phase-subtext" id="relaxationSubtext">осталось</div>
             </div>

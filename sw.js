@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dr-petrov-v1.3.21';
+const CACHE_NAME = 'dr-petrov-v1.3.28';
 const urlsToCache = [
   './',
   './index.html',
@@ -7,7 +7,12 @@ const urlsToCache = [
   './icon-512.png',
   './icon-180.png',
   './logo.png',
-  './mandala.png',
+  './mandala-watercolor.png',
+  './mandala-sun.png',
+  './mandala-rainbow.png',
+  './mandala-bright.png',
+  './mandala-flame.png',
+  './mandala-jewel.png',
   './Manrope-Regular.woff2',
   './Manrope-Bold.woff2'
 ];
