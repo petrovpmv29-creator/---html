@@ -58,7 +58,7 @@
                 radial-gradient(ellipse 120% 80% at 50% -10%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
                 linear-gradient(160deg, #234e8c 0%, #3d8eb8 8%, #3a6fbe 16%, #5fa3d0 24%, #48d1cc 32%, #63d4b0 40%, #2f9a86 48%, #7bc4dd 56%, #87ceeb 64%, #b9a6ee 72%, #8f9ee6 80%, #a8dff0 88%, #c5eef8 100%);
             background-size: 160% 160%, 360% 360%;
-            animation: oceanGradientHome 16s ease infinite;
+            animation: oceanGradientHome 28s ease-in-out infinite;
         }
         
         @keyframes oceanGradient {
@@ -70,11 +70,13 @@
         }
 
         @keyframes oceanGradientHome {
-            0% { background-position: 30% 0%, 0% 20%; }
-            25% { background-position: 90% 30%, 100% 0%; }
-            50% { background-position: 10% 70%, 100% 90%; }
-            75% { background-position: 70% 20%, 0% 100%; }
-            100% { background-position: 30% 0%, 0% 20%; }
+            0%, 8.7% { background-position: 20% 0%, 0% 10%; }
+            16.7%, 25.3% { background-position: 85% 25%, 100% 0%; }
+            33.3%, 42% { background-position: 10% 80%, 70% 100%; }
+            50%, 58.7% { background-position: 90% 55%, 0% 75%; }
+            66.7%, 75.3% { background-position: 35% 15%, 100% 45%; }
+            83.3%, 92% { background-position: 65% 90%, 15% 100%; }
+            100% { background-position: 20% 0%, 0% 10%; }
         }
         
         body::before {
@@ -108,7 +110,7 @@
                 radial-gradient(ellipse 40% 34% at 8% 48%, rgba(70, 210, 175, 0.3) 0%, transparent 58%),
                 radial-gradient(ellipse 46% 38% at 92% 62%, rgba(30, 70, 160, 0.3) 0%, transparent 58%),
                 radial-gradient(ellipse at center, transparent 42%, rgba(30, 90, 130, 0.16) 100%);
-            animation: auroraDriftHome 18s ease-in-out infinite;
+            animation: auroraDriftHome 28s ease-in-out infinite;
         }
 
         body::after {
@@ -133,7 +135,7 @@
                 radial-gradient(circle at 82% 28%, rgba(40, 170, 140, 0.22) 0%, transparent 18%),
                 radial-gradient(circle at 58% 18%, rgba(170, 150, 230, 0.26) 0%, transparent 18%),
                 radial-gradient(circle at 36% 82%, rgba(80, 210, 180, 0.24) 0%, transparent 18%);
-            animation: lightOrbsHome 14s ease-in-out infinite;
+            animation: lightOrbsHome 28s ease-in-out infinite;
         }
 
         @keyframes auroraDrift {
@@ -152,17 +154,29 @@
         }
 
         @keyframes auroraDriftHome {
-            0%, 100% {
+            0%, 8.7%, 100% {
                 transform: translate(0, 0) scale(1);
                 opacity: 1;
             }
-            40% {
-                transform: translate(7%, -5%) scale(1.1);
-                opacity: 0.88;
+            16.7%, 25.3% {
+                transform: translate(7%, -5%) scale(1.08);
+                opacity: 0.9;
             }
-            70% {
-                transform: translate(-6%, 6%) scale(0.94);
+            33.3%, 42% {
+                transform: translate(-6%, 4%) scale(0.96);
                 opacity: 1;
+            }
+            50%, 58.7% {
+                transform: translate(4%, 6%) scale(1.06);
+                opacity: 0.9;
+            }
+            66.7%, 75.3% {
+                transform: translate(-5%, -4%) scale(1.02);
+                opacity: 1;
+            }
+            83.3%, 92% {
+                transform: translate(6%, 3%) scale(0.97);
+                opacity: 0.92;
             }
         }
 
@@ -173,9 +187,12 @@
         }
 
         @keyframes lightOrbsHome {
-            0%, 100% { transform: translate(0, 0); }
-            33% { transform: translate(9%, -7%); }
-            66% { transform: translate(-8%, 8%); }
+            0%, 8.7%, 100% { transform: translate(0, 0); }
+            16.7%, 25.3% { transform: translate(9%, -7%); }
+            33.3%, 42% { transform: translate(-8%, 6%); }
+            50%, 58.7% { transform: translate(5%, 8%); }
+            66.7%, 75.3% { transform: translate(-6%, -5%); }
+            83.3%, 92% { transform: translate(7%, 4%); }
         }
 
         .bg-names {
@@ -920,7 +937,7 @@
             filter: drop-shadow(0 0 16px rgba(30, 144, 255, 0.35));
         }
 
-        .mandala-layer:nth-child(2) { background-image: url('mandala-sun.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade1; }
+        .mandala-layer:nth-child(2) { background-image: url('mandala-sun.png?v=1330'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade1; }
         .mandala-layer:nth-child(3) { background-image: url('mandala-rainbow.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade2; }
         .mandala-layer:nth-child(4) { background-image: url('mandala-bright.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade3; }
         .mandala-layer:nth-child(5) { background-image: url('mandala-flame.png'); animation-name: mandalaSpin, mandalaBreathe, mandalaFade4; }
